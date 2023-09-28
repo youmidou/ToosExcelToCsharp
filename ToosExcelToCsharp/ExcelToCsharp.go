@@ -93,14 +93,17 @@ func (t *ExcelToCsharp) GetcTypeName(index int) string {
 	if index < len(t.ctypeList) {
 		ctype = t.ctypeList[index]
 	}
-	if ctype == "" {
-		ctype = "int"
-	} else if ctype == "float" {
-		ctype = ctype
-	} else {
-		ctype = "string"
-	}
+	switch ctype {
+	case t_int:
+	case t_string:
+	case t_float:
+	case t_ints:
+	case t_strings:
+	case t_floats:
+	default:
+		ctype = t_string
 
+	}
 	return ctype
 }
 
