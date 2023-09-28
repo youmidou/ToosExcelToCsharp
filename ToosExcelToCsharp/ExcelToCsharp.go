@@ -17,6 +17,15 @@ import (
 	"time"
 )
 
+const (
+	t_int     = "int"
+	t_float   = "float"
+	t_string  = "string"
+	t_ints    = "int[]"
+	t_floats  = "float[]"
+	t_strings = "string[]"
+)
+
 func main() {
 	dirPath := "./excel"
 	// 检查文件夹是否存在
@@ -77,6 +86,22 @@ func Hang() {
 	fmt.Printf("kill process exit ------- signal:[%v]", s)
 	//log4.Info("kill process exit ------- signal:[%v]", s)
 
+}
+func (t *ExcelToCsharp) GetcTypeName(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.ctypeList) {
+		ctype = t.ctypeList[index]
+	}
+	if ctype == "" {
+		ctype = "int"
+	} else if ctype == "float" {
+		ctype = ctype
+	} else {
+		ctype = "string"
+	}
+
+	return ctype
 }
 
 // 打开
@@ -303,23 +328,6 @@ func (t *ExcelToCsharp) GetKeyByListOrDic() bool {
 		return true
 	}
 	return false
-}
-
-func (t *ExcelToCsharp) GetcTypeName(index int) string {
-	//返回名字 默认int
-	ctype := ""
-	if index < len(t.ctypeList) {
-		ctype = t.ctypeList[index]
-	}
-	if ctype == "" {
-		ctype = "int"
-	} else if ctype == "float" {
-		ctype = ctype
-	} else {
-		ctype = "string"
-	}
-
-	return ctype
 }
 
 // 获取注释
