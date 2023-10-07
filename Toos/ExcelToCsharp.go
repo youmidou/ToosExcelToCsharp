@@ -71,6 +71,7 @@ func main() {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &ExcelToCsharp{}
+			t.Output = "../Hotfix/ExcelConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}
@@ -91,7 +92,7 @@ func Hang() {
 
 type ExcelToCsharp struct {
 	F                   *excelize.File
-	Output              string   //输出生成文件路径
+	Output              string   //输出生成文件路径 ./Cx_output
 	FileName            string   //文件名字
 	SheetName           string   //内名
 	ctypeNameList       []string //参数名字
@@ -177,7 +178,11 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 }
 
 func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string) {
+
 	t.WLine("using System.Collections.Generic;")
+	t.WLine("namespace Hotfix.ExcelConfig")
+	t.WLine("{")
+
 	t.WLine("public class %s{", t.FileName)
 	for i := 0; i < len(sheetlist); i++ {
 		sheetName := sheetlist[i+1]
@@ -194,6 +199,8 @@ func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string
 	}
 	t.WLine("}")
 	t.WLine(t.file2Content)
+
+	t.WLine("}")
 }
 func (t *ExcelToCsharp) DoSheetTable(f *excelize.File, sheetName string) {
 	// 读取 Sheet1 中的数据
@@ -338,7 +345,8 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 				}
 			case t_strings:
 				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
+					//colCell = fmt.Sprintf("\"\"")
+					colCell = fmt.Sprintf("null")
 				} else {
 					//colCell = fmt.Sprintf("\"%s\"", row[index])
 
@@ -422,7 +430,8 @@ func (t *ExcelToCsharp) GetcTypeAnnotation(index int) string {
 }
 
 func (t *ExcelToCsharp) SaveCsharpFile() {
-	dirPath := "./Cx_output"
+	//dirPath := "./Cx_output"
+	dirPath := t.Output
 	// 检查文件夹是否存在
 	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
 		// 如果不存在则创建文件夹
@@ -434,7 +443,7 @@ func (t *ExcelToCsharp) SaveCsharpFile() {
 		fmt.Println("Directory created successfully!")
 	}
 
-	outputFile := fmt.Sprintf("./Cx_output/%s.cs", t.FileName)
+	outputFile := fmt.Sprintf("%s/%s.cs", t.Output, t.FileName)
 	// 将配置文件写入文件中
 	err := ioutil.WriteFile(outputFile, []byte(t.file_content), 0644)
 	if err != nil {
