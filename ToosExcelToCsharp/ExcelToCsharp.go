@@ -56,7 +56,7 @@ func main() {
 	fmt.Printf("----------*.xlsx生成规则--------------------\n")
 	fmt.Printf("--第一行 字段属性为 默认空:客户端和服务端使用;c:只有客户端用;s:只有服务端使用;\n")
 	fmt.Printf("--第二行 字段属性名字 如果为空字符串这个列将不生成配置\n")
-	fmt.Printf("--第三行 字段类型 如果为空 将默认为int,其它类型有 string,float\n")
+	fmt.Printf("--第三行 字段类型 如果为空 将默认为string,其它类型有 string,float\n")
 	fmt.Printf("--第四行 字段介绍名称\n")
 	fmt.Printf("--第五行 字段属性使用介绍\n")
 	fmt.Printf("--第六行 配置第一行数据开始\n")
@@ -185,7 +185,7 @@ func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string
 		if strings.Contains(sheetName, "说明") {
 			fmt.Printf("包含说明 %s 不处理\n", sheetName)
 		} else {
-			//fmt.Printf("开始导出:%s sheetName= %s\n", f.Path, sheetName)
+			fmt.Printf("生成:%s.%s  Path= %s\n", t.FileName, sheetName, f.Path)
 			t.DoSheetTable(f, sheetName)
 
 		}
@@ -329,24 +329,34 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 					}
 				}
 			case t_ints:
-			case t_strings:
 				if index > len(row)-1 {
 					colCell = fmt.Sprintf("\"\"")
 				} else {
 					colCell = fmt.Sprintf("\"%s\"", row[index])
-					/*
-						strs := row[index]
-						parts := strings.Split(strs, ";")
-						var str2 string
-						// 遍历分割后的部分并打印出来
-						for _, part := range parts {
-							fmt.Println(part)
-							str2 += fmt.Sprintf("\"%s\",", part)
-						}
-						colCell = fmt.Sprintf("new[] {%s}", str2)
-					*/
+				}
+			case t_strings:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					//colCell = fmt.Sprintf("\"%s\"", row[index])
+
+					strs := row[index]
+					parts := strings.Split(strs, ";")
+					var str2 string
+					// 遍历分割后的部分并打印出来
+					for _, part := range parts {
+						fmt.Println(part)
+						str2 += fmt.Sprintf("\"%s\",", part)
+					}
+					colCell = fmt.Sprintf("new[] {%s}", str2)
+
 				}
 			case t_floats:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
 			default:
 				log.Fatalf("有错误 ctype =%s 错误", ctype)
 			}
