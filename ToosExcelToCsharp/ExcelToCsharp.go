@@ -10,6 +10,7 @@ import (
 	"github.com/xuri/excelize/v2"
 	_ "github.com/xuri/excelize/v2"
 	"io/ioutil"
+	"log"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -107,6 +108,31 @@ func (t *ExcelToCsharp) GetcTypeName(index int) string {
 	return ctype
 }
 
+// 默认值
+func (t *ExcelToCsharp) GetcTypeValue(index int) string {
+	//返回值
+	ctype := t.GetcTypeName(index)
+	switch ctype {
+	case "int":
+		return "0"
+	case "float":
+		return "0f"
+	case "string":
+		return "\"\""
+
+	case "ints":
+		return "null"
+	case "floats":
+		return "null"
+	case "strings":
+		return "\"\""
+	default:
+		return "\"\""
+	}
+	//float
+	return ctype
+}
+
 // 打开
 func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 	//"j-奖励表.xlsx"
@@ -127,22 +153,6 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 	t.ExcelPath = filePath
 	t.file_content = ""
 	t.DoCsharpTable(f, sheetlist)
-	/*
-		for i := 0; i < len(sheetlist); i++ {
-			sheetName := sheetlist[i+1]
-			if sheetName == "" {
-				continue
-			}
-			if strings.Contains(sheetName, "说明") {
-				fmt.Printf("包含说明 %s 不处理\n", sheetName)
-			} else {
-				fmt.Printf("开始导出:%s sheetName= %s\n", f.Path, sheetName)
-				//file_content = ""
-				t.DoSheetTable(f, sheetName)
-			}
-
-		}
-	*/
 	t.SaveCsharpFile()
 }
 
@@ -217,9 +227,9 @@ func (t *ExcelToCsharp) DoBaseInfo(rows [][]string) {
 		case 0:
 		case 1:
 			t.ctypeNameList = row
-		case 2:
+		case 2: //类型
 			t.ctypeList = row
-		case 3:
+		case 3: //注释
 			t.ctypeAnnotationList = row
 		case 4:
 
@@ -284,13 +294,9 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 				continue
 			}
 			ctype := t.GetcTypeName(index)
-			if ctype == "string" {
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
-				}
-			} else {
+
+			switch ctype {
+			case t_int:
 				if index > len(row)-1 {
 					//没有值根据类型 给默认值
 					colCell = t.GetcTypeValue(index)
@@ -299,12 +305,57 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 					if colCell == "" {
 						colCell = t.GetcTypeValue(index)
 					}
-					if ctype == "float" {
+					if ctype == t_float {
 						colCell = row[index] + "f"
 					}
 				}
-
+			case t_string:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+			case t_float:
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if colCell == "" {
+						colCell = t.GetcTypeValue(index)
+					}
+					if ctype == t_float {
+						colCell = row[index] + "f"
+					}
+				}
+			case t_ints:
+			case t_strings:
+			case t_floats:
+			default:
+				log.Fatalf("有错误 ctype =%s 错误", ctype)
 			}
+			/*
+				if ctype == t_string {
+					if index > len(row)-1 {
+						colCell = fmt.Sprintf("\"\"")
+					} else {
+						colCell = fmt.Sprintf("\"%s\"", row[index])
+					}
+				} else {
+					if index > len(row)-1 {
+						//没有值根据类型 给默认值
+						colCell = t.GetcTypeValue(index)
+					} else {
+						colCell = row[index]
+						if colCell == "" {
+							colCell = t.GetcTypeValue(index)
+						}
+						if ctype == t_float {
+							colCell = row[index] + "f"
+						}
+					}
+
+				}*/
 
 			if index == len(t.ctypeNameList)-1 {
 				_t = ""
@@ -340,23 +391,6 @@ func (t *ExcelToCsharp) GetcTypeAnnotation(index int) string {
 		zhushi = t.ctypeAnnotationList[index]
 	}
 	return zhushi
-}
-
-func (t *ExcelToCsharp) GetcTypeValue(index int) string {
-	//返回值
-	ctype := t.GetcTypeName(index)
-	switch ctype {
-	case "int":
-		return "0"
-	case "float":
-		return "0f"
-	case "string":
-		return "\"\""
-	default:
-		return "\"\""
-	}
-	//float
-	return ctype
 }
 
 func (t *ExcelToCsharp) SaveCsharpFile() {
