@@ -88,6 +88,26 @@ func Hang() {
 	//log4.Info("kill process exit ------- signal:[%v]", s)
 
 }
+
+type ExcelToCsharp struct {
+	F                   *excelize.File
+	Output              string   //输出生成文件路径
+	FileName            string   //文件名字
+	SheetName           string   //内名
+	ctypeNameList       []string //参数名字
+	ctypeList           []string //类型
+	ctypeAnnotationList []string //注释
+
+	classBaseName     string
+	classBaseInfoName string
+	baseInfo_data     string
+	ExcelPath         string
+
+	// 遍历每一行数据
+	file_content string
+	file2Content string
+}
+
 func (t *ExcelToCsharp) GetcTypeName(index int) string {
 	//返回名字 默认int
 	ctype := ""
@@ -154,24 +174,6 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 	t.file_content = ""
 	t.DoCsharpTable(f, sheetlist)
 	t.SaveCsharpFile()
-}
-
-type ExcelToCsharp struct {
-	F                   *excelize.File
-	FileName            string   //文件名字
-	SheetName           string   //内名
-	ctypeNameList       []string //参数名字
-	ctypeList           []string //类型
-	ctypeAnnotationList []string //注释
-
-	classBaseName     string
-	classBaseInfoName string
-	baseInfo_data     string
-	ExcelPath         string
-
-	// 遍历每一行数据
-	file_content string
-	file2Content string
 }
 
 func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string) {
