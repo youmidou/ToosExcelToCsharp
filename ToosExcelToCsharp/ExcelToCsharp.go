@@ -330,6 +330,22 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 				}
 			case t_ints:
 			case t_strings:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+					/*
+						strs := row[index]
+						parts := strings.Split(strs, ";")
+						var str2 string
+						// 遍历分割后的部分并打印出来
+						for _, part := range parts {
+							fmt.Println(part)
+							str2 += fmt.Sprintf("\"%s\",", part)
+						}
+						colCell = fmt.Sprintf("new[] {%s}", str2)
+					*/
+				}
 			case t_floats:
 			default:
 				log.Fatalf("有错误 ctype =%s 错误", ctype)
