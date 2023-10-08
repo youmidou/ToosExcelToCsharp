@@ -39,7 +39,7 @@ func main() {
 		return
 	}
 	//go build excel_to_cx.go
-	fmt.Printf("----------*.xlsx生成规则--------------------\n")
+	fmt.Printf("----------*.xlsx生成golang配置规则--------------------\n")
 	fmt.Printf("--第一行 字段属性为 默认空:客户端和服务端使用;c:只有客户端用;s:只有服务端使用;\n")
 	fmt.Printf("--第二行 字段属性名字 如果为空字符串这个列将不生成配置\n")
 	fmt.Printf("--第三行 字段类型 如果为空 将默认为int,其它类型有 string,float\n")
