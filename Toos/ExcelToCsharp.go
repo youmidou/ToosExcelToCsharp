@@ -70,7 +70,7 @@ func main() {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &ExcelToCsharp{}
-			t.Output = "../Hotfix/ExcelConfig" //./Cx_output
+			t.Output = "./GoConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}
@@ -180,6 +180,8 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 	t.DoCsharpTable(f, sheetlist)
 	t.SaveCsharpFile()
 }
+
+// DoGoTableClass
 func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist []string) {
 
 	t.WLine("using System.Collections.Generic;")

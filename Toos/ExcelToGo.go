@@ -53,6 +53,7 @@ func main() {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &ExcelToGo{}
+			t.Output = "../Hotfix/ExcelConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}
@@ -66,6 +67,7 @@ type ExcelToGo struct {
 	F            *excelize.File
 	ExcelPath    string
 	file_content string
+	Output       string
 }
 
 // 打开
