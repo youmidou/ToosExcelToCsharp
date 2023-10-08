@@ -1,6 +1,7 @@
 package main
 
 import (
+	"ToosExcelToCsharp/sys_json"
 	"fmt"
 	"github.com/xuri/excelize/v2"
 	_ "github.com/xuri/excelize/v2"
@@ -100,10 +101,19 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string) {
 }
 
 func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist map[int]string) {
-
+	str, err := sys_json.MarshalToString(sheetlist)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	t.WLine(str)
 }
 
 func (t *ExcelToGo) SaveCsharpFile() {
+
+}
+
+func (t *ExcelToGo) WLine(str string) {
 
 }
 
