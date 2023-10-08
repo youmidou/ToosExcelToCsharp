@@ -203,7 +203,7 @@ func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string
 		if strings.Contains(sheetName, "说明") {
 			fmt.Printf("包含说明 %s 不处理\n", sheetName)
 		} else {
-			fmt.Printf("生成:%s.%s  Path= %s\n", t.FileName, sheetName, f.Path)
+			fmt.Printf("  ----开始生成:%s.%s  Path= %s\n", t.FileName, sheetName, f.Path)
 			t.DoSheetTable(f, sheetName)
 
 		}
@@ -235,7 +235,6 @@ func (t *ExcelToCsharp) DoSheetTable(f *excelize.File, sheetName string) {
 
 	t.DoBaseInfo(rows)
 	t.DocfgClass(rows)
-	//t.SaveCsharpFile()
 }
 
 func (t *ExcelToCsharp) DoBaseInfo(rows [][]string) {
@@ -369,7 +368,7 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 					var str2 string
 					// 遍历分割后的部分并打印出来
 					for _, part := range parts {
-						fmt.Println(part)
+						//fmt.Println(part)
 						str2 += fmt.Sprintf("\"%s\",", part)
 					}
 					colCell = fmt.Sprintf("new[] {%s}", str2)
