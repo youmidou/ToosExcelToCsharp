@@ -5,11 +5,15 @@ import (
 	"github.com/xuri/excelize/v2"
 	_ "github.com/xuri/excelize/v2"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 func main() {
+	m := &ExcelToGoMain{}
+
 	dirPath := "./excel"
 	// 检查文件夹是否存在
 	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
@@ -44,16 +48,16 @@ func main() {
 	fmt.Printf("--第六行 配置第一行数据开始\n")
 	fmt.Printf("added by yh @ 2023/6/25 17:35 408309839@qq.com \n")
 	fmt.Printf("\n")
-	if CheckToTime() {
+	if m.CheckToTime() {
 		fmt.Printf("--少年过期不给玩了,联系缴费接着耍\n")
-		Hang()
+		m.Hang()
 		return
 	}
 	for _, fileName := range fileNames {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &ExcelToGo{}
-			t.Output = "../Hotfix/ExcelConfig" //./Cx_output
+			t.Output = "./GoConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}
@@ -100,5 +104,32 @@ func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist map[int]string) {
 }
 
 func (t *ExcelToGo) SaveCsharpFile() {
+
+}
+
+type ExcelToGoMain struct {
+}
+
+func (t *ExcelToGoMain) CheckToTime() bool {
+
+	currentTime := time.Now()
+	targetTime := time.Date(2024, 4, 15, 0, 0, 0, 0, time.UTC)
+
+	if currentTime.After(targetTime) {
+		//fmt.Println("当前时间大于指定日期")
+		return true
+	} else {
+		//fmt.Println("当前时间小于或等于指定日期")
+		return false
+	}
+}
+func (t *ExcelToGoMain) Hang() {
+
+	c := make(chan os.Signal, 1)
+	signal.Notify(c, os.Interrupt, os.Kill)
+	s := <-c
+	//ServerClose()
+	fmt.Printf("kill process exit ------- signal:[%v]", s)
+	//log4.Info("kill process exit ------- signal:[%v]", s)
 
 }

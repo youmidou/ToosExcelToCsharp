@@ -6,6 +6,7 @@ added by yh @ 2023/6/25 17:35
 package main
 
 import (
+	"ToosExcelToCsharp/sys_json"
 	"fmt"
 	"github.com/xuri/excelize/v2"
 	_ "github.com/xuri/excelize/v2"
@@ -70,7 +71,7 @@ func main() {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &ExcelToCsharp{}
-			t.Output = "./GoConfig" //./Cx_output
+			t.Output = "../Hotfix/ExcelConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}
@@ -184,7 +185,13 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 // DoGoTableClass
 func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist []string) {
 
-	t.WLine("using System.Collections.Generic;")
+	str, err := sys_json.MarshalToString(sheetlist)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	t.WLine(str)
+
 	t.WLine("namespace Hotfix.ExcelConfig")
 	t.WLine("{")
 
