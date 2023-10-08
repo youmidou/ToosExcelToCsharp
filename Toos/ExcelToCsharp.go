@@ -171,7 +171,8 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 			fmt.Println(err)
 		}
 	}()
-	sheetlist := f.GetSheetMap()
+
+	sheetlist := f.GetSheetList() //GetSheetMap
 	t.FileName = strings.Replace(fileName, ".xlsx", "", -1)
 	t.F = f
 	t.ExcelPath = filePath
@@ -179,7 +180,7 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 	t.DoCsharpTable(f, sheetlist)
 	t.SaveCsharpFile()
 }
-func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string) {
+func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist []string) {
 
 	t.WLine("using System.Collections.Generic;")
 	t.WLine("namespace Hotfix.ExcelConfig")
@@ -195,8 +196,9 @@ func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string
 	t.WLine("*/")
 
 	t.WLine("public class %s{", t.FileName)
-	for i := 0; i < len(sheetlist); i++ {
-		sheetName := sheetlist[i+1]
+	n := len(sheetlist)
+	for i := 0; i < n; i++ {
+		sheetName := sheetlist[i]
 		if sheetName == "" {
 			continue
 		}
@@ -261,9 +263,9 @@ func (t *ExcelToCsharp) DoBaseInfo(rows [][]string) {
 				}
 				ctype := t.GetcTypeName(index)
 				zhushi := t.GetcTypeAnnotation(index)
-				t.WLine2("   /**")
-				t.WLine2("   %s", zhushi)
-				t.WLine2("   */")
+				//t.WLine2("   /**")
+				t.WLine2("   /** %s */", zhushi)
+				//t.WLine2("   */")
 				t.WLine2("	public %s %s{ get; set; }", ctype, cname)
 				//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
 
@@ -305,6 +307,9 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 	t.WLine("	{")
 	for x, row := range rows {
 		if x < 5 {
+			continue
+		}
+		if row == nil {
 			continue
 		}
 		canshuzhi := ""
@@ -465,8 +470,10 @@ func (t *ExcelToCsharp) SaveCsharpFile() {
 	// 将配置文件写入文件中
 	err := ioutil.WriteFile(outputFile, []byte(t.file_content), 0644)
 	if err != nil {
-		fmt.Println(err)
+		fmt.Println(fmt.Sprintf("失败 配置文件%s err=%s ", outputFile, err))
 		return
+	} else {
+		fmt.Println("配置文件已生成", outputFile)
 	}
 
 	fmt.Println("配置文件已生成", outputFile)
