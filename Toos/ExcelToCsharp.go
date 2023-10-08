@@ -10,7 +10,6 @@ import (
 	"github.com/xuri/excelize/v2"
 	_ "github.com/xuri/excelize/v2"
 	"io/ioutil"
-	"log"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -77,6 +76,7 @@ func main() {
 	}
 	fmt.Printf("\n")
 	fmt.Printf("----------生成所有C#配置完成---------------------\n")
+	time.Sleep(2 * time.Second)
 	//Hang()
 }
 func Hang() {
@@ -91,9 +91,10 @@ func Hang() {
 }
 
 type ExcelToCsharp struct {
-	F                   *excelize.File
-	Output              string   //输出生成文件路径 ./Cx_output
-	FileName            string   //文件名字
+	F        *excelize.File
+	Output   string //输出生成文件路径 ./Cx_output
+	FileName string //文件名字
+	//ResetItem
 	SheetName           string   //内名
 	ctypeNameList       []string //参数名字
 	ctypeList           []string //类型
@@ -107,6 +108,8 @@ type ExcelToCsharp struct {
 	// 遍历每一行数据
 	file_content string
 	file2Content string
+}
+type ExcelToCsharpItem struct {
 }
 
 func (t *ExcelToCsharp) GetcTypeName(index int) string {
@@ -176,12 +179,20 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string) {
 	t.DoCsharpTable(f, sheetlist)
 	t.SaveCsharpFile()
 }
-
 func (t *ExcelToCsharp) DoCsharpTable(f *excelize.File, sheetlist map[int]string) {
 
 	t.WLine("using System.Collections.Generic;")
 	t.WLine("namespace Hotfix.ExcelConfig")
 	t.WLine("{")
+
+	t.WLine("/**")
+	// 获取当前时间
+	//currentTime := time.Now()
+	// 格式化为 "年:月:日 00:00" 的格式
+	//formattedTime := currentTime.Format("2006.01.02 15:04")
+	t.WLine("由 %s.xlsx excel文件生成 ...", t.FileName)
+	t.WLine("author:yh ")
+	t.WLine("*/")
 
 	t.WLine("public class %s{", t.FileName)
 	for i := 0; i < len(sheetlist); i++ {
@@ -229,8 +240,7 @@ func (t *ExcelToCsharp) DoSheetTable(f *excelize.File, sheetName string) {
 
 func (t *ExcelToCsharp) DoBaseInfo(rows [][]string) {
 	//基本信息
-	t.classBaseInfoName = fmt.Sprintf("%s_Item", t.SheetName)
-
+	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
 	for x, row := range rows {
 		switch x {
 		case 0:
@@ -244,6 +254,7 @@ func (t *ExcelToCsharp) DoBaseInfo(rows [][]string) {
 
 			t.WLine2("public class " + t.classBaseInfoName)
 			t.WLine2("{")
+			t.baseInfo_data = ""
 			//添加参数
 			for index, cname := range t.ctypeNameList {
 				if cname == "" {
@@ -251,8 +262,11 @@ func (t *ExcelToCsharp) DoBaseInfo(rows [][]string) {
 				}
 				ctype := t.GetcTypeName(index)
 				zhushi := t.GetcTypeAnnotation(index)
-
-				t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
+				t.WLine2("   /**")
+				t.WLine2("   %s", zhushi)
+				t.WLine2("   */")
+				t.WLine2("	public %s %s{ get; set; }", ctype, cname)
+				//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
 
 				_temp := ","
 				//拿到参数串
@@ -284,7 +298,7 @@ func (t *ExcelToCsharp) DoBaseInfo(rows [][]string) {
 }
 func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 
-	t.classBaseInfoName = fmt.Sprintf("%s_Item", t.SheetName)
+	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
 	t.WLine("	public static Dictionary<string,%s> %s = new Dictionary<string,%s>()", t.classBaseInfoName,
 		t.SheetName,
 		t.classBaseInfoName)
@@ -368,7 +382,12 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 					colCell = fmt.Sprintf("\"%s\"", row[index])
 				}
 			default:
-				log.Fatalf("有错误 ctype =%s 错误", ctype)
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+				//log.Fatalf("有错误 ctype =%s 错误", ctype)
 			}
 			/*
 				if ctype == t_string {
