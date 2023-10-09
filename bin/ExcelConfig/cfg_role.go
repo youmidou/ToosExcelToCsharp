@@ -53,27 +53,27 @@ type cfg_role_role2_Item struct {
 	activation string 
 }
 func (t *cfg_role_role2_Item) Init(id int,prefab int,show int,level int,name string,head string,quality int,modelsize int,levelupeffect int,dieeffect int,property string,bloodline string,bloodlength string,toletype int,detect string,skill string,scale string,atkexpress string,hitexpress string,flickehp string,buy string,activation string) {
-	  t.id = id;
-	  t.prefab = prefab;
-	  t.show = show;
-	  t.level = level;
-	  t.name = name;
-	  t.head = head;
-	  t.quality = quality;
-	  t.modelsize = modelsize;
-	  t.levelupeffect = levelupeffect;
-	  t.dieeffect = dieeffect;
-	  t.property = property;
-	  t.bloodline = bloodline;
-	  t.bloodlength = bloodlength;
-	  t.toletype = toletype;
-	  t.detect = detect;
-	  t.skill = skill;
-	  t.scale = scale;
-	  t.atkexpress = atkexpress;
-	  t.hitexpress = hitexpress;
-	  t.flickehp = flickehp;
-	  t.buy = buy;
-	  t.activation = activation;
+	  t.id = id
+	  t.prefab = prefab
+	  t.show = show
+	  t.level = level
+	  t.name = name
+	  t.head = head
+	  t.quality = quality
+	  t.modelsize = modelsize
+	  t.levelupeffect = levelupeffect
+	  t.dieeffect = dieeffect
+	  t.property = property
+	  t.bloodline = bloodline
+	  t.bloodlength = bloodlength
+	  t.toletype = toletype
+	  t.detect = detect
+	  t.skill = skill
+	  t.scale = scale
+	  t.atkexpress = atkexpress
+	  t.hitexpress = hitexpress
+	  t.flickehp = flickehp
+	  t.buy = buy
+	  t.activation = activation
 	}
 

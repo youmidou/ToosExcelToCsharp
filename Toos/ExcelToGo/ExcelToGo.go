@@ -270,7 +270,7 @@ func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
 				if cname == "" {
 					continue
 				}
-				t.WLine2("	  t.%s = %s;", cname, cname)
+				t.WLine2("	  t.%s = %s", cname, cname)
 			}
 			t.WLine2("	}")
 
