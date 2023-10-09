@@ -27,6 +27,7 @@ const (
 )
 
 func main() {
+	m := &ExcelToMain{}
 	dirPath := "./excel"
 	// 检查文件夹是否存在
 	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
@@ -61,9 +62,9 @@ func main() {
 	fmt.Printf("--第六行 配置第一行数据开始\n")
 	fmt.Printf("added by yh @ 2023/6/25 17:35 408309839@qq.com \n")
 	fmt.Printf("\n")
-	if CheckToTime() {
+	if m.CheckToTime() {
 		fmt.Printf("--少年过期不给玩了,联系缴费接着耍\n")
-		Hang()
+		m.Hang()
 		return
 	}
 	for _, fileName := range fileNames {
@@ -78,16 +79,6 @@ func main() {
 	fmt.Printf("----------生成所有C#配置完成---------------------\n")
 	time.Sleep(2 * time.Second)
 	//Hang()
-}
-func Hang() {
-
-	c := make(chan os.Signal, 1)
-	signal.Notify(c, os.Interrupt, os.Kill)
-	s := <-c
-	//ServerClose()
-	fmt.Printf("kill process exit ------- signal:[%v]", s)
-	//log4.Info("kill process exit ------- signal:[%v]", s)
-
 }
 
 type ExcelToCsharp struct {
@@ -494,7 +485,10 @@ func (t *ExcelToCsharp) WLine2(format string, a ...any) {
 
 }
 
-func CheckToTime() bool {
+type ExcelToMain struct {
+}
+
+func (t *ExcelToMain) CheckToTime() bool {
 
 	currentTime := time.Now()
 	targetTime := time.Date(2024, 4, 15, 0, 0, 0, 0, time.UTC)
@@ -506,4 +500,14 @@ func CheckToTime() bool {
 		//fmt.Println("当前时间小于或等于指定日期")
 		return false
 	}
+}
+func (t *ExcelToMain) Hang() {
+
+	c := make(chan os.Signal, 1)
+	signal.Notify(c, os.Interrupt, os.Kill)
+	s := <-c
+	//ServerClose()
+	fmt.Printf("kill process exit ------- signal:[%v]", s)
+	//log4.Info("kill process exit ------- signal:[%v]", s)
+
 }

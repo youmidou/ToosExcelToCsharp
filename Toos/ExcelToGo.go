@@ -63,16 +63,19 @@ func main() {
 		}
 	}
 	fmt.Printf("\n")
-	fmt.Printf("----------生成所有C#配置完成---------------------\n")
+	fmt.Printf("----------生成所有Go配置完成---------------------\n")
 	//Hang()
 }
 
 type ExcelToGo struct {
-	FileName     string
-	F            *excelize.File
-	ExcelPath    string
-	file_content string
-	Output       string
+	FileName      string
+	F             *excelize.File
+	ExcelPath     string
+	file_content  string
+	Output        string
+	SheetName     string
+	classBaseName string
+	file2Content  string
 }
 
 // 打开
@@ -89,31 +92,81 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string) {
 			fmt.Println(err)
 		}
 	}()
-	sheetlist := f.GetSheetMap()
-	// := &ExcelToCsharp{}
+	sheetlist := f.GetSheetList()
 	t.FileName = strings.Replace(fileName, ".xlsx", "", -1)
 
 	t.F = f
 	t.ExcelPath = filePath
 	t.file_content = ""
-	t.DoCsharpTable(f, sheetlist)
-	t.SaveCsharpFile()
+	t.DoGoTable(f, sheetlist)
+	t.SaveGoFile()
 }
 
-func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist map[int]string) {
+func (t *ExcelToGo) DoGoTable(f *excelize.File, sheetlist []string) {
 	str, err := sys_json.MarshalToString(sheetlist)
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
+	n := len(sheetlist)
+	for i := 0; i < n; i++ {
+		sheetName := sheetlist[i]
+		if sheetName == "" {
+			continue
+		}
+
+		if strings.Contains(sheetName, "说明") {
+			fmt.Printf("包含说明 %s 不处理\n", sheetName)
+		} else {
+			fmt.Printf("  ----开始生成:%s.%s  Path= %s\n", t.FileName, sheetName, f.Path)
+			t.DoSheetTable(f, sheetName)
+
+		}
+	}
 	t.WLine(str)
 }
+func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
+	// 读取 Sheet1 中的数据
+	rows, err := f.GetRows(sheetName)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	/**
+	0:规则第一行不要 备注用
+	1:第二行 属性名字 当为空字符串 本列不做数据导入
+	2：第三行 类型默认 int
+	3:属性说明
+	4:属性功能使用说明
 
-func (t *ExcelToGo) SaveCsharpFile() {
+	*/
+
+	t.SheetName = sheetName
+	t.classBaseName = fmt.Sprintf("%s", t.SheetName)
+	//WLine("using System.Collections.Generic;")
+
+	t.DoBaseInfo(rows)
+	t.DocfgClass(rows)
+}
+func (t *ExcelToGo) SaveGoFile() {
 
 }
 
-func (t *ExcelToGo) WLine(str string) {
+func (t *ExcelToGo) WLine(format string, a ...any) {
+	aline := fmt.Sprintf(format, a...)
+	t.file_content += aline + "\n"
+
+}
+func (t *ExcelToGo) WLine2(format string, a ...any) {
+	aline := fmt.Sprintf(format, a...)
+	t.file2Content += aline + "\n"
+
+}
+func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
+
+}
+
+func (t *ExcelToGo) DocfgClass(rows [][]string) {
 
 }
 
