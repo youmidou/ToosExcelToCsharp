@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/xuri/excelize/v2"
 	_ "github.com/xuri/excelize/v2"
+	"io/ioutil"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -103,11 +104,6 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string) {
 }
 
 func (t *ExcelToGo) DoGoTable(f *excelize.File, sheetlist []string) {
-	str, err := sys_json.MarshalToString(sheetlist)
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
 	n := len(sheetlist)
 	for i := 0; i < n; i++ {
 		sheetName := sheetlist[i]
@@ -123,7 +119,7 @@ func (t *ExcelToGo) DoGoTable(f *excelize.File, sheetlist []string) {
 
 		}
 	}
-	t.WLine(str)
+	//t.WLine(str)
 }
 func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 	// 读取 Sheet1 中的数据
@@ -145,6 +141,12 @@ func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 	t.classBaseName = fmt.Sprintf("%s", t.SheetName)
 	//WLine("using System.Collections.Generic;")
 
+	str, err := sys_json.MarshalToString(rows)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	t.WLine(str)
 	t.DoBaseInfo(rows)
 	t.DocfgClass(rows)
 }
@@ -162,7 +164,30 @@ func (t *ExcelToGo) DocfgClass(rows [][]string) {
 
 // -----------------------------------------------------
 func (t *ExcelToGo) SaveGoFile() {
+	dirPath := t.Output
+	// 检查文件夹是否存在
+	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
+		// 如果不存在则创建文件夹
+		err := os.MkdirAll(dirPath, os.ModePerm)
+		if err != nil {
+			fmt.Println("Failed to create directory:", err)
+			return
+		}
+		fmt.Println("Directory created successfully!")
+	}
 
+	outputFile := fmt.Sprintf("%s/%s.go", t.Output, t.FileName)
+	// 将配置文件写入文件中
+	err := ioutil.WriteFile(outputFile, []byte(t.file_content), 0644)
+	if err != nil {
+		fmt.Println(fmt.Sprintf("失败 配置文件%s err=%s ", outputFile, err))
+		return
+	} else {
+		fmt.Println("配置文件已生成", outputFile)
+	}
+
+	fmt.Println("配置文件已生成", outputFile)
+	t.file_content = ""
 }
 
 func (t *ExcelToGo) WLine(format string, a ...any) {

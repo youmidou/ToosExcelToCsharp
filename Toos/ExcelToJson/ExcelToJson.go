@@ -71,7 +71,7 @@ func main() {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &ExcelToJson{}
-			t.Output = "../Hotfix/ExcelConfig" //./Cx_output
+			t.Output = "./bin/jsonConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}
@@ -168,27 +168,15 @@ func (t *ExcelToJson) OpenExcelFile(fileName string, filePath string) {
 	t.F = f
 	t.ExcelPath = filePath
 	t.file_content = ""
-	t.DoCsharpTable(f, sheetlist)
+	t.DoJsonTable(f, sheetlist)
 	t.SaveCsharpFile()
 }
 
 // DoGoTableClass
-func (t *ExcelToJson) DoCsharpTable(f *excelize.File, sheetlist []string) {
-
-	t.WLine("using System.Collections.Generic;")
-	t.WLine("namespace Hotfix.ExcelConfig")
+func (t *ExcelToJson) DoJsonTable(f *excelize.File, sheetlist []string) {
+	//"Mysql":{}
 	t.WLine("{")
 
-	t.WLine("/**")
-	// 获取当前时间
-	//currentTime := time.Now()
-	// 格式化为 "年:月:日 00:00" 的格式
-	//formattedTime := currentTime.Format("2006.01.02 15:04")
-	t.WLine("由 %s.xlsx excel文件生成 ...", t.FileName)
-	t.WLine("author:yh ")
-	t.WLine("*/")
-
-	t.WLine("public class %s{", t.FileName)
 	n := len(sheetlist)
 	for i := 0; i < n; i++ {
 		sheetName := sheetlist[i]
@@ -203,8 +191,8 @@ func (t *ExcelToJson) DoCsharpTable(f *excelize.File, sheetlist []string) {
 
 		}
 	}
-	t.WLine("}")
-	t.WLine(t.file2Content)
+	//t.WLine("}")
+	//t.WLine(t.file2Content)
 
 	t.WLine("}")
 }
@@ -226,8 +214,6 @@ func (t *ExcelToJson) DoSheetTable(f *excelize.File, sheetName string) {
 
 	t.SheetName = sheetName
 	t.classBaseName = fmt.Sprintf("%s", t.SheetName)
-	//WLine("using System.Collections.Generic;")
-
 	t.DoBaseInfo(rows)
 	t.DocfgClass(rows)
 }
@@ -245,9 +231,9 @@ func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 		case 3: //注释
 			t.ctypeAnnotationList = row
 		case 4:
-
-			t.WLine2("public class " + t.classBaseInfoName)
-			t.WLine2("{")
+			break
+			//t.WLine2("public class " + t.classBaseInfoName)
+			t.WLine2("\"%s\"={")
 			t.baseInfo_data = ""
 			//添加参数
 			for index, cname := range t.ctypeNameList {
@@ -255,12 +241,11 @@ func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 					continue
 				}
 				ctype := t.GetcTypeName(index)
-				zhushi := t.GetcTypeAnnotation(index)
-				//t.WLine2("   /**")
-				t.WLine2("   /** %s */", zhushi)
-				//t.WLine2("   */")
-				t.WLine2("	public %s %s{ get; set; }", ctype, cname)
-				//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
+				//zhushi := t.GetcTypeAnnotation(index)
+				//t.WLine2("   /** %s */", zhushi)
+				//t.WLine2("	public %s %s{ get; set; }", ctype, cname)
+				t.WLine2("	\"%s\"={", cname)
+				t.WLine2("	}")
 
 				_temp := ","
 				//拿到参数串
@@ -284,6 +269,7 @@ func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 			t.WLine2("	}")
 
 			t.WLine2("}")
+
 			//=====================================================
 		default:
 			break
@@ -293,11 +279,12 @@ func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 func (t *ExcelToJson) DocfgClass(rows [][]string) {
 
 	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
-	t.WLine("	public static Dictionary<string,%s> %s = new Dictionary<string,%s>()", t.classBaseInfoName,
-		t.SheetName,
-		t.classBaseInfoName)
 
-	t.WLine("	{")
+	//t.WLine("	public static Dictionary<string,%s> %s = new Dictionary<string,%s>()", t.classBaseInfoName,
+	//	t.SheetName,
+	//	t.classBaseInfoName)
+
+	t.WLine("	\"%s\":{", t.SheetName)
 	for x, row := range rows {
 		if x < 5 {
 			continue
@@ -325,9 +312,6 @@ func (t *ExcelToJson) DocfgClass(rows [][]string) {
 					if colCell == "" {
 						colCell = t.GetcTypeValue(index)
 					}
-					if ctype == t_float {
-						colCell = row[index] + "f"
-					}
 				}
 			case t_string:
 				if index > len(row)-1 {
@@ -344,15 +328,10 @@ func (t *ExcelToJson) DocfgClass(rows [][]string) {
 					if colCell == "" {
 						colCell = t.GetcTypeValue(index)
 					}
-					if ctype == t_float {
-						colCell = row[index] + "f"
-					}
-				}
-			case t_ints:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
+					/*
+						if ctype == t_float {
+							colCell = row[index] + "f"
+						}*/
 				}
 			case t_strings:
 				if index > len(row)-1 {
@@ -372,12 +351,6 @@ func (t *ExcelToJson) DocfgClass(rows [][]string) {
 					colCell = fmt.Sprintf("new[] {%s}", str2)
 
 				}
-			case t_floats:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
-				}
 			default:
 				if index > len(row)-1 {
 					colCell = fmt.Sprintf("\"\"")
@@ -386,45 +359,18 @@ func (t *ExcelToJson) DocfgClass(rows [][]string) {
 				}
 				//log.Fatalf("有错误 ctype =%s 错误", ctype)
 			}
-			/*
-				if ctype == t_string {
-					if index > len(row)-1 {
-						colCell = fmt.Sprintf("\"\"")
-					} else {
-						colCell = fmt.Sprintf("\"%s\"", row[index])
-					}
-				} else {
-					if index > len(row)-1 {
-						//没有值根据类型 给默认值
-						colCell = t.GetcTypeValue(index)
-					} else {
-						colCell = row[index]
-						if colCell == "" {
-							colCell = t.GetcTypeValue(index)
-						}
-						if ctype == t_float {
-							colCell = row[index] + "f"
-						}
-					}
-
-				}*/
 
 			if index == len(t.ctypeNameList)-1 {
 				_t = ""
 			}
-			canshuzhi += colCell + _t
+			tv := fmt.Sprintf("\"%s\":%s", cname, colCell)
+			canshuzhi += tv + _t
 		}
 
-		t.WLine("		[\"%s\"] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
-
-		/*
-			if x == 20 {
-				break
-			}
-		*/
+		t.WLine("		\"%s\":{%s},", row[0], canshuzhi)
 
 	}
-	t.WLine("	};")
+	t.WLine("	},")
 }
 
 // 第一个参数id A3位置

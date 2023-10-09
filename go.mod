@@ -4,6 +4,7 @@ go 1.21
 
 require (
 	github.com/json-iterator/go v1.1.12
+	github.com/tealeg/xlsx v1.0.5
 	github.com/xuri/excelize/v2 v2.8.0
 )
 
