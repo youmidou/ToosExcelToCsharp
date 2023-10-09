@@ -21,8 +21,6 @@ const (
 	t_int     = "int"
 	t_float   = "float"
 	t_string  = "string"
-	t_ints    = "int[]"
-	t_floats  = "float[]"
 	t_strings = "string[]"
 )
 
@@ -111,11 +109,11 @@ func (t *ExcelToGo) GetcTypeName(index int) string {
 	}
 	switch ctype {
 	case t_int:
+		ctype = "int32"
 	case t_string:
 	case t_float:
-	case t_ints:
+		ctype = "float64"
 	case t_strings:
-	case t_floats:
 	default:
 		ctype = t_string
 

@@ -4,29 +4,29 @@ package ExcelConfig
 author:yh 
 */
 type cfg_role struct{
-	role2 map[string]*cfg_role_role2_Item
+	role map[string]*cfg_role_role_Item
 }
-type cfg_role_role2_Item struct {
+type cfg_role_role_Item struct {
    /** 唯一ID */
-	id int 
+	id int32 
    /** 角色资源（预制件ID） */
-	prefab int 
+	prefab int32 
    /** 展示模型 */
-	show int 
+	show int32 
    /** 角色初始等级 */
-	level int 
+	level int32 
    /** 名称 */
 	name string 
    /** 头像 */
 	head string 
    /** 角色品质 */
-	quality int 
+	quality int32 
    /** 模型比列 */
-	modelsize int 
+	modelsize int32 
    /** 升级特效 */
-	levelupeffect int 
+	levelupeffect int32 
    /** 死亡特效 */
-	dieeffect int 
+	dieeffect int32 
    /** 角色属性 */
 	property string 
    /** 我方血条偏移(x,y) */
@@ -34,7 +34,7 @@ type cfg_role_role2_Item struct {
    /** 血条长度 */
 	bloodlength string 
    /** 角色类型 */
-	toletype int 
+	toletype int32 
    /** 角色伤害检测范围 */
 	detect string 
    /** 主动技能 */
@@ -52,7 +52,7 @@ type cfg_role_role2_Item struct {
    /** 角色激活奖杯数量 */
 	activation string 
 }
-func (t *cfg_role_role2_Item) Init(id int,prefab int,show int,level int,name string,head string,quality int,modelsize int,levelupeffect int,dieeffect int,property string,bloodline string,bloodlength string,toletype int,detect string,skill string,scale string,atkexpress string,hitexpress string,flickehp string,buy string,activation string) {
+func (t *cfg_role_role_Item) Init(id int32,prefab int32,show int32,level int32,name string,head string,quality int32,modelsize int32,levelupeffect int32,dieeffect int32,property string,bloodline string,bloodlength string,toletype int32,detect string,skill string,scale string,atkexpress string,hitexpress string,flickehp string,buy string,activation string) {
 	  t.id = id
 	  t.prefab = prefab
 	  t.show = show
