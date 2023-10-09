@@ -27,7 +27,7 @@ const (
 )
 
 func main() {
-	m := &ExcelToMain{}
+	m := &ExcelToCsharpMain{}
 	dirPath := "./excel"
 	// 检查文件夹是否存在
 	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
@@ -485,10 +485,10 @@ func (t *ExcelToCsharp) WLine2(format string, a ...any) {
 
 }
 
-type ExcelToMain struct {
+type ExcelToCsharpMain struct {
 }
 
-func (t *ExcelToMain) CheckToTime() bool {
+func (t *ExcelToCsharpMain) CheckToTime() bool {
 
 	currentTime := time.Now()
 	targetTime := time.Date(2024, 4, 15, 0, 0, 0, 0, time.UTC)
@@ -501,7 +501,7 @@ func (t *ExcelToMain) CheckToTime() bool {
 		return false
 	}
 }
-func (t *ExcelToMain) Hang() {
+func (t *ExcelToCsharpMain) Hang() {
 
 	c := make(chan os.Signal, 1)
 	signal.Notify(c, os.Interrupt, os.Kill)

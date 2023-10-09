@@ -148,6 +148,19 @@ func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 	t.DoBaseInfo(rows)
 	t.DocfgClass(rows)
 }
+func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
+
+	t.WLine("type %s struct {")
+
+	t.WLine("}")
+
+}
+
+func (t *ExcelToGo) DocfgClass(rows [][]string) {
+
+}
+
+// -----------------------------------------------------
 func (t *ExcelToGo) SaveGoFile() {
 
 }
@@ -160,13 +173,6 @@ func (t *ExcelToGo) WLine(format string, a ...any) {
 func (t *ExcelToGo) WLine2(format string, a ...any) {
 	aline := fmt.Sprintf(format, a...)
 	t.file2Content += aline + "\n"
-
-}
-func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
-
-}
-
-func (t *ExcelToGo) DocfgClass(rows [][]string) {
 
 }
 
