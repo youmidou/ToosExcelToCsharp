@@ -386,29 +386,6 @@ func (t *ExcelToCsharp) DocfgClass(rows [][]string) {
 				}
 				//log.Fatalf("有错误 ctype =%s 错误", ctype)
 			}
-			/*
-				if ctype == t_string {
-					if index > len(row)-1 {
-						colCell = fmt.Sprintf("\"\"")
-					} else {
-						colCell = fmt.Sprintf("\"%s\"", row[index])
-					}
-				} else {
-					if index > len(row)-1 {
-						//没有值根据类型 给默认值
-						colCell = t.GetcTypeValue(index)
-					} else {
-						colCell = row[index]
-						if colCell == "" {
-							colCell = t.GetcTypeValue(index)
-						}
-						if ctype == t_float {
-							colCell = row[index] + "f"
-						}
-					}
-
-				}*/
-
 			if index == len(t.ctypeNameList)-1 {
 				_t = ""
 			}

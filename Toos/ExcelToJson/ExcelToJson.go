@@ -215,9 +215,11 @@ func (t *ExcelToJson) DoSheetTable(f *excelize.File, sheetName string) {
 	t.SheetName = sheetName
 	t.classBaseName = fmt.Sprintf("%s", t.SheetName)
 	t.DoBaseInfo(rows)
+	t.DocfgGoClass(rows)
 	t.DocfgClass(rows)
 }
 
+// 生成golang结构体
 func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 	//基本信息
 	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
@@ -232,8 +234,8 @@ func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 			t.ctypeAnnotationList = row
 		case 4:
 			break
-			//t.WLine2("public class " + t.classBaseInfoName)
-			t.WLine2("\"%s\"={")
+			t.WLine2("type %s struct {", t.classBaseInfoName)
+
 			t.baseInfo_data = ""
 			//添加参数
 			for index, cname := range t.ctypeNameList {
@@ -276,6 +278,51 @@ func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 		}
 	}
 }
+
+// 生成go结构体
+func (t *ExcelToJson) DocfgGoClass(rows [][]string) {
+	t.WLine2("type %s struct {", t.classBaseInfoName)
+
+	t.baseInfo_data = ""
+	//添加参数
+	for index, cname := range t.ctypeNameList {
+		if cname == "" {
+			continue
+		}
+		ctype := t.GetcTypeName(index)
+		//zhushi := t.GetcTypeAnnotation(index)
+		//t.WLine2("   /** %s */", zhushi)
+		//t.WLine2("	public %s %s{ get; set; }", ctype, cname)
+		t.WLine2("	\"%s\"={", cname)
+		t.WLine2("	}")
+
+		_temp := ","
+		//拿到参数串
+		if index == len(t.ctypeNameList)-1 {
+			_temp = ""
+		}
+		t.baseInfo_data += ctype + " " + cname + _temp
+	}
+
+	//构建函数  public FileNameInfo()
+
+	t.WLine2("	public %s(%s)", t.classBaseInfoName, t.baseInfo_data)
+	t.WLine2("	{")
+	//参数赋值
+	for _, cname := range t.ctypeNameList {
+		if cname == "" {
+			continue
+		}
+		t.WLine2("	  this.%s = %s;", cname, cname)
+	}
+	t.WLine2("	}")
+
+	t.WLine2("}")
+
+	//=====================================================
+}
+
+// 生成json结构体
 func (t *ExcelToJson) DocfgClass(rows [][]string) {
 
 	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
