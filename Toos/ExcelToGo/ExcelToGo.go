@@ -71,7 +71,7 @@ func main() {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &ExcelToGo{}
-			t.Output = "./bin/goConfig" //./Cx_output
+			t.Output = "./bin/ExcelConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}
@@ -174,11 +174,7 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string) {
 
 // DoGoTableClass
 func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist []string) {
-
-	t.WLine("using System.Collections.Generic;")
-	t.WLine("namespace Hotfix.ExcelConfig")
-	t.WLine("{")
-
+	t.WLine("package ExcelConfig")
 	t.WLine("/**")
 	// 获取当前时间
 	//currentTime := time.Now()
@@ -188,7 +184,6 @@ func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist []string) {
 	t.WLine("author:yh ")
 	t.WLine("*/")
 
-	t.WLine("public class %s{", t.FileName)
 	n := len(sheetlist)
 	for i := 0; i < n; i++ {
 		sheetName := sheetlist[i]
@@ -203,10 +198,9 @@ func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist []string) {
 
 		}
 	}
-	t.WLine("}")
+
 	t.WLine(t.file2Content)
 
-	t.WLine("}")
 }
 func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 	// 读取 Sheet1 中的数据
@@ -246,8 +240,7 @@ func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
 			t.ctypeAnnotationList = row
 		case 4:
 
-			t.WLine2("public class " + t.classBaseInfoName)
-			t.WLine2("{")
+			t.WLine2("type %s struct {", t.classBaseInfoName)
 			t.baseInfo_data = ""
 			//添加参数
 			for index, cname := range t.ctypeNameList {
@@ -256,10 +249,8 @@ func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
 				}
 				ctype := t.GetcTypeName(index)
 				zhushi := t.GetcTypeAnnotation(index)
-				//t.WLine2("   /**")
 				t.WLine2("   /** %s */", zhushi)
-				//t.WLine2("   */")
-				t.WLine2("	public %s %s{ get; set; }", ctype, cname)
+				t.WLine2("	%s %s ", cname, ctype)
 				//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
 
 				_temp := ","
@@ -267,23 +258,22 @@ func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
 				if index == len(t.ctypeNameList)-1 {
 					_temp = ""
 				}
-				t.baseInfo_data += ctype + " " + cname + _temp
+				t.baseInfo_data += cname + " " + ctype + _temp
 			}
 
-			//构建函数  public FileNameInfo()
+			t.WLine2("}")
 
-			t.WLine2("	public %s(%s)", t.classBaseInfoName, t.baseInfo_data)
-			t.WLine2("	{")
+			//构建函数  public FileNameInfo()
+			t.WLine2("func (t *%s) Init(%s) {", t.classBaseInfoName, t.baseInfo_data)
 			//参数赋值
 			for _, cname := range t.ctypeNameList {
 				if cname == "" {
 					continue
 				}
-				t.WLine2("	  this.%s = %s;", cname, cname)
+				t.WLine2("	  t.%s = %s;", cname, cname)
 			}
 			t.WLine2("	}")
 
-			t.WLine2("}")
 			//=====================================================
 		default:
 			break
@@ -292,116 +282,114 @@ func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
 }
 func (t *ExcelToGo) DocfgClass(rows [][]string) {
 
+	t.WLine("type %s struct{", t.FileName)
 	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
-	t.WLine("	public static Dictionary<string,%s> %s = new Dictionary<string,%s>()", t.classBaseInfoName,
-		t.SheetName,
-		t.classBaseInfoName)
+	t.WLine("	%s map[string]*%s", t.SheetName, t.classBaseInfoName)
 
-	t.WLine("	{")
-	for x, row := range rows {
-		if x < 5 {
-			continue
-		}
-		if row == nil {
-			continue
-		}
-		canshuzhi := ""
-		_t := ","
-		//添加参数
-		for index, cname := range t.ctypeNameList {
-			colCell := ""
-			if cname == "" {
+	t.WLine("}")
+
+	/*
+		t.WLine("func (t *cfg_role_role2_Item) Init(")
+		for x, row := range rows {
+			if x < 5 {
 				continue
 			}
-			ctype := t.GetcTypeName(index)
-
-			switch ctype {
-			case t_int:
-				if index > len(row)-1 {
-					//没有值根据类型 给默认值
-					colCell = t.GetcTypeValue(index)
-				} else {
-					colCell = row[index]
-					if colCell == "" {
-						colCell = t.GetcTypeValue(index)
-					}
-					if ctype == t_float {
-						colCell = row[index] + "f"
-					}
-				}
-			case t_string:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
-				}
-			case t_float:
-				if index > len(row)-1 {
-					//没有值根据类型 给默认值
-					colCell = t.GetcTypeValue(index)
-				} else {
-					colCell = row[index]
-					if colCell == "" {
-						colCell = t.GetcTypeValue(index)
-					}
-					if ctype == t_float {
-						colCell = row[index] + "f"
-					}
-				}
-			case t_ints:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
-				}
-			case t_strings:
-				if index > len(row)-1 {
-					//colCell = fmt.Sprintf("\"\"")
-					colCell = fmt.Sprintf("null")
-				} else {
-					//colCell = fmt.Sprintf("\"%s\"", row[index])
-
-					strs := row[index]
-					parts := strings.Split(strs, ";")
-					var str2 string
-					// 遍历分割后的部分并打印出来
-					for _, part := range parts {
-						//fmt.Println(part)
-						str2 += fmt.Sprintf("\"%s\",", part)
-					}
-					colCell = fmt.Sprintf("new[] {%s}", str2)
-
-				}
-			case t_floats:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
-				}
-			default:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
-				}
-				//log.Fatalf("有错误 ctype =%s 错误", ctype)
+			if row == nil {
+				continue
 			}
-			if index == len(t.ctypeNameList)-1 {
-				_t = ""
+			canshuzhi := ""
+			_t := ","
+			//添加参数
+			for index, cname := range t.ctypeNameList {
+				colCell := ""
+				if cname == "" {
+					continue
+				}
+				ctype := t.GetcTypeName(index)
+
+				switch ctype {
+				case t_int:
+					if index > len(row)-1 {
+						//没有值根据类型 给默认值
+						colCell = t.GetcTypeValue(index)
+					} else {
+						colCell = row[index]
+						if colCell == "" {
+							colCell = t.GetcTypeValue(index)
+						}
+						if ctype == t_float {
+							colCell = row[index] + "f"
+						}
+					}
+				case t_string:
+					if index > len(row)-1 {
+						colCell = fmt.Sprintf("\"\"")
+					} else {
+						colCell = fmt.Sprintf("\"%s\"", row[index])
+					}
+				case t_float:
+					if index > len(row)-1 {
+						//没有值根据类型 给默认值
+						colCell = t.GetcTypeValue(index)
+					} else {
+						colCell = row[index]
+						if colCell == "" {
+							colCell = t.GetcTypeValue(index)
+						}
+						if ctype == t_float {
+							colCell = row[index] + "f"
+						}
+					}
+				case t_ints:
+					if index > len(row)-1 {
+						colCell = fmt.Sprintf("\"\"")
+					} else {
+						colCell = fmt.Sprintf("\"%s\"", row[index])
+					}
+				case t_strings:
+					if index > len(row)-1 {
+						//colCell = fmt.Sprintf("\"\"")
+						colCell = fmt.Sprintf("null")
+					} else {
+						//colCell = fmt.Sprintf("\"%s\"", row[index])
+
+						strs := row[index]
+						parts := strings.Split(strs, ";")
+						var str2 string
+						// 遍历分割后的部分并打印出来
+						for _, part := range parts {
+							//fmt.Println(part)
+							str2 += fmt.Sprintf("\"%s\",", part)
+						}
+						colCell = fmt.Sprintf("new[] {%s}", str2)
+
+					}
+				case t_floats:
+					if index > len(row)-1 {
+						colCell = fmt.Sprintf("\"\"")
+					} else {
+						colCell = fmt.Sprintf("\"%s\"", row[index])
+					}
+				default:
+					if index > len(row)-1 {
+						colCell = fmt.Sprintf("\"\"")
+					} else {
+						colCell = fmt.Sprintf("\"%s\"", row[index])
+					}
+					//log.Fatalf("有错误 ctype =%s 错误", ctype)
+				}
+				if index == len(t.ctypeNameList)-1 {
+					_t = ""
+				}
+				canshuzhi += colCell + _t
 			}
-			canshuzhi += colCell + _t
+
+			t.WLine("		[\"%s\"] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
+
+
 		}
-
-		t.WLine("		[\"%s\"] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
-
-		/*
-			if x == 20 {
-				break
-			}
-		*/
-
-	}
-	t.WLine("	};")
+		t.WLine("	}")
+	*/
 }
 
 // 第一个参数id A3位置
