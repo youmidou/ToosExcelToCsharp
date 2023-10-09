@@ -405,7 +405,7 @@ func (t *ExcelToJson) SaveCsharpFile() {
 		fmt.Println("Directory created successfully!")
 	}
 
-	outputFile := fmt.Sprintf("%s/%s.cs", t.Output, t.FileName)
+	outputFile := fmt.Sprintf("%s/%s.json", t.Output, t.FileName)
 	// 将配置文件写入文件中
 	err := ioutil.WriteFile(outputFile, []byte(t.file_content), 0644)
 	if err != nil {
