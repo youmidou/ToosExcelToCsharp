@@ -281,7 +281,7 @@ func (t *ExcelToJson) DoBaseInfo(rows [][]string) {
 
 // 生成go结构体
 func (t *ExcelToJson) DocfgGoClass(rows [][]string) {
-	t.WLine2("type %s struct {", t.classBaseInfoName)
+	t.WLine2(" %s struct {", t.classBaseInfoName)
 
 	t.baseInfo_data = ""
 	//添加参数
@@ -290,8 +290,8 @@ func (t *ExcelToJson) DocfgGoClass(rows [][]string) {
 			continue
 		}
 		ctype := t.GetcTypeName(index)
-		//zhushi := t.GetcTypeAnnotation(index)
-		//t.WLine2("   /** %s */", zhushi)
+		zhushi := t.GetcTypeAnnotation(index)
+		t.WLine2("   /** %s */", zhushi)
 		//t.WLine2("	public %s %s{ get; set; }", ctype, cname)
 		t.WLine2("	\"%s\"={", cname)
 		t.WLine2("	}")
