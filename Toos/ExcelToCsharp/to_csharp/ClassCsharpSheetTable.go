@@ -114,7 +114,8 @@ func (t *ClassCsharpSheetTable) GetcTypeName(index int) string {
 func (t *ClassCsharpSheetTable) DoClass() {
 	baseInfo_data := ""
 
-	t.WLine("type %s struct {", t.classBaseInfoName)
+	t.WLine("public class " + t.classBaseInfoName)
+	t.WLine("{")
 	//添加参数
 	for index, cname := range t.CtypeNameList {
 		if cname == "" {
@@ -123,7 +124,7 @@ func (t *ClassCsharpSheetTable) DoClass() {
 		ctype := t.GetcTypeName(index)
 		zhushi := t.GetcTypeAnnotation(index)
 		t.WLine("   /** %s */", zhushi)
-		t.WLine("	%s %s `json:\"%s\"`", cname, ctype, cname)
+		t.WLine("	public %s %s{ get; set; }", ctype, cname)
 		//t.WLine("	public %s %s;//%s", ctype, cname, zhushi)
 
 		_temp := ","
@@ -131,26 +132,26 @@ func (t *ClassCsharpSheetTable) DoClass() {
 		if index == len(t.CtypeNameList)-1 {
 			_temp = ""
 		}
-		baseInfo_data += cname + " " + ctype + _temp
+		baseInfo_data += ctype + " " + cname + _temp
 	}
 
 	t.WLine("}")
 	//--------------------------------------------------------------
 	//构建函数  public FileNameInfo()
-	t.WLine("func (t *%s) Init(%s) {", t.classBaseInfoName, baseInfo_data)
-	//参数赋值
+	t.WLine("	public %s(%s)", t.classBaseInfoName, baseInfo_data)
+	t.WLine("	{") //参数赋值
 	for _, cname := range t.CtypeNameList {
 		if cname == "" {
 			continue
 		}
-		t.WLine("	  t.%s = %s", cname, cname)
+		t.WLine("	  t.%s = %s;", cname, cname)
 	}
 	t.WLine("	}")
 	//--------------------------------------------------------------
 	//克隆
-	t.WLine("func (t *%s) Clone() *%s {", t.classBaseInfoName, t.classBaseInfoName)
-
-	t.WLine("	return &%s{", t.classBaseInfoName)
+	t.WLine("public %s Clone()", t.classBaseInfoName)
+	t.WLine("	{")
+	t.WLine("	return new %s(){", t.classBaseInfoName)
 	baseInfo_data = ""
 	//添加参数
 	for _, cname := range t.CtypeNameList {

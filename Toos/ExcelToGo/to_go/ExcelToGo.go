@@ -30,7 +30,6 @@ type ExcelToGo struct {
 	// 中间内容
 	file_class_content string
 	file_content       string
-	file2Content       string
 	SheetTableMap      map[string]*ClassGoSheetTable
 }
 
