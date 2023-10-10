@@ -64,7 +64,7 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string, output strin
 
 // DoGoTableClass
 func (t *ExcelToGo) DoClassTable(f *excelize.File, sheetlist []string) {
-	t.WLine("package cfg")
+	t.WLine("package cfg_go")
 	t.WLine("/**")
 	// 获取当前时间
 	//currentTime := time.Now()

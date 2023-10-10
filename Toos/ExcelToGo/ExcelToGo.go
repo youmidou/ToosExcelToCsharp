@@ -56,20 +56,21 @@ func main() {
 		m.Hang()
 		return
 	}
-	m.DeleteFiles("./bin/cfg", ".go")
-	m.DeleteFiles("./bin/cfg_json", ".json")
+	go_output := "./bin/cfg_go"
+	json_output := "./bin/cfg_json"
+	m.DeleteFiles(go_output, ".go")
+	m.DeleteFiles(json_output, ".json")
 
 	for _, fileName := range fileNames {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &to_go.ExcelToGo{}
 			t.Init()
-			output := "./bin/cfg" //./Cx_output
-			t.OpenExcelFile(fileName, filePath, output)
+			t.OpenExcelFile(fileName, filePath, go_output)
 
 			js := &to_json.ExcelToJson{}
 			js.Init()
-			js.OpenExcelFile(fileName, filePath, "./bin/cfg_json")
+			js.OpenExcelFile(fileName, filePath, json_output)
 		}
 	}
 	fmt.Printf("\n")

@@ -1,9 +1,0 @@
-{
-	"Effect":{
-		"1":{"Id":"1","Effectres":"Effect/Skill_Eff/Prefab/Eff_Skill_ArcherPutten.prefab","Des":"弓箭","Time":"0","Node":"0","Delay":"","Scel":"1"},
-		"2":{"Id":"2","Effectres":"Effect/Skill_Eff/Prefab/Eff_Skill_Dragon_Bullet.prefab","Des":"神兵火球攻击","Time":"0","Node":"0","Delay":"","Scel":"1"},
-		"3":{"Id":"3","Effectres":"Effect/Skill_Eff/Prefab/Eff_Skill_Dragon_Bullet.prefab","Des":"魔兵冰弹攻击","Time":"0","Node":"0","Delay":"","Scel":"1"},
-		"4":{"Id":"4","Effectres":"Effect/Skill_Eff/Prefab/Eff_Skill_Dragon_Bullet.prefab","Des":"火球术特效","Time":"0","Node":"0","Delay":"","Scel":"1"},
-	},
-
-}

@@ -1,6 +1,0 @@
-{
-	"Quanju":{
-		"1":{"Id":"1","Score":"1","Damage":"1","Hp":"1.5","Stepnumber":"7","Recover":"8","Stepmax":"8","Connecttime":"3000","Connectscore":"2","BlessType":"1,10;2,10;3,10;4,10","Skilltime":"800"},
-	},
-
-}
