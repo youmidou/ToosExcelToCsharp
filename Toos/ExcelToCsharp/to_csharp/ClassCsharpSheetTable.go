@@ -2,6 +2,7 @@ package to_csharp
 
 import (
 	"fmt"
+	"strings"
 )
 
 const (
@@ -20,15 +21,21 @@ type ClassCsharpSheetTable struct {
 	file_init_content   string //
 	file_content        string //最终str
 	classBaseInfoName   string
-	CtypeNameList       []string
+	ctypeNameList       []string
 	CtypeList           []string
 	CtypeAnnotationList []string
+	rows                [][]string
+	file_content2       string
 }
 
-func (t *ClassCsharpSheetTable) Init(FileName string, SheetName string) {
+func (t *ClassCsharpSheetTable) Init(FileName string, SheetName string, rows [][]string) {
 	t.FileName = FileName
 	t.SheetName = SheetName
+	t.rows = rows
 
+	t.DoBaseInfo(rows)
+	t.DoClass()
+	t.DoDataInfo(rows)
 }
 
 /*
@@ -46,7 +53,7 @@ func (t *ClassCsharpSheetTable) DoBaseInfo(rows [][]string) {
 		switch x {
 		case 0:
 		case 1:
-			t.CtypeNameList = row
+			t.ctypeNameList = row
 		case 2: //类型
 			t.CtypeList = row
 		case 3: //注释
@@ -117,7 +124,7 @@ func (t *ClassCsharpSheetTable) DoClass() {
 	t.WLine("public class " + t.classBaseInfoName)
 	t.WLine("{")
 	//添加参数
-	for index, cname := range t.CtypeNameList {
+	for index, cname := range t.ctypeNameList {
 		if cname == "" {
 			continue
 		}
@@ -129,7 +136,7 @@ func (t *ClassCsharpSheetTable) DoClass() {
 
 		_temp := ","
 		//拿到参数串
-		if index == len(t.CtypeNameList)-1 {
+		if index == len(t.ctypeNameList)-1 {
 			_temp = ""
 		}
 		baseInfo_data += ctype + " " + cname + _temp
@@ -140,7 +147,7 @@ func (t *ClassCsharpSheetTable) DoClass() {
 	//构建函数  public FileNameInfo()
 	t.WLine("	public %s(%s)", t.classBaseInfoName, baseInfo_data)
 	t.WLine("	{") //参数赋值
-	for _, cname := range t.CtypeNameList {
+	for _, cname := range t.ctypeNameList {
 		if cname == "" {
 			continue
 		}
@@ -154,7 +161,7 @@ func (t *ClassCsharpSheetTable) DoClass() {
 	t.WLine("	return new %s(){", t.classBaseInfoName)
 	baseInfo_data = ""
 	//添加参数
-	for _, cname := range t.CtypeNameList {
+	for _, cname := range t.ctypeNameList {
 		if cname == "" {
 			continue
 		}
@@ -170,7 +177,126 @@ func (t *ClassCsharpSheetTable) WLine(format string, a ...any) {
 	aline := fmt.Sprintf(format, a...)
 	t.file_content += aline + "\n"
 }
-
 func (t *ClassCsharpSheetTable) GetContent() string {
 	return t.file_content
+}
+func (t *ClassCsharpSheetTable) WLine2(format string, a ...any) {
+	aline := fmt.Sprintf(format, a...)
+	t.file_content2 += aline + "\n"
+}
+func (t *ClassCsharpSheetTable) GetDataContent() string {
+	return t.file_content2
+}
+func (t *ClassCsharpSheetTable) DoDataInfo(rows [][]string) {
+
+	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
+	t.WLine2("	public static Dictionary<string,%s> %s = new Dictionary<string,%s>()", t.classBaseInfoName,
+		t.SheetName,
+		t.classBaseInfoName)
+
+	t.WLine2("	{")
+	for x, row := range rows {
+		if x < 5 {
+			continue
+		}
+		if row == nil {
+			continue
+		}
+		canshuzhi := ""
+		_t := ","
+		//添加参数
+		for index, cname := range t.ctypeNameList {
+			colCell := ""
+			if cname == "" {
+				continue
+			}
+			ctype := t.GetcTypeName(index)
+
+			switch ctype {
+			case t_int:
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if colCell == "" {
+						colCell = t.GetcTypeValue(index)
+					}
+					if ctype == t_float {
+						colCell = row[index] + "f"
+					}
+				}
+			case t_string:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+			case t_float:
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if colCell == "" {
+						colCell = t.GetcTypeValue(index)
+					}
+					if ctype == t_float {
+						colCell = row[index] + "f"
+					}
+				}
+			case t_ints:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+			case t_strings:
+				if index > len(row)-1 {
+					//colCell = fmt.Sprintf("\"\"")
+					colCell = fmt.Sprintf("null")
+				} else {
+					//colCell = fmt.Sprintf("\"%s\"", row[index])
+
+					strs := row[index]
+					parts := strings.Split(strs, ";")
+					var str2 string
+					// 遍历分割后的部分并打印出来
+					for _, part := range parts {
+						//fmt.Println(part)
+						str2 += fmt.Sprintf("\"%s\",", part)
+					}
+					colCell = fmt.Sprintf("new[] {%s}", str2)
+
+				}
+			case t_floats:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+			default:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+				//log.Fatalf("有错误 ctype =%s 错误", ctype)
+			}
+			if index == len(t.ctypeNameList)-1 {
+				_t = ""
+			}
+			canshuzhi += colCell + _t
+		}
+
+		t.WLine2("		[\"%s\"] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
+
+		/*
+			if x == 20 {
+				break
+			}
+		*/
+
+	}
+	t.WLine2("	};")
 }

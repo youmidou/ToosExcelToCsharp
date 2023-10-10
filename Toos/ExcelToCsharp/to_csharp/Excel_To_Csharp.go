@@ -95,9 +95,22 @@ func (t *ExcelToCsharp) DoClassTable(f *excelize.File, sheetlist []string) {
 
 // 所有整合
 func (t *ExcelToCsharp) DoAllIntegrate() {
-	t.WLine("type %s struct{", t.FileName)
-	for s, table := range t.SheetTableMap {
-		t.WLine("	%s map[string]*%s", s, table.classBaseInfoName)
+	t.WLine("using System.Collections.Generic;")
+	t.WLine("namespace Hotfix.ExcelConfig")
+	t.WLine("{")
+
+	t.WLine("/**")
+	// 获取当前时间
+	//currentTime := time.Now()
+	// 格式化为 "年:月:日 00:00" 的格式
+	//formattedTime := currentTime.Format("2006.01.02 15:04")
+	t.WLine("由 %s.xlsx excel文件生成 ...", t.FileName)
+	t.WLine("author:yh ")
+	t.WLine("*/")
+	t.WLine("public class %s{", t.FileName)
+
+	for _, table := range t.SheetTableMap {
+		t.WLine(table.GetDataContent())
 	}
 	t.WLine("}")
 
@@ -118,9 +131,7 @@ func (t *ExcelToCsharp) DoSheetTable(f *excelize.File, sheetName string) {
 
 	//t.SheetTableMap = make(map[string]*ClassCsharpSheetTable)
 	q := &ClassCsharpSheetTable{}
-	q.Init(t.FileName, sheetName)
-	q.DoBaseInfo(rows)
-	q.DoClass()
+	q.Init(t.FileName, sheetName, rows)
 	t.SheetTableMap[sheetName] = q
 }
 func (t *ExcelToCsharp) SaveCsharpFile() {
@@ -137,7 +148,7 @@ func (t *ExcelToCsharp) SaveCsharpFile() {
 		fmt.Println("Directory created successfully!")
 	}
 
-	outputFile := fmt.Sprintf("%s/%s.go", t.output, t.FileName)
+	outputFile := fmt.Sprintf("%s/%s.cs", t.output, t.FileName)
 	// 将配置文件写入文件中
 	err := ioutil.WriteFile(outputFile, []byte(t.file_content), 0644)
 	if err != nil {
