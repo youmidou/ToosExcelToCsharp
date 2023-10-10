@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_effect struct{
-Effect map[string]*Cfg_effect_Effect_Item
+	Effect map[string]*Cfg_effect_Effect_Item
 }
 type Cfg_effect_Effect_Item struct {
    /** 主键 */
@@ -31,4 +31,15 @@ func (t *Cfg_effect_Effect_Item) Init(Id int32,Effectres string,Des string,Time 
 	  t.Delay = Delay
 	  t.Scel = Scel
 	}
+func (t *Cfg_effect_Effect_Item) Clone() *Cfg_effect_Effect_Item {
+	return &Cfg_effect_Effect_Item{
+		Id:t.Id,
+		Effectres:t.Effectres,
+		Des:t.Des,
+		Time:t.Time,
+		Node:t.Node,
+		Delay:t.Delay,
+		Scel:t.Scel,
+	}
+}
 

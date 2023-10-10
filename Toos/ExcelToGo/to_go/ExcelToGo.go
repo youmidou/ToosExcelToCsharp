@@ -104,7 +104,7 @@ func (t *ExcelToGo) DoClassTable(f *excelize.File, sheetlist []string) {
 func (t *ExcelToGo) DoAllIntegrate() {
 	t.WLine("type %s struct{", t.FileName)
 	for s, table := range t.SheetTableMap {
-		t.WLine("%s map[string]*%s", s, table.classBaseInfoName)
+		t.WLine("	%s map[string]*%s", s, table.classBaseInfoName)
 	}
 	t.WLine("}")
 

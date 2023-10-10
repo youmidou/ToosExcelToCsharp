@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_AiPlayer struct{
-Aiplayer map[string]*Cfg_AiPlayer_Aiplayer_Item
+	Aiplayer map[string]*Cfg_AiPlayer_Aiplayer_Item
 }
 type Cfg_AiPlayer_Aiplayer_Item struct {
    /** 主键 */
@@ -31,4 +31,15 @@ func (t *Cfg_AiPlayer_Aiplayer_Item) Init(Id int32,Name string,Icon string,Rolei
 	  t.Cupnum = Cupnum
 	  t.Ai = Ai
 	}
+func (t *Cfg_AiPlayer_Aiplayer_Item) Clone() *Cfg_AiPlayer_Aiplayer_Item {
+	return &Cfg_AiPlayer_Aiplayer_Item{
+		Id:t.Id,
+		Name:t.Name,
+		Icon:t.Icon,
+		Roleid:t.Roleid,
+		Aimode:t.Aimode,
+		Cupnum:t.Cupnum,
+		Ai:t.Ai,
+	}
+}
 

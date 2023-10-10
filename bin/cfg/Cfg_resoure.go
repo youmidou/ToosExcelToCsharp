@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_resoure struct{
-Resoure map[string]*Cfg_resoure_Resoure_Item
+	Resoure map[string]*Cfg_resoure_Resoure_Item
 }
 type Cfg_resoure_Resoure_Item struct {
    /** 唯一值 */
@@ -22,4 +22,12 @@ func (t *Cfg_resoure_Resoure_Item) Init(Id int32,Prefab string,Scale float64,Nam
 	  t.Scale = Scale
 	  t.Name = Name
 	}
+func (t *Cfg_resoure_Resoure_Item) Clone() *Cfg_resoure_Resoure_Item {
+	return &Cfg_resoure_Resoure_Item{
+		Id:t.Id,
+		Prefab:t.Prefab,
+		Scale:t.Scale,
+		Name:t.Name,
+	}
+}
 

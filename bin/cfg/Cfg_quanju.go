@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_quanju struct{
-Quanju map[string]*Cfg_quanju_Quanju_Item
+	Quanju map[string]*Cfg_quanju_Quanju_Item
 }
 type Cfg_quanju_Quanju_Item struct {
    /** 唯一值 */
@@ -43,4 +43,19 @@ func (t *Cfg_quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float
 	  t.BlessType = BlessType
 	  t.Skilltime = Skilltime
 	}
+func (t *Cfg_quanju_Quanju_Item) Clone() *Cfg_quanju_Quanju_Item {
+	return &Cfg_quanju_Quanju_Item{
+		Id:t.Id,
+		Score:t.Score,
+		Damage:t.Damage,
+		Hp:t.Hp,
+		Stepnumber:t.Stepnumber,
+		Recover:t.Recover,
+		Stepmax:t.Stepmax,
+		Connecttime:t.Connecttime,
+		Connectscore:t.Connectscore,
+		BlessType:t.BlessType,
+		Skilltime:t.Skilltime,
+	}
+}
 

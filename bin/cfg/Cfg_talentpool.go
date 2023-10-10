@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_talentpool struct{
-Talentpool map[string]*Cfg_talentpool_Talentpool_Item
+	Talentpool map[string]*Cfg_talentpool_Talentpool_Item
 }
 type Cfg_talentpool_Talentpool_Item struct {
    /** 主键id */
@@ -22,4 +22,12 @@ func (t *Cfg_talentpool_Talentpool_Item) Init(Id int32,Level int32,TalentType in
 	  t.TalentType = TalentType
 	  t.TalentPool = TalentPool
 	}
+func (t *Cfg_talentpool_Talentpool_Item) Clone() *Cfg_talentpool_Talentpool_Item {
+	return &Cfg_talentpool_Talentpool_Item{
+		Id:t.Id,
+		Level:t.Level,
+		TalentType:t.TalentType,
+		TalentPool:t.TalentPool,
+	}
+}
 

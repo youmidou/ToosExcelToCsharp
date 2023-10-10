@@ -4,8 +4,8 @@ package cfg
 author:yh 
 */
 type Cfg_talent struct{
-Talent map[string]*Cfg_talent_Talent_Item
-Talentcontent map[string]*Cfg_talent_Talentcontent_Item
+	Talent map[string]*Cfg_talent_Talent_Item
+	Talentcontent map[string]*Cfg_talent_Talentcontent_Item
 }
 type Cfg_talent_Talent_Item struct {
    /** ID:1~999999 */
@@ -35,6 +35,18 @@ func (t *Cfg_talent_Talent_Item) Init(Id int32,Nameid int32,Descriptionid int32,
 	  t.Repeat = Repeat
 	  t.Talentcontent = Talentcontent
 	}
+func (t *Cfg_talent_Talent_Item) Clone() *Cfg_talent_Talent_Item {
+	return &Cfg_talent_Talent_Item{
+		Id:t.Id,
+		Nameid:t.Nameid,
+		Descriptionid:t.Descriptionid,
+		Talenttype:t.Talenttype,
+		Talenticon:t.Talenticon,
+		Frame:t.Frame,
+		Repeat:t.Repeat,
+		Talentcontent:t.Talentcontent,
+	}
+}
 
 type Cfg_talent_Talentcontent_Item struct {
    /** 主键 */
@@ -58,4 +70,14 @@ func (t *Cfg_talent_Talentcontent_Item) Init(Id int32,TalentType int32,Trigger i
 	  t.PropertyChange = PropertyChange
 	  t.Buff = Buff
 	}
+func (t *Cfg_talent_Talentcontent_Item) Clone() *Cfg_talent_Talentcontent_Item {
+	return &Cfg_talent_Talentcontent_Item{
+		Id:t.Id,
+		TalentType:t.TalentType,
+		Trigger:t.Trigger,
+		Target:t.Target,
+		PropertyChange:t.PropertyChange,
+		Buff:t.Buff,
+	}
+}
 

@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_depot struct{
-depot map[string]*Cfg_depot_depot_Item
+	depot map[string]*Cfg_depot_depot_Item
 }
 type Cfg_depot_depot_Item struct {
    /** 主键 */
@@ -25,4 +25,13 @@ func (t *Cfg_depot_depot_Item) Init(Id int32,Detype int32,DispelType int32,Coord
 	  t.Coordinate = Coordinate
 	  t.Priority = Priority
 	}
+func (t *Cfg_depot_depot_Item) Clone() *Cfg_depot_depot_Item {
+	return &Cfg_depot_depot_Item{
+		Id:t.Id,
+		Detype:t.Detype,
+		DispelType:t.DispelType,
+		Coordinate:t.Coordinate,
+		Priority:t.Priority,
+	}
+}
 

@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_teshuchess struct{
-Teshuchess map[string]*Cfg_teshuchess_Teshuchess_Item
+	Teshuchess map[string]*Cfg_teshuchess_Teshuchess_Item
 }
 type Cfg_teshuchess_Teshuchess_Item struct {
    /** 主键 */
@@ -43,4 +43,19 @@ func (t *Cfg_teshuchess_Teshuchess_Item) Init(Id int32,Ruleid int32,Ruletype int
 	  t.Time = Time
 	  t.Repeatable = Repeatable
 	}
+func (t *Cfg_teshuchess_Teshuchess_Item) Clone() *Cfg_teshuchess_Teshuchess_Item {
+	return &Cfg_teshuchess_Teshuchess_Item{
+		Id:t.Id,
+		Ruleid:t.Ruleid,
+		Ruletype:t.Ruletype,
+		Ismove:t.Ismove,
+		Choose:t.Choose,
+		Remove:t.Remove,
+		Remove1:t.Remove1,
+		Remove2:t.Remove2,
+		Remove3:t.Remove3,
+		Time:t.Time,
+		Repeatable:t.Repeatable,
+	}
+}
 

@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_level struct{
-Level map[string]*Cfg_level_Level_Item
+	Level map[string]*Cfg_level_Level_Item
 }
 type Cfg_level_Level_Item struct {
    /** ID:1~999999 */
@@ -58,4 +58,24 @@ func (t *Cfg_level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int3
 	  t.Chessres = Chessres
 	  t.Music = Music
 	}
+func (t *Cfg_level_Level_Item) Clone() *Cfg_level_Level_Item {
+	return &Cfg_level_Level_Item{
+		Id:t.Id,
+		Type:t.Type,
+		Cup:t.Cup,
+		Pagesplit:t.Pagesplit,
+		Performance:t.Performance,
+		Controlcamera:t.Controlcamera,
+		Fighttime:t.Fighttime,
+		Overtime:t.Overtime,
+		BattlefieldSize:t.BattlefieldSize,
+		Rolebuild:t.Rolebuild,
+		Chess:t.Chess,
+		Chessreset:t.Chessreset,
+		Chesshight:t.Chesshight,
+		Chesswidth:t.Chesswidth,
+		Chessres:t.Chessres,
+		Music:t.Music,
+	}
+}
 

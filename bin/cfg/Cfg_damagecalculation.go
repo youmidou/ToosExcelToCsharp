@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_damagecalculation struct{
-Damage map[string]*Cfg_damagecalculation_Damage_Item
+	Damage map[string]*Cfg_damagecalculation_Damage_Item
 }
 type Cfg_damagecalculation_Damage_Item struct {
    /** 主键id */
@@ -22,4 +22,12 @@ func (t *Cfg_damagecalculation_Damage_Item) Init(Id int32,EliminaTionType int32,
 	  t.Color = Color
 	  t.DamageType = DamageType
 	}
+func (t *Cfg_damagecalculation_Damage_Item) Clone() *Cfg_damagecalculation_Damage_Item {
+	return &Cfg_damagecalculation_Damage_Item{
+		Id:t.Id,
+		EliminaTionType:t.EliminaTionType,
+		Color:t.Color,
+		DamageType:t.DamageType,
+	}
+}
 

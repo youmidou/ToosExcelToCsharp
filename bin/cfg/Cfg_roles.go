@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_roles struct{
-Role map[string]*Cfg_roles_Role_Item
+	Role map[string]*Cfg_roles_Role_Item
 }
 type Cfg_roles_Role_Item struct {
    /** 主键 */
@@ -73,4 +73,29 @@ func (t *Cfg_roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32
 	  t.Buy = Buy
 	  t.Activation = Activation
 	}
+func (t *Cfg_roles_Role_Item) Clone() *Cfg_roles_Role_Item {
+	return &Cfg_roles_Role_Item{
+		Id:t.Id,
+		Prefab:t.Prefab,
+		Show:t.Show,
+		Level:t.Level,
+		Name:t.Name,
+		Head:t.Head,
+		Quality:t.Quality,
+		Modelsize:t.Modelsize,
+		Levelupeffect:t.Levelupeffect,
+		Dieeffect:t.Dieeffect,
+		Property:t.Property,
+		Bloodline:t.Bloodline,
+		Bloodlength:t.Bloodlength,
+		Roletype:t.Roletype,
+		Detect:t.Detect,
+		Skill:t.Skill,
+		Atkexpress:t.Atkexpress,
+		Hitexpress:t.Hitexpress,
+		Flickehp:t.Flickehp,
+		Buy:t.Buy,
+		Activation:t.Activation,
+	}
+}
 

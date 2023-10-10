@@ -4,8 +4,8 @@ package cfg
 author:yh 
 */
 type Cfg_grade struct{
-Grade map[string]*Cfg_grade_Grade_Item
-RoleInfo map[string]*Cfg_grade_RoleInfo_Item
+	Grade map[string]*Cfg_grade_Grade_Item
+	RoleInfo map[string]*Cfg_grade_RoleInfo_Item
 }
 type Cfg_grade_Grade_Item struct {
    /** 唯一值 */
@@ -26,6 +26,15 @@ func (t *Cfg_grade_Grade_Item) Init(Id int32,Rank int32,Score int32,Pondtype int
 	  t.Pondtype = Pondtype
 	  t.RoleScale = RoleScale
 	}
+func (t *Cfg_grade_Grade_Item) Clone() *Cfg_grade_Grade_Item {
+	return &Cfg_grade_Grade_Item{
+		Id:t.Id,
+		Rank:t.Rank,
+		Score:t.Score,
+		Pondtype:t.Pondtype,
+		RoleScale:t.RoleScale,
+	}
+}
 
 type Cfg_grade_RoleInfo_Item struct {
    /** ID:1~999999 */
@@ -55,4 +64,16 @@ func (t *Cfg_grade_RoleInfo_Item) Init(id string,name string,model string,icon s
 	  t.walkSpeed = walkSpeed
 	  t.runSpeed = runSpeed
 	}
+func (t *Cfg_grade_RoleInfo_Item) Clone() *Cfg_grade_RoleInfo_Item {
+	return &Cfg_grade_RoleInfo_Item{
+		id:t.id,
+		name:t.name,
+		model:t.model,
+		icon:t.icon,
+		hp:t.hp,
+		roundSpeed:t.roundSpeed,
+		walkSpeed:t.walkSpeed,
+		runSpeed:t.runSpeed,
+	}
+}
 

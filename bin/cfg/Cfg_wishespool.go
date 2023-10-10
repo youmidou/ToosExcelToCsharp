@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_wishespool struct{
-Wishespool map[string]*Cfg_wishespool_Wishespool_Item
+	Wishespool map[string]*Cfg_wishespool_Wishespool_Item
 }
 type Cfg_wishespool_Wishespool_Item struct {
    /** 主键id */
@@ -22,4 +22,12 @@ func (t *Cfg_wishespool_Wishespool_Item) Init(Id int32,Level int32,WishesType in
 	  t.WishesType = WishesType
 	  t.WishesPool = WishesPool
 	}
+func (t *Cfg_wishespool_Wishespool_Item) Clone() *Cfg_wishespool_Wishespool_Item {
+	return &Cfg_wishespool_Wishespool_Item{
+		Id:t.Id,
+		Level:t.Level,
+		WishesType:t.WishesType,
+		WishesPool:t.WishesPool,
+	}
+}
 

@@ -114,9 +114,8 @@ func (t *ClassGoSheetTable) DoClass() {
 		ctype := t.GetcTypeName(index)
 		zhushi := t.GetcTypeAnnotation(index)
 		t.WLine("   /** %s */", zhushi)
-
 		t.WLine("	%s %s `json:\"%s\"`", cname, ctype, cname)
-		//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
+		//t.WLine("	public %s %s;//%s", ctype, cname, zhushi)
 
 		_temp := ","
 		//拿到参数串
@@ -127,7 +126,7 @@ func (t *ClassGoSheetTable) DoClass() {
 	}
 
 	t.WLine("}")
-
+	//--------------------------------------------------------------
 	//构建函数  public FileNameInfo()
 	t.WLine("func (t *%s) Init(%s) {", t.classBaseInfoName, baseInfo_data)
 	//参数赋值
@@ -138,7 +137,23 @@ func (t *ClassGoSheetTable) DoClass() {
 		t.WLine("	  t.%s = %s", cname, cname)
 	}
 	t.WLine("	}")
+	//--------------------------------------------------------------
+	//克隆
+	t.WLine("func (t *%s) Clone() *%s {", t.classBaseInfoName, t.classBaseInfoName)
 
+	t.WLine("	return &%s{", t.classBaseInfoName)
+	baseInfo_data = ""
+	//添加参数
+	for _, cname := range t.CtypeNameList {
+		if cname == "" {
+			continue
+		}
+		//zhushi := t.GetcTypeAnnotation(index)
+		//t.WLine("   /** %s */", zhushi)
+		t.WLine("		%s:t.%s,", cname, cname)
+	}
+	t.WLine("	}")
+	t.WLine("}")
 }
 
 func (t *ClassGoSheetTable) WLine(format string, a ...any) {

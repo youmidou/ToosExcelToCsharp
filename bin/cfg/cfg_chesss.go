@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type cfg_chesss struct{
-Chesss map[string]*cfg_chesss_Chesss_Item
+	Chesss map[string]*cfg_chesss_Chesss_Item
 }
 type cfg_chesss_Chesss_Item struct {
    /** ID:1~999999 */
@@ -19,4 +19,11 @@ func (t *cfg_chesss_Chesss_Item) Init(Id int32,Chessbord int32,Chesscofig string
 	  t.Chessbord = Chessbord
 	  t.Chesscofig = Chesscofig
 	}
+func (t *cfg_chesss_Chesss_Item) Clone() *cfg_chesss_Chesss_Item {
+	return &cfg_chesss_Chesss_Item{
+		Id:t.Id,
+		Chessbord:t.Chessbord,
+		Chesscofig:t.Chesscofig,
+	}
+}
 

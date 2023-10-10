@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_eliminateskill struct{
-Eliminateskill map[string]*Cfg_eliminateskill_Eliminateskill_Item
+	Eliminateskill map[string]*Cfg_eliminateskill_Eliminateskill_Item
 }
 type Cfg_eliminateskill_Eliminateskill_Item struct {
    /** 主键 */
@@ -43,4 +43,19 @@ func (t *Cfg_eliminateskill_Eliminateskill_Item) Init(Id int32,Nameid int32,Desc
 	  t.Heroskill = Heroskill
 	  t.Delaytime = Delaytime
 	}
+func (t *Cfg_eliminateskill_Eliminateskill_Item) Clone() *Cfg_eliminateskill_Eliminateskill_Item {
+	return &Cfg_eliminateskill_Eliminateskill_Item{
+		Id:t.Id,
+		Nameid:t.Nameid,
+		Descriptionid:t.Descriptionid,
+		Skilltype:t.Skilltype,
+		Deplete:t.Deplete,
+		Eliminateid:t.Eliminateid,
+		Skillicon:t.Skillicon,
+		Bottomframe:t.Bottomframe,
+		Effectskillok:t.Effectskillok,
+		Heroskill:t.Heroskill,
+		Delaytime:t.Delaytime,
+	}
+}
 

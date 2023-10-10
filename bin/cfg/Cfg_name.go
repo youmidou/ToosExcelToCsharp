@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_name struct{
-Name map[string]*Cfg_name_Name_Item
+	Name map[string]*Cfg_name_Name_Item
 }
 type Cfg_name_Name_Item struct {
    /** 主键 */
@@ -19,4 +19,11 @@ func (t *Cfg_name_Name_Item) Init(Id int32,Name string,Icon string) {
 	  t.Name = Name
 	  t.Icon = Icon
 	}
+func (t *Cfg_name_Name_Item) Clone() *Cfg_name_Name_Item {
+	return &Cfg_name_Name_Item{
+		Id:t.Id,
+		Name:t.Name,
+		Icon:t.Icon,
+	}
+}
 

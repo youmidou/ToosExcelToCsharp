@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_qchess struct{
-Qchess map[string]*Cfg_qchess_Qchess_Item
+	Qchess map[string]*Cfg_qchess_Qchess_Item
 }
 type Cfg_qchess_Qchess_Item struct {
    /** 棋子ID */
@@ -78,4 +78,29 @@ func (t *Cfg_qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int3
 	  t.Traileffect = Traileffect
 	  t.Cheesactiveeffect = Cheesactiveeffect
 	}
+func (t *Cfg_qchess_Qchess_Item) Clone() *Cfg_qchess_Qchess_Item {
+	return &Cfg_qchess_Qchess_Item{
+		Id:t.Id,
+		Name:t.Name,
+		Type:t.Type,
+		Color:t.Color,
+		Effect:t.Effect,
+		Prefabid:t.Prefabid,
+		Cheesescale:t.Cheesescale,
+		Depotid:t.Depotid,
+		Trigger:t.Trigger,
+		Usepriority:t.Usepriority,
+		Bornpriority:t.Bornpriority,
+		Compositeeffect:t.Compositeeffect,
+		Prompteffect:t.Prompteffect,
+		Choseeffect:t.Choseeffect,
+		Flipeffect:t.Flipeffect,
+		Cheescompositeeffect:t.Cheescompositeeffect,
+		Cheesbordgroweffect:t.Cheesbordgroweffect,
+		Activewaiteffect:t.Activewaiteffect,
+		Cheesactivewaiteffect:t.Cheesactivewaiteffect,
+		Traileffect:t.Traileffect,
+		Cheesactiveeffect:t.Cheesactiveeffect,
+	}
+}
 

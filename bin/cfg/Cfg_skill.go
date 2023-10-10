@@ -4,8 +4,8 @@ package cfg
 author:yh 
 */
 type Cfg_skill struct{
-Skill map[string]*Cfg_skill_Skill_Item
-Skilleffect map[string]*Cfg_skill_Skilleffect_Item
+	Skill map[string]*Cfg_skill_Skill_Item
+	Skilleffect map[string]*Cfg_skill_Skilleffect_Item
 }
 type Cfg_skill_Skill_Item struct {
    /** 主键id */
@@ -50,6 +50,23 @@ func (t *Cfg_skill_Skill_Item) Init(Id int32,Skillname string,Skillaction string
 	  t.Action = Action
 	  t.Effect = Effect
 	}
+func (t *Cfg_skill_Skill_Item) Clone() *Cfg_skill_Skill_Item {
+	return &Cfg_skill_Skill_Item{
+		Id:t.Id,
+		Skillname:t.Skillname,
+		Skillaction:t.Skillaction,
+		Atkrange:t.Atkrange,
+		Skill:t.Skill,
+		Target:t.Target,
+		Range:t.Range,
+		Bullet:t.Bullet,
+		Prefab:t.Prefab,
+		Speed:t.Speed,
+		Actiontime:t.Actiontime,
+		Action:t.Action,
+		Effect:t.Effect,
+	}
+}
 
 type Cfg_skill_Skilleffect_Item struct {
    /** 主键 */
@@ -76,4 +93,15 @@ func (t *Cfg_skill_Skilleffect_Item) Init(Id int32,Target int32,EffectType int32
 	  t.HitPoint = HitPoint
 	  t.Hitsound = Hitsound
 	}
+func (t *Cfg_skill_Skilleffect_Item) Clone() *Cfg_skill_Skilleffect_Item {
+	return &Cfg_skill_Skilleffect_Item{
+		Id:t.Id,
+		Target:t.Target,
+		EffectType:t.EffectType,
+		Value:t.Value,
+		HitEffect:t.HitEffect,
+		HitPoint:t.HitPoint,
+		Hitsound:t.Hitsound,
+	}
+}
 

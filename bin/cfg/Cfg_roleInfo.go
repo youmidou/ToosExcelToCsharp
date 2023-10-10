@@ -4,7 +4,7 @@ package cfg
 author:yh 
 */
 type Cfg_roleInfo struct{
-RoleInfo map[string]*Cfg_roleInfo_RoleInfo_Item
+	RoleInfo map[string]*Cfg_roleInfo_RoleInfo_Item
 }
 type Cfg_roleInfo_RoleInfo_Item struct {
    /** ID:1~999999 */
@@ -34,4 +34,16 @@ func (t *Cfg_roleInfo_RoleInfo_Item) Init(id string,name string,model string,ico
 	  t.walkSpeed = walkSpeed
 	  t.runSpeed = runSpeed
 	}
+func (t *Cfg_roleInfo_RoleInfo_Item) Clone() *Cfg_roleInfo_RoleInfo_Item {
+	return &Cfg_roleInfo_RoleInfo_Item{
+		id:t.id,
+		name:t.name,
+		model:t.model,
+		icon:t.icon,
+		hp:t.hp,
+		roundSpeed:t.roundSpeed,
+		walkSpeed:t.walkSpeed,
+		runSpeed:t.runSpeed,
+	}
+}
 
