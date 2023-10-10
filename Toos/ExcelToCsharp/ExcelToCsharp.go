@@ -56,8 +56,9 @@ func main() {
 		m.Hang()
 		return
 	}
+	output := "../Hotfix/ExcelConfig"
 
-	output := "./bin/cfg_csharp" //./Cx_output
+	//output := "./bin/cfg_csharp" //./Cx_output
 	m.DeleteFiles(output, ".cs")
 
 	for _, fileName := range fileNames {

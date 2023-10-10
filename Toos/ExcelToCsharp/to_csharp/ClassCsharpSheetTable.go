@@ -107,10 +107,10 @@ func (t *ClassCsharpSheetTable) GetcTypeName(index int) string {
 	}
 	switch ctype {
 	case t_int:
-		ctype = "int32"
+		ctype = "int"
 	case t_string:
 	case t_float:
-		ctype = "float64"
+		ctype = "float"
 	case t_strings:
 	default:
 		ctype = t_string
@@ -151,13 +151,16 @@ func (t *ClassCsharpSheetTable) DoClass() {
 		if cname == "" {
 			continue
 		}
-		t.WLine("	  t.%s = %s;", cname, cname)
+		t.WLine("	  this.%s = %s;", cname, cname)
 	}
 	t.WLine("	}")
+
+	t.WLine("	public %s(){}", t.classBaseInfoName)
 	//--------------------------------------------------------------
 	//克隆
 	t.WLine("	public %s Clone()", t.classBaseInfoName)
 	t.WLine("	{")
+
 	t.WLine("		return new %s(){", t.classBaseInfoName)
 	baseInfo_data = ""
 	//添加参数
@@ -167,9 +170,10 @@ func (t *ClassCsharpSheetTable) DoClass() {
 		}
 		//zhushi := t.GetcTypeAnnotation(index)
 		//t.WLine("   /** %s */", zhushi)
-		t.WLine("			%s:t.%s,", cname, cname)
+		t.WLine("			%s = this.%s,", cname, cname)
 	}
-	t.WLine("		}")
+	t.WLine("		};")
+
 	t.WLine("	}")
 	t.WLine("}")
 }

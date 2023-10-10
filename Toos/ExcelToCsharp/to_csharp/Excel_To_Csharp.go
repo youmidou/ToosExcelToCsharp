@@ -64,7 +64,7 @@ func (t *ExcelToCsharp) OpenExcelFile(fileName string, filePath string, output s
 
 // DoGoTableClass
 func (t *ExcelToCsharp) DoClassTable(f *excelize.File, sheetlist []string) {
-	t.WLine("package cfg")
+	//t.WLine("package cfg")
 	t.WLine("/**")
 	// 获取当前时间
 	//currentTime := time.Now()
@@ -117,8 +117,9 @@ func (t *ExcelToCsharp) DoAllIntegrate() {
 	for _, table := range t.SheetTableMap {
 		t.WLine(table.GetContent())
 	}
-
 	//生成json 配置文件
+
+	t.WLine("}")
 
 }
 func (t *ExcelToCsharp) DoSheetTable(f *excelize.File, sheetName string) {
