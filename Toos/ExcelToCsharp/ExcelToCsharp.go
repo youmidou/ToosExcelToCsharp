@@ -56,15 +56,15 @@ func main() {
 		m.Hang()
 		return
 	}
-	m.DeleteFiles("./bin/cfg", ".go")
-	m.DeleteFiles("./bin/cfg_json", ".json")
+
+	output := "./bin/cfg_csharp" //./Cx_output
+	m.DeleteFiles(output, ".cs")
 
 	for _, fileName := range fileNames {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &to_csharp.ExcelToCsharp{}
 			t.Init()
-			output := "./bin/cfg" //./Cx_output
 			t.OpenExcelFile(fileName, filePath, output)
 		}
 	}
