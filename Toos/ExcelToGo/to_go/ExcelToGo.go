@@ -27,11 +27,6 @@ type ExcelToGo struct {
 	F        *excelize.File
 	Output   string //输出生成文件路径 ./Cx_output
 	FileName string //文件名字
-	//ResetItem
-	SheetName           string   //内名
-	ctypeNameList       []string //参数名字
-	ctypeList           []string //类型
-	ctypeAnnotationList []string //注释
 
 	classBaseName     string
 	classBaseInfoName string
@@ -47,51 +42,6 @@ type ExcelToGo struct {
 
 func (t *ExcelToGo) Init() {
 	t.SheetTableMap = make(map[string]*ClassGoSheetTable)
-}
-
-func (t *ExcelToGo) GetcTypeName(index int) string {
-	//返回名字 默认int
-	ctype := ""
-	if index < len(t.ctypeList) {
-		ctype = t.ctypeList[index]
-	}
-	switch ctype {
-	case t_int:
-		ctype = "int32"
-	case t_string:
-	case t_float:
-		ctype = "float64"
-	case t_strings:
-	default:
-		ctype = t_string
-
-	}
-	return ctype
-}
-
-// 默认值
-func (t *ExcelToGo) GetcTypeValue(index int) string {
-	//返回值
-	ctype := t.GetcTypeName(index)
-	switch ctype {
-	case "int":
-		return "0"
-	case "float":
-		return "0f"
-	case "string":
-		return "\"\""
-
-	case "ints":
-		return "null"
-	case "floats":
-		return "null"
-	case "strings":
-		return "\"\""
-	default:
-		return "\"\""
-	}
-	//float
-	return ctype
 }
 
 // 打开
@@ -177,12 +127,6 @@ func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 	q.DoBaseInfo(rows)
 	q.DoClass()
 	t.SheetTableMap[sheetName] = q
-
-	t.SheetName = sheetName
-	t.classBaseName = fmt.Sprintf("%s", t.SheetName)
-
-	//t.DoBaseInfo(rows)
-	//t.DocfgClass(rows)
 }
 func (t *ExcelToGo) SaveCsharpFile() {
 	//dirPath := "./Cx_output"

@@ -51,6 +51,31 @@ func (t *ClassGoSheetTable) DoBaseInfo(rows [][]string) {
 	}
 }
 
+// 默认值
+func (t *ClassGoSheetTable) GetcTypeValue(index int) string {
+	//返回值
+	ctype := t.GetcTypeName(index)
+	switch ctype {
+	case "int":
+		return "0"
+	case "float":
+		return "0f"
+	case "string":
+		return "\"\""
+
+	case "ints":
+		return "null"
+	case "floats":
+		return "null"
+	case "strings":
+		return "\"\""
+	default:
+		return "\"\""
+	}
+	//float
+	return ctype
+}
+
 // 获取注释
 func (t *ClassGoSheetTable) GetcTypeAnnotation(index int) string {
 	zhushi := ""
