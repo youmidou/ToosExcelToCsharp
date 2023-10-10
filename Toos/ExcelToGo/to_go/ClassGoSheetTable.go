@@ -4,6 +4,13 @@ import (
 	"fmt"
 )
 
+const (
+	t_int     = "int"
+	t_float   = "float"
+	t_string  = "string"
+	t_strings = "string[]"
+)
+
 type ClassGoSheetTable struct {
 	FileName            string //文件名字
 	SheetName           string //表名字

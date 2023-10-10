@@ -17,13 +17,6 @@ import (
 	"time"
 )
 
-const (
-	t_int     = "int"
-	t_float   = "float"
-	t_string  = "string"
-	t_strings = "string[]"
-)
-
 type ExcelToGo struct {
 	F        *excelize.File
 	output   string //输出生成文件路径 ./Cx_output
