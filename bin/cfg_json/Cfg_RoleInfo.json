@@ -1,0 +1,11 @@
+{
+	"RoleInfo":{
+		"1":{"id":"1","name":"任务","model":"","icon":"46_11100033","hp":"100","roundSpeed":"10","walkSpeed":"0.8","runSpeed":"2"},
+		"2":{"id":"2","name":"时间","model":"Fighter","icon":"46_11100033","hp":"100","roundSpeed":"10","walkSpeed":"0.8","runSpeed":"2"},
+		"3":{"id":"3","name":"第A点","model":"Fighter","icon":"46_11100033","hp":"100","roundSpeed":"10","walkSpeed":"0.8","runSpeed":"2"},
+		"200":{"id":"200","name":"wawa","model":"Fighter","icon":"46_11100033","hp":"","roundSpeed":"","walkSpeed":"","runSpeed":""},
+		"300":{"id":"300","name":"biuniu","model":"Fighter","icon":"46_11100033","hp":"","roundSpeed":"","walkSpeed":"","runSpeed":""},
+		"55":{"id":"55","name":"","model":"","icon":"","hp":"","roundSpeed":"","walkSpeed":"0.8","runSpeed":""},
+	},
+
+}

@@ -1,0 +1,11 @@
+{
+	"Aiplayer":{
+		"1":{"Id":"1","Name":"哈哈哈哈","Icon":"1001.png","Roleid":"1001","Aimode":"1","Cupnum":"0","Ai":"1"},
+		"2":{"Id":"2","Name":"真不错啊","Icon":"1001.png","Roleid":"1002","Aimode":"1","Cupnum":"0","Ai":"1"},
+		"3":{"Id":"3","Name":"天下第一","Icon":"1001.png","Roleid":"1003","Aimode":"1","Cupnum":"0","Ai":"1"},
+		"4":{"Id":"4","Name":"三消大神","Icon":"1001.png","Roleid":"1004","Aimode":"1","Cupnum":"0","Ai":"1"},
+		"5":{"Id":"5","Name":"开心消除","Icon":"1001.png","Roleid":"1005","Aimode":"1","Cupnum":"0","Ai":"1"},
+		"":{"Id":"","Name":"","Icon":"","Roleid":"","Aimode":"","Cupnum":"","Ai":""},
+	},
+
+}
