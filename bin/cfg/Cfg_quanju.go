@@ -1,12 +1,12 @@
 package cfg
 /**
-由 Cfg_quanju.xlsx excel文件生成 ...
+由 Cfg_Quanju.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_quanju struct{
-	Quanju map[string]*Cfg_quanju_Quanju_Item
+type Cfg_Quanju struct{
+	Quanju map[string]*Cfg_Quanju_Quanju_Item
 }
-type Cfg_quanju_Quanju_Item struct {
+type Cfg_Quanju_Quanju_Item struct {
    /** 唯一值 */
 	Id int32 `json:"Id"`
    /** 消除单个棋子积分值 */
@@ -30,7 +30,7 @@ type Cfg_quanju_Quanju_Item struct {
    /** 普攻技能延迟使用时间 */
 	Skilltime int32 `json:"Skilltime"`
 }
-func (t *Cfg_quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,Stepmax int32,Connecttime int32,Connectscore int32,BlessType string,Skilltime int32) {
+func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,Stepmax int32,Connecttime int32,Connectscore int32,BlessType string,Skilltime int32) {
 	  t.Id = Id
 	  t.Score = Score
 	  t.Damage = Damage
@@ -43,8 +43,8 @@ func (t *Cfg_quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float
 	  t.BlessType = BlessType
 	  t.Skilltime = Skilltime
 	}
-func (t *Cfg_quanju_Quanju_Item) Clone() *Cfg_quanju_Quanju_Item {
-	return &Cfg_quanju_Quanju_Item{
+func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
+	return &Cfg_Quanju_Quanju_Item{
 		Id:t.Id,
 		Score:t.Score,
 		Damage:t.Damage,

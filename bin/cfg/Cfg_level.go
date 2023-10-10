@@ -1,12 +1,12 @@
 package cfg
 /**
-由 Cfg_level.xlsx excel文件生成 ...
+由 Cfg_Level.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_level struct{
-	Level map[string]*Cfg_level_Level_Item
+type Cfg_Level struct{
+	Level map[string]*Cfg_Level_Level_Item
 }
-type Cfg_level_Level_Item struct {
+type Cfg_Level_Level_Item struct {
    /** ID:1~999999 */
 	Id int32 `json:"Id"`
    /** 战斗模式 */
@@ -40,7 +40,7 @@ type Cfg_level_Level_Item struct {
    /** 背景音乐 */
 	Music string `json:"Music"`
 }
-func (t *Cfg_level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int32,Performance int32,Controlcamera int32,Fighttime int32,Overtime int32,BattlefieldSize string,Rolebuild string,Chess string,Chessreset string,Chesshight int32,Chesswidth int32,Chessres string,Music string) {
+func (t *Cfg_Level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int32,Performance int32,Controlcamera int32,Fighttime int32,Overtime int32,BattlefieldSize string,Rolebuild string,Chess string,Chessreset string,Chesshight int32,Chesswidth int32,Chessres string,Music string) {
 	  t.Id = Id
 	  t.Type = Type
 	  t.Cup = Cup
@@ -58,8 +58,8 @@ func (t *Cfg_level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int3
 	  t.Chessres = Chessres
 	  t.Music = Music
 	}
-func (t *Cfg_level_Level_Item) Clone() *Cfg_level_Level_Item {
-	return &Cfg_level_Level_Item{
+func (t *Cfg_Level_Level_Item) Clone() *Cfg_Level_Level_Item {
+	return &Cfg_Level_Level_Item{
 		Id:t.Id,
 		Type:t.Type,
 		Cup:t.Cup,

@@ -12,6 +12,7 @@ import (
 	"io/ioutil"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -189,4 +190,30 @@ func (t *ExcelToGoMain) Hang() {
 	fmt.Printf("kill process exit ------- signal:[%v]", s)
 	//log4.Info("kill process exit ------- signal:[%v]", s)
 
+}
+func (t *ExcelToGoMain) DeleteFiles(directoryPath string, suffix string) {
+	// 使用Walk函数遍历目录
+	err := filepath.Walk(directoryPath, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		// 跳过目录本身
+		if path == directoryPath {
+			return nil
+		}
+		// 检查文件扩展名是否为.cs（不区分大小写）
+		if !info.IsDir() && strings.EqualFold(filepath.Ext(path), suffix) {
+			err := os.Remove(path)
+			if err != nil {
+				fmt.Println("无法删除文件:", err)
+			} else {
+				fmt.Println("已删除文件:", path)
+			}
+		}
+		return nil
+	})
+
+	if err != nil {
+		fmt.Println("遍历目录时出错:", err)
+	}
 }

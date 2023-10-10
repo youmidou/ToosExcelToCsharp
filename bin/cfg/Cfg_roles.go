@@ -1,12 +1,12 @@
 package cfg
 /**
-由 Cfg_roles.xlsx excel文件生成 ...
+由 Cfg_Roles.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_roles struct{
-	Role map[string]*Cfg_roles_Role_Item
+type Cfg_Roles struct{
+	Role map[string]*Cfg_Roles_Role_Item
 }
-type Cfg_roles_Role_Item struct {
+type Cfg_Roles_Role_Item struct {
    /** 主键 */
 	Id int32 `json:"Id"`
    /** 角色资源 */
@@ -50,7 +50,7 @@ type Cfg_roles_Role_Item struct {
    /** 角色激活奖杯数量 */
 	Activation int32 `json:"Activation"`
 }
-func (t *Cfg_roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Modelsize int32,Levelupeffect int32,Dieeffect int32,Property string,Bloodline string,Bloodlength string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
+func (t *Cfg_Roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Modelsize int32,Levelupeffect int32,Dieeffect int32,Property string,Bloodline string,Bloodlength string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Show = Show
@@ -73,8 +73,8 @@ func (t *Cfg_roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32
 	  t.Buy = Buy
 	  t.Activation = Activation
 	}
-func (t *Cfg_roles_Role_Item) Clone() *Cfg_roles_Role_Item {
-	return &Cfg_roles_Role_Item{
+func (t *Cfg_Roles_Role_Item) Clone() *Cfg_Roles_Role_Item {
+	return &Cfg_Roles_Role_Item{
 		Id:t.Id,
 		Prefab:t.Prefab,
 		Show:t.Show,

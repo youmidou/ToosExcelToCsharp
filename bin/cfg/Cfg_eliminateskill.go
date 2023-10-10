@@ -1,12 +1,12 @@
 package cfg
 /**
-由 Cfg_eliminateskill.xlsx excel文件生成 ...
+由 Cfg_Eliminateskill.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_eliminateskill struct{
-	Eliminateskill map[string]*Cfg_eliminateskill_Eliminateskill_Item
+type Cfg_Eliminateskill struct{
+	Eliminateskill map[string]*Cfg_Eliminateskill_Eliminateskill_Item
 }
-type Cfg_eliminateskill_Eliminateskill_Item struct {
+type Cfg_Eliminateskill_Eliminateskill_Item struct {
    /** 主键 */
 	Id int32 `json:"Id"`
    /** 文本id */
@@ -30,7 +30,7 @@ type Cfg_eliminateskill_Eliminateskill_Item struct {
    /** 英雄使用技能延迟时间 */
 	Delaytime int32 `json:"Delaytime"`
 }
-func (t *Cfg_eliminateskill_Eliminateskill_Item) Init(Id int32,Nameid int32,Descriptionid int32,Skilltype int32,Deplete string,Eliminateid int32,Skillicon string,Bottomframe string,Effectskillok int32,Heroskill int32,Delaytime int32) {
+func (t *Cfg_Eliminateskill_Eliminateskill_Item) Init(Id int32,Nameid int32,Descriptionid int32,Skilltype int32,Deplete string,Eliminateid int32,Skillicon string,Bottomframe string,Effectskillok int32,Heroskill int32,Delaytime int32) {
 	  t.Id = Id
 	  t.Nameid = Nameid
 	  t.Descriptionid = Descriptionid
@@ -43,8 +43,8 @@ func (t *Cfg_eliminateskill_Eliminateskill_Item) Init(Id int32,Nameid int32,Desc
 	  t.Heroskill = Heroskill
 	  t.Delaytime = Delaytime
 	}
-func (t *Cfg_eliminateskill_Eliminateskill_Item) Clone() *Cfg_eliminateskill_Eliminateskill_Item {
-	return &Cfg_eliminateskill_Eliminateskill_Item{
+func (t *Cfg_Eliminateskill_Eliminateskill_Item) Clone() *Cfg_Eliminateskill_Eliminateskill_Item {
+	return &Cfg_Eliminateskill_Eliminateskill_Item{
 		Id:t.Id,
 		Nameid:t.Nameid,
 		Descriptionid:t.Descriptionid,

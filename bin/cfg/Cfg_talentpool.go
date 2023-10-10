@@ -1,12 +1,12 @@
 package cfg
 /**
-由 Cfg_talentpool.xlsx excel文件生成 ...
+由 Cfg_Talentpool.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_talentpool struct{
-	Talentpool map[string]*Cfg_talentpool_Talentpool_Item
+type Cfg_Talentpool struct{
+	Talentpool map[string]*Cfg_Talentpool_Talentpool_Item
 }
-type Cfg_talentpool_Talentpool_Item struct {
+type Cfg_Talentpool_Talentpool_Item struct {
    /** 主键id */
 	Id int32 `json:"Id"`
    /** 英雄等级 */
@@ -16,14 +16,14 @@ type Cfg_talentpool_Talentpool_Item struct {
    /** 天赋池 */
 	TalentPool string `json:"TalentPool"`
 }
-func (t *Cfg_talentpool_Talentpool_Item) Init(Id int32,Level int32,TalentType int32,TalentPool string) {
+func (t *Cfg_Talentpool_Talentpool_Item) Init(Id int32,Level int32,TalentType int32,TalentPool string) {
 	  t.Id = Id
 	  t.Level = Level
 	  t.TalentType = TalentType
 	  t.TalentPool = TalentPool
 	}
-func (t *Cfg_talentpool_Talentpool_Item) Clone() *Cfg_talentpool_Talentpool_Item {
-	return &Cfg_talentpool_Talentpool_Item{
+func (t *Cfg_Talentpool_Talentpool_Item) Clone() *Cfg_Talentpool_Talentpool_Item {
+	return &Cfg_Talentpool_Talentpool_Item{
 		Id:t.Id,
 		Level:t.Level,
 		TalentType:t.TalentType,

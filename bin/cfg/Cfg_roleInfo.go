@@ -1,12 +1,12 @@
 package cfg
 /**
-由 Cfg_roleInfo.xlsx excel文件生成 ...
+由 Cfg_RoleInfo.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_roleInfo struct{
-	RoleInfo map[string]*Cfg_roleInfo_RoleInfo_Item
+type Cfg_RoleInfo struct{
+	RoleInfo map[string]*Cfg_RoleInfo_RoleInfo_Item
 }
-type Cfg_roleInfo_RoleInfo_Item struct {
+type Cfg_RoleInfo_RoleInfo_Item struct {
    /** ID:1~999999 */
 	id string `json:"id"`
    /** 角色名 */
@@ -24,7 +24,7 @@ type Cfg_roleInfo_RoleInfo_Item struct {
    /** 跑步速度 */
 	runSpeed string `json:"runSpeed"`
 }
-func (t *Cfg_roleInfo_RoleInfo_Item) Init(id string,name string,model string,icon string,hp string,roundSpeed string,walkSpeed float64,runSpeed string) {
+func (t *Cfg_RoleInfo_RoleInfo_Item) Init(id string,name string,model string,icon string,hp string,roundSpeed string,walkSpeed float64,runSpeed string) {
 	  t.id = id
 	  t.name = name
 	  t.model = model
@@ -34,8 +34,8 @@ func (t *Cfg_roleInfo_RoleInfo_Item) Init(id string,name string,model string,ico
 	  t.walkSpeed = walkSpeed
 	  t.runSpeed = runSpeed
 	}
-func (t *Cfg_roleInfo_RoleInfo_Item) Clone() *Cfg_roleInfo_RoleInfo_Item {
-	return &Cfg_roleInfo_RoleInfo_Item{
+func (t *Cfg_RoleInfo_RoleInfo_Item) Clone() *Cfg_RoleInfo_RoleInfo_Item {
+	return &Cfg_RoleInfo_RoleInfo_Item{
 		id:t.id,
 		name:t.name,
 		model:t.model,

@@ -1,12 +1,12 @@
 package cfg
 /**
-由 Cfg_damagecalculation.xlsx excel文件生成 ...
+由 Cfg_Damagecalculation.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_damagecalculation struct{
-	Damage map[string]*Cfg_damagecalculation_Damage_Item
+type Cfg_Damagecalculation struct{
+	Damage map[string]*Cfg_Damagecalculation_Damage_Item
 }
-type Cfg_damagecalculation_Damage_Item struct {
+type Cfg_Damagecalculation_Damage_Item struct {
    /** 主键id */
 	Id int32 `json:"Id"`
    /** 消除类型 */
@@ -16,14 +16,14 @@ type Cfg_damagecalculation_Damage_Item struct {
    /** 结算类型 */
 	DamageType int32 `json:"DamageType"`
 }
-func (t *Cfg_damagecalculation_Damage_Item) Init(Id int32,EliminaTionType int32,Color int32,DamageType int32) {
+func (t *Cfg_Damagecalculation_Damage_Item) Init(Id int32,EliminaTionType int32,Color int32,DamageType int32) {
 	  t.Id = Id
 	  t.EliminaTionType = EliminaTionType
 	  t.Color = Color
 	  t.DamageType = DamageType
 	}
-func (t *Cfg_damagecalculation_Damage_Item) Clone() *Cfg_damagecalculation_Damage_Item {
-	return &Cfg_damagecalculation_Damage_Item{
+func (t *Cfg_Damagecalculation_Damage_Item) Clone() *Cfg_Damagecalculation_Damage_Item {
+	return &Cfg_Damagecalculation_Damage_Item{
 		Id:t.Id,
 		EliminaTionType:t.EliminaTionType,
 		Color:t.Color,

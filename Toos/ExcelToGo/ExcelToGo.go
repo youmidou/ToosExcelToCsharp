@@ -56,6 +56,9 @@ func main() {
 		m.Hang()
 		return
 	}
+	m.DeleteFiles("./bin/cfg", ".go")
+	m.DeleteFiles("./bin/cfg_json", ".json")
+
 	for _, fileName := range fileNames {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
