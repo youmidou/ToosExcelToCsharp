@@ -1,12 +1,12 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_qchess.xlsx excel文件生成 ...
+由 Cfg_qchess.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_qchess struct{
-Qchess map[string]*cfg_qchess_Qchess_Item
+type Cfg_qchess struct{
+Qchess map[string]*Cfg_qchess_Qchess_Item
 }
-type cfg_qchess_Qchess_Item struct {
+type Cfg_qchess_Qchess_Item struct {
    /** 棋子ID */
 	Id int32 
    /** 棋子名称 */
@@ -55,7 +55,7 @@ type cfg_qchess_Qchess_Item struct {
    /** 激活特效（棋子本身） */
 	Cheesactiveeffect int32 
 }
-func (t *cfg_qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,Effect int32,Prefabid int32,Cheesescale string,Depotid int32,Trigger int32,Usepriority int32,Bornpriority int32,Compositeeffect int32,Prompteffect int32,Choseeffect int32,Flipeffect int32,Cheescompositeeffect int32,Cheesbordgroweffect int32,Activewaiteffect int32,Cheesactivewaiteffect int32,Traileffect int32,Cheesactiveeffect int32) {
+func (t *Cfg_qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,Effect int32,Prefabid int32,Cheesescale string,Depotid int32,Trigger int32,Usepriority int32,Bornpriority int32,Compositeeffect int32,Prompteffect int32,Choseeffect int32,Flipeffect int32,Cheescompositeeffect int32,Cheesbordgroweffect int32,Activewaiteffect int32,Cheesactivewaiteffect int32,Traileffect int32,Cheesactiveeffect int32) {
 	  t.Id = Id
 	  t.Name = Name
 	  t.Type = Type

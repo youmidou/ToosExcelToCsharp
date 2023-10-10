@@ -1,4 +1,4 @@
-package ExcelConfig
+package cfg
 /**
 由 cfg_damagecalculation.xlsx excel文件生成 ...
 author:yh 

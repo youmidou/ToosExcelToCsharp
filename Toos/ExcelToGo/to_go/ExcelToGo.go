@@ -120,7 +120,7 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string) {
 
 // DoGoTableClass
 func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist []string) {
-	t.WLine("package ExcelConfig")
+	t.WLine("package cfg")
 	t.WLine("/**")
 	// 获取当前时间
 	//currentTime := time.Now()

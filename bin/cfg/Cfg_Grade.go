@@ -1,13 +1,13 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_grade.xlsx excel文件生成 ...
+由 Cfg_Grade.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_grade struct{
-Grade map[string]*cfg_grade_Grade_Item
-RoleInfo map[string]*cfg_grade_RoleInfo_Item
+type Cfg_Grade struct{
+Grade map[string]*Cfg_Grade_Grade_Item
+RoleInfo map[string]*Cfg_Grade_RoleInfo_Item
 }
-type cfg_grade_Grade_Item struct {
+type Cfg_Grade_Grade_Item struct {
    /** 唯一值 */
 	Id int32 
    /** 等级 */
@@ -19,7 +19,7 @@ type cfg_grade_Grade_Item struct {
    /** 战斗角色模型缩放 */
 	RoleScale float64 
 }
-func (t *cfg_grade_Grade_Item) Init(Id int32,Rank int32,Score int32,Pondtype int32,RoleScale float64) {
+func (t *Cfg_Grade_Grade_Item) Init(Id int32,Rank int32,Score int32,Pondtype int32,RoleScale float64) {
 	  t.Id = Id
 	  t.Rank = Rank
 	  t.Score = Score
@@ -27,7 +27,7 @@ func (t *cfg_grade_Grade_Item) Init(Id int32,Rank int32,Score int32,Pondtype int
 	  t.RoleScale = RoleScale
 	}
 
-type cfg_grade_RoleInfo_Item struct {
+type Cfg_Grade_RoleInfo_Item struct {
    /** ID:1~999999 */
 	id string 
    /** 角色名 */
@@ -45,7 +45,7 @@ type cfg_grade_RoleInfo_Item struct {
    /** 跑步速度 */
 	runSpeed string 
 }
-func (t *cfg_grade_RoleInfo_Item) Init(id string,name string,model string,icon string,hp string,roundSpeed string,walkSpeed float64,runSpeed string) {
+func (t *Cfg_Grade_RoleInfo_Item) Init(id string,name string,model string,icon string,hp string,roundSpeed string,walkSpeed float64,runSpeed string) {
 	  t.id = id
 	  t.name = name
 	  t.model = model

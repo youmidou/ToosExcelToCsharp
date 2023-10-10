@@ -60,7 +60,7 @@ func main() {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &to_go.ExcelToGo{}
 			t.Init()
-			t.Output = "./bin/ExcelConfig" //./Cx_output
+			t.Output = "./bin/cfg" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)
 		}
 	}

@@ -1,12 +1,12 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_roles.xlsx excel文件生成 ...
+由 Cfg_roles.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_roles struct{
-Role map[string]*cfg_roles_Role_Item
+type Cfg_roles struct{
+Role map[string]*Cfg_roles_Role_Item
 }
-type cfg_roles_Role_Item struct {
+type Cfg_roles_Role_Item struct {
    /** 主键 */
 	Id int32 
    /** 角色资源 */
@@ -50,7 +50,7 @@ type cfg_roles_Role_Item struct {
    /** 角色激活奖杯数量 */
 	Activation int32 
 }
-func (t *cfg_roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Modelsize int32,Levelupeffect int32,Dieeffect int32,Property string,Bloodline string,Bloodlength string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
+func (t *Cfg_roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Modelsize int32,Levelupeffect int32,Dieeffect int32,Property string,Bloodline string,Bloodlength string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Show = Show

@@ -1,12 +1,12 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_effect.xlsx excel文件生成 ...
+由 Cfg_Effect.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_effect struct{
-Effect map[string]*cfg_effect_Effect_Item
+type Cfg_Effect struct{
+Effect map[string]*Cfg_Effect_Effect_Item
 }
-type cfg_effect_Effect_Item struct {
+type Cfg_Effect_Effect_Item struct {
    /** 主键 */
 	Id int32 
    /** 特效资源 */
@@ -22,7 +22,7 @@ type cfg_effect_Effect_Item struct {
    /** 缩放系数 */
 	Scel float64 
 }
-func (t *cfg_effect_Effect_Item) Init(Id int32,Effectres string,Des string,Time int32,Node int32,Delay int32,Scel float64) {
+func (t *Cfg_Effect_Effect_Item) Init(Id int32,Effectres string,Des string,Time int32,Node int32,Delay int32,Scel float64) {
 	  t.Id = Id
 	  t.Effectres = Effectres
 	  t.Des = Des

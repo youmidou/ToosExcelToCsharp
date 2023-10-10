@@ -39,7 +39,6 @@ func main() {
 		}
 		fmt.Println("Directory created successfully!")
 	}
-
 	files, err := os.Open(dirPath)
 	if err != nil {
 		fmt.Println(err)

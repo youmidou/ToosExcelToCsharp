@@ -1,12 +1,12 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_teshuchess.xlsx excel文件生成 ...
+由 Cfg_teshuchess.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_teshuchess struct{
-Teshuchess map[string]*cfg_teshuchess_Teshuchess_Item
+type Cfg_teshuchess struct{
+Teshuchess map[string]*Cfg_teshuchess_Teshuchess_Item
 }
-type cfg_teshuchess_Teshuchess_Item struct {
+type Cfg_teshuchess_Teshuchess_Item struct {
    /** 主键 */
 	Id int32 
    /** 规则id */
@@ -30,7 +30,7 @@ type cfg_teshuchess_Teshuchess_Item struct {
    /** 重复生成 */
 	Repeatable int32 
 }
-func (t *cfg_teshuchess_Teshuchess_Item) Init(Id int32,Ruleid int32,Ruletype int32,Ismove int32,Choose int32,Remove int32,Remove1 int32,Remove2 int32,Remove3 int32,Time int32,Repeatable int32) {
+func (t *Cfg_teshuchess_Teshuchess_Item) Init(Id int32,Ruleid int32,Ruletype int32,Ismove int32,Choose int32,Remove int32,Remove1 int32,Remove2 int32,Remove3 int32,Time int32,Repeatable int32) {
 	  t.Id = Id
 	  t.Ruleid = Ruleid
 	  t.Ruletype = Ruletype

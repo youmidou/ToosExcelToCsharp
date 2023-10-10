@@ -1,12 +1,12 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_roleInfo.xlsx excel文件生成 ...
+由 Cfg_roleInfo.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_roleInfo struct{
-RoleInfo map[string]*cfg_roleInfo_RoleInfo_Item
+type Cfg_roleInfo struct{
+RoleInfo map[string]*Cfg_roleInfo_RoleInfo_Item
 }
-type cfg_roleInfo_RoleInfo_Item struct {
+type Cfg_roleInfo_RoleInfo_Item struct {
    /** ID:1~999999 */
 	id string 
    /** 角色名 */
@@ -24,7 +24,7 @@ type cfg_roleInfo_RoleInfo_Item struct {
    /** 跑步速度 */
 	runSpeed string 
 }
-func (t *cfg_roleInfo_RoleInfo_Item) Init(id string,name string,model string,icon string,hp string,roundSpeed string,walkSpeed float64,runSpeed string) {
+func (t *Cfg_roleInfo_RoleInfo_Item) Init(id string,name string,model string,icon string,hp string,roundSpeed string,walkSpeed float64,runSpeed string) {
 	  t.id = id
 	  t.name = name
 	  t.model = model

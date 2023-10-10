@@ -1,12 +1,12 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_quanju.xlsx excel文件生成 ...
+由 Cfg_quanju.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_quanju struct{
-Quanju map[string]*cfg_quanju_Quanju_Item
+type Cfg_quanju struct{
+Quanju map[string]*Cfg_quanju_Quanju_Item
 }
-type cfg_quanju_Quanju_Item struct {
+type Cfg_quanju_Quanju_Item struct {
    /** 唯一值 */
 	Id int32 
    /** 消除单个棋子积分值 */
@@ -30,7 +30,7 @@ type cfg_quanju_Quanju_Item struct {
    /** 普攻技能延迟使用时间 */
 	Skilltime int32 
 }
-func (t *cfg_quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,Stepmax int32,Connecttime int32,Connectscore int32,BlessType string,Skilltime int32) {
+func (t *Cfg_quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,Stepmax int32,Connecttime int32,Connectscore int32,BlessType string,Skilltime int32) {
 	  t.Id = Id
 	  t.Score = Score
 	  t.Damage = Damage

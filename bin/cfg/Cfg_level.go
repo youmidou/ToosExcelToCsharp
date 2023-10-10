@@ -1,12 +1,12 @@
-package ExcelConfig
+package cfg
 /**
-由 cfg_level.xlsx excel文件生成 ...
+由 Cfg_level.xlsx excel文件生成 ...
 author:yh 
 */
-type cfg_level struct{
-Level map[string]*cfg_level_Level_Item
+type Cfg_level struct{
+Level map[string]*Cfg_level_Level_Item
 }
-type cfg_level_Level_Item struct {
+type Cfg_level_Level_Item struct {
    /** ID:1~999999 */
 	Id int32 
    /** 战斗模式 */
@@ -40,7 +40,7 @@ type cfg_level_Level_Item struct {
    /** 背景音乐 */
 	Music string 
 }
-func (t *cfg_level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int32,Performance int32,Controlcamera int32,Fighttime int32,Overtime int32,BattlefieldSize string,Rolebuild string,Chess string,Chessreset string,Chesshight int32,Chesswidth int32,Chessres string,Music string) {
+func (t *Cfg_level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int32,Performance int32,Controlcamera int32,Fighttime int32,Overtime int32,BattlefieldSize string,Rolebuild string,Chess string,Chessreset string,Chesshight int32,Chesswidth int32,Chessres string,Music string) {
 	  t.Id = Id
 	  t.Type = Type
 	  t.Cup = Cup
