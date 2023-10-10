@@ -14,13 +14,12 @@ type ClassGoSheetTable struct {
 	CtypeNameList       []string
 	CtypeList           []string
 	CtypeAnnotationList []string
-	//base                *ExcelToGo
 }
 
-func (t *ClassGoSheetTable) Init(FileName string, SheetName string, base *ExcelToGo) {
+func (t *ClassGoSheetTable) Init(FileName string, SheetName string) {
 	t.FileName = FileName
 	t.SheetName = SheetName
-	//t.base = base
+
 }
 
 /*

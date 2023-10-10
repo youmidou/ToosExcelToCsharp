@@ -64,12 +64,12 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string) {
 	t.F = f
 	t.ExcelPath = filePath
 	t.file_content = ""
-	t.DoCsharpTable(f, sheetlist)
+	t.DoClassTable(f, sheetlist)
 	t.SaveCsharpFile()
 }
 
 // DoGoTableClass
-func (t *ExcelToGo) DoCsharpTable(f *excelize.File, sheetlist []string) {
+func (t *ExcelToGo) DoClassTable(f *excelize.File, sheetlist []string) {
 	t.WLine("package cfg")
 	t.WLine("/**")
 	// 获取当前时间
@@ -123,7 +123,7 @@ func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 
 	//t.SheetTableMap = make(map[string]*ClassGoSheetTable)
 	q := &ClassGoSheetTable{}
-	q.Init(t.FileName, sheetName, t)
+	q.Init(t.FileName, sheetName)
 	q.DoBaseInfo(rows)
 	q.DoClass()
 	t.SheetTableMap[sheetName] = q

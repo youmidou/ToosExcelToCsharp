@@ -1,0 +1,151 @@
+package to_json
+
+import (
+	"fmt"
+)
+
+type ClassJsonSheetTable struct {
+	FileName            string //文件名字
+	SheetName           string //表名字
+	file_class_content  string //
+	file_init_content   string //
+	file_content        string //最终str
+	classBaseInfoName   string
+	CtypeNameList       []string
+	CtypeList           []string
+	CtypeAnnotationList []string
+	//base                *ExcelToGo
+}
+
+func (t *ClassJsonSheetTable) Init(FileName string, SheetName string) {
+	t.FileName = FileName
+	t.SheetName = SheetName
+	//t.base = base
+}
+
+/*
+*
+0:规则第一行不要 备注用
+1:第二行 属性名字 当为空字符串 本列不做数据导入
+2：第三行 类型默认 int
+3:属性说明
+4:属性功能使用说明
+*/
+func (t *ClassJsonSheetTable) DoBaseInfo(rows [][]string) {
+	//基本信息
+	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
+	for x, row := range rows {
+		switch x {
+		case 0:
+		case 1:
+			t.CtypeNameList = row
+		case 2: //类型
+			t.CtypeList = row
+		case 3: //注释
+			t.CtypeAnnotationList = row
+		case 4:
+			//=====================================================
+		default:
+			break
+		}
+	}
+}
+
+// 默认值
+func (t *ClassJsonSheetTable) GetcTypeValue(index int) string {
+	//返回值
+	ctype := t.GetcTypeName(index)
+	switch ctype {
+	case "int":
+		return "0"
+	case "float":
+		return "0f"
+	case "string":
+		return "\"\""
+
+	case "ints":
+		return "null"
+	case "floats":
+		return "null"
+	case "strings":
+		return "\"\""
+	default:
+		return "\"\""
+	}
+	//float
+	return ctype
+}
+
+// 获取注释
+func (t *ClassJsonSheetTable) GetcTypeAnnotation(index int) string {
+	zhushi := ""
+	if index < len(t.CtypeAnnotationList) {
+		zhushi = t.CtypeAnnotationList[index]
+	}
+	return zhushi
+}
+func (t *ClassJsonSheetTable) GetcTypeName(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
+	switch ctype {
+	case t_int:
+		ctype = "int32"
+	case t_string:
+	case t_float:
+		ctype = "float64"
+	case t_strings:
+	default:
+		ctype = t_string
+
+	}
+	return ctype
+}
+func (t *ClassJsonSheetTable) DoClass() {
+	baseInfo_data := ""
+
+	t.WLine("type %s struct {", t.classBaseInfoName)
+	//添加参数
+	for index, cname := range t.CtypeNameList {
+		if cname == "" {
+			continue
+		}
+		ctype := t.GetcTypeName(index)
+		zhushi := t.GetcTypeAnnotation(index)
+		t.WLine("   /** %s */", zhushi)
+		t.WLine("	%s %s ", cname, ctype)
+		//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
+
+		_temp := ","
+		//拿到参数串
+		if index == len(t.CtypeNameList)-1 {
+			_temp = ""
+		}
+		baseInfo_data += cname + " " + ctype + _temp
+	}
+
+	t.WLine("}")
+
+	//构建函数  public FileNameInfo()
+	t.WLine("func (t *%s) Init(%s) {", t.classBaseInfoName, baseInfo_data)
+	//参数赋值
+	for _, cname := range t.CtypeNameList {
+		if cname == "" {
+			continue
+		}
+		t.WLine("	  t.%s = %s", cname, cname)
+	}
+	t.WLine("	}")
+
+}
+
+func (t *ClassJsonSheetTable) WLine(format string, a ...any) {
+	aline := fmt.Sprintf(format, a...)
+	t.file_content += aline + "\n"
+}
+
+func (t *ClassJsonSheetTable) GetContent() string {
+	return t.file_content
+}
