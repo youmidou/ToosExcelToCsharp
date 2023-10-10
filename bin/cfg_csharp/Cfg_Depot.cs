@@ -44,7 +44,6 @@ public class Cfg_Depot_depot_Item
 	public string Coordinate{ get; set; }
    /** 合成优先级 */
 	public int32 Priority{ get; set; }
-}
 	public Cfg_Depot_depot_Item(int32 Id,int32 Detype,int32 DispelType,string Coordinate,int32 Priority)
 	{
 	  t.Id = Id;
@@ -53,14 +52,15 @@ public class Cfg_Depot_depot_Item
 	  t.Coordinate = Coordinate;
 	  t.Priority = Priority;
 	}
-public Cfg_Depot_depot_Item Clone()
+	public Cfg_Depot_depot_Item Clone()
 	{
-	return new Cfg_Depot_depot_Item(){
-		Id:t.Id,
-		Detype:t.Detype,
-		DispelType:t.DispelType,
-		Coordinate:t.Coordinate,
-		Priority:t.Priority,
+		return new Cfg_Depot_depot_Item(){
+			Id:t.Id,
+			Detype:t.Detype,
+			DispelType:t.DispelType,
+			Coordinate:t.Coordinate,
+			Priority:t.Priority,
+		}
 	}
 }
 

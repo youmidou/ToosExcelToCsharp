@@ -11,14 +11,6 @@ namespace Hotfix.ExcelConfig
 author:yh 
 */
 public class Cfg_Skill{
-	public static Dictionary<string,Cfg_Skill_Skilleffect_Item> Skilleffect = new Dictionary<string,Cfg_Skill_Skilleffect_Item>()
-	{
-		["1"] = new Cfg_Skill_Skilleffect_Item("1","2","1","10000","10011","1",""),
-		["2"] = new Cfg_Skill_Skilleffect_Item("2","2","1","10000","10011","1",""),
-		["3"] = new Cfg_Skill_Skilleffect_Item("3","2","1","10000","10011","1",""),
-		["4"] = new Cfg_Skill_Skilleffect_Item("4","2","1","10000","10011","1",""),
-	};
-
 	public static Dictionary<string,Cfg_Skill_Skill_Item> Skill = new Dictionary<string,Cfg_Skill_Skill_Item>()
 	{
 		["1001"] = new Cfg_Skill_Skill_Item("1001","火龙普攻","atk1","9000","","1","1","1","buttle.prefab","1000","100","0","1001"),
@@ -27,7 +19,55 @@ public class Cfg_Skill{
 		["1004"] = new Cfg_Skill_Skill_Item("1004","射手大招","atk2","9000","","1","1","1","buttle.prefab","1000","100","1","1001"),
 	};
 
+	public static Dictionary<string,Cfg_Skill_Skilleffect_Item> Skilleffect = new Dictionary<string,Cfg_Skill_Skilleffect_Item>()
+	{
+		["1"] = new Cfg_Skill_Skilleffect_Item("1","2","1","10000","10011","1",""),
+		["2"] = new Cfg_Skill_Skilleffect_Item("2","2","1","10000","10011","1",""),
+		["3"] = new Cfg_Skill_Skilleffect_Item("3","2","1","10000","10011","1",""),
+		["4"] = new Cfg_Skill_Skilleffect_Item("4","2","1","10000","10011","1",""),
+	};
+
 }
+public class Cfg_Skill_Skilleffect_Item
+{
+   /** 主键 */
+	public int32 Id{ get; set; }
+   /** 效果目标 */
+	public int32 Target{ get; set; }
+   /** 效果类型 */
+	public int32 EffectType{ get; set; }
+   /** 具体数值 */
+	public int32 Value{ get; set; }
+   /** 受击特效 */
+	public int32 HitEffect{ get; set; }
+   /** 受击挂点 */
+	public int32 HitPoint{ get; set; }
+   /** 受击音效 */
+	public string Hitsound{ get; set; }
+	public Cfg_Skill_Skilleffect_Item(int32 Id,int32 Target,int32 EffectType,int32 Value,int32 HitEffect,int32 HitPoint,string Hitsound)
+	{
+	  t.Id = Id;
+	  t.Target = Target;
+	  t.EffectType = EffectType;
+	  t.Value = Value;
+	  t.HitEffect = HitEffect;
+	  t.HitPoint = HitPoint;
+	  t.Hitsound = Hitsound;
+	}
+	public Cfg_Skill_Skilleffect_Item Clone()
+	{
+		return new Cfg_Skill_Skilleffect_Item(){
+			Id:t.Id,
+			Target:t.Target,
+			EffectType:t.EffectType,
+			Value:t.Value,
+			HitEffect:t.HitEffect,
+			HitPoint:t.HitPoint,
+			Hitsound:t.Hitsound,
+		}
+	}
+}
+
 public class Cfg_Skill_Skill_Item
 {
    /** 主键id */
@@ -56,7 +96,6 @@ public class Cfg_Skill_Skill_Item
 	public int32 Action{ get; set; }
    /** 技能效果 */
 	public int32 Effect{ get; set; }
-}
 	public Cfg_Skill_Skill_Item(int32 Id,string Skillname,string Skillaction,int32 Atkrange,int32 Skill,int32 Target,int32 Range,int32 Bullet,string Prefab,int32 Speed,int32 Actiontime,int32 Action,int32 Effect)
 	{
 	  t.Id = Id;
@@ -73,62 +112,23 @@ public class Cfg_Skill_Skill_Item
 	  t.Action = Action;
 	  t.Effect = Effect;
 	}
-public Cfg_Skill_Skill_Item Clone()
+	public Cfg_Skill_Skill_Item Clone()
 	{
-	return new Cfg_Skill_Skill_Item(){
-		Id:t.Id,
-		Skillname:t.Skillname,
-		Skillaction:t.Skillaction,
-		Atkrange:t.Atkrange,
-		Skill:t.Skill,
-		Target:t.Target,
-		Range:t.Range,
-		Bullet:t.Bullet,
-		Prefab:t.Prefab,
-		Speed:t.Speed,
-		Actiontime:t.Actiontime,
-		Action:t.Action,
-		Effect:t.Effect,
-	}
-}
-
-public class Cfg_Skill_Skilleffect_Item
-{
-   /** 主键 */
-	public int32 Id{ get; set; }
-   /** 效果目标 */
-	public int32 Target{ get; set; }
-   /** 效果类型 */
-	public int32 EffectType{ get; set; }
-   /** 具体数值 */
-	public int32 Value{ get; set; }
-   /** 受击特效 */
-	public int32 HitEffect{ get; set; }
-   /** 受击挂点 */
-	public int32 HitPoint{ get; set; }
-   /** 受击音效 */
-	public string Hitsound{ get; set; }
-}
-	public Cfg_Skill_Skilleffect_Item(int32 Id,int32 Target,int32 EffectType,int32 Value,int32 HitEffect,int32 HitPoint,string Hitsound)
-	{
-	  t.Id = Id;
-	  t.Target = Target;
-	  t.EffectType = EffectType;
-	  t.Value = Value;
-	  t.HitEffect = HitEffect;
-	  t.HitPoint = HitPoint;
-	  t.Hitsound = Hitsound;
-	}
-public Cfg_Skill_Skilleffect_Item Clone()
-	{
-	return new Cfg_Skill_Skilleffect_Item(){
-		Id:t.Id,
-		Target:t.Target,
-		EffectType:t.EffectType,
-		Value:t.Value,
-		HitEffect:t.HitEffect,
-		HitPoint:t.HitPoint,
-		Hitsound:t.Hitsound,
+		return new Cfg_Skill_Skill_Item(){
+			Id:t.Id,
+			Skillname:t.Skillname,
+			Skillaction:t.Skillaction,
+			Atkrange:t.Atkrange,
+			Skill:t.Skill,
+			Target:t.Target,
+			Range:t.Range,
+			Bullet:t.Bullet,
+			Prefab:t.Prefab,
+			Speed:t.Speed,
+			Actiontime:t.Actiontime,
+			Action:t.Action,
+			Effect:t.Effect,
+		}
 	}
 }
 

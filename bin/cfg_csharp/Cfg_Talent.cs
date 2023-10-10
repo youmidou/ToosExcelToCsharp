@@ -33,42 +33,6 @@ public class Cfg_Talent{
 	};
 
 }
-public class Cfg_Talent_Talentcontent_Item
-{
-   /** 主键 */
-	public int32 Id{ get; set; }
-   /** 类型id */
-	public int32 TalentType{ get; set; }
-   /** 触发方式 */
-	public int32 Trigger{ get; set; }
-   /** 天赋目标 */
-	public int32 Target{ get; set; }
-   /** 属性改变 */
-	public int32 PropertyChange{ get; set; }
-   /** 增加buff */
-	public int32 Buff{ get; set; }
-}
-	public Cfg_Talent_Talentcontent_Item(int32 Id,int32 TalentType,int32 Trigger,int32 Target,int32 PropertyChange,int32 Buff)
-	{
-	  t.Id = Id;
-	  t.TalentType = TalentType;
-	  t.Trigger = Trigger;
-	  t.Target = Target;
-	  t.PropertyChange = PropertyChange;
-	  t.Buff = Buff;
-	}
-public Cfg_Talent_Talentcontent_Item Clone()
-	{
-	return new Cfg_Talent_Talentcontent_Item(){
-		Id:t.Id,
-		TalentType:t.TalentType,
-		Trigger:t.Trigger,
-		Target:t.Target,
-		PropertyChange:t.PropertyChange,
-		Buff:t.Buff,
-	}
-}
-
 public class Cfg_Talent_Talent_Item
 {
    /** ID:1~999999 */
@@ -87,7 +51,6 @@ public class Cfg_Talent_Talent_Item
 	public int32 Repeat{ get; set; }
    /** 天赋效果 */
 	public int32 Talentcontent{ get; set; }
-}
 	public Cfg_Talent_Talent_Item(int32 Id,int32 Nameid,int32 Descriptionid,int32 Talenttype,string Talenticon,string Frame,int32 Repeat,int32 Talentcontent)
 	{
 	  t.Id = Id;
@@ -99,17 +62,54 @@ public class Cfg_Talent_Talent_Item
 	  t.Repeat = Repeat;
 	  t.Talentcontent = Talentcontent;
 	}
-public Cfg_Talent_Talent_Item Clone()
+	public Cfg_Talent_Talent_Item Clone()
 	{
-	return new Cfg_Talent_Talent_Item(){
-		Id:t.Id,
-		Nameid:t.Nameid,
-		Descriptionid:t.Descriptionid,
-		Talenttype:t.Talenttype,
-		Talenticon:t.Talenticon,
-		Frame:t.Frame,
-		Repeat:t.Repeat,
-		Talentcontent:t.Talentcontent,
+		return new Cfg_Talent_Talent_Item(){
+			Id:t.Id,
+			Nameid:t.Nameid,
+			Descriptionid:t.Descriptionid,
+			Talenttype:t.Talenttype,
+			Talenticon:t.Talenticon,
+			Frame:t.Frame,
+			Repeat:t.Repeat,
+			Talentcontent:t.Talentcontent,
+		}
+	}
+}
+
+public class Cfg_Talent_Talentcontent_Item
+{
+   /** 主键 */
+	public int32 Id{ get; set; }
+   /** 类型id */
+	public int32 TalentType{ get; set; }
+   /** 触发方式 */
+	public int32 Trigger{ get; set; }
+   /** 天赋目标 */
+	public int32 Target{ get; set; }
+   /** 属性改变 */
+	public int32 PropertyChange{ get; set; }
+   /** 增加buff */
+	public int32 Buff{ get; set; }
+	public Cfg_Talent_Talentcontent_Item(int32 Id,int32 TalentType,int32 Trigger,int32 Target,int32 PropertyChange,int32 Buff)
+	{
+	  t.Id = Id;
+	  t.TalentType = TalentType;
+	  t.Trigger = Trigger;
+	  t.Target = Target;
+	  t.PropertyChange = PropertyChange;
+	  t.Buff = Buff;
+	}
+	public Cfg_Talent_Talentcontent_Item Clone()
+	{
+		return new Cfg_Talent_Talentcontent_Item(){
+			Id:t.Id,
+			TalentType:t.TalentType,
+			Trigger:t.Trigger,
+			Target:t.Target,
+			PropertyChange:t.PropertyChange,
+			Buff:t.Buff,
+		}
 	}
 }
 

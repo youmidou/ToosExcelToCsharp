@@ -142,7 +142,7 @@ func (t *ClassCsharpSheetTable) DoClass() {
 		baseInfo_data += ctype + " " + cname + _temp
 	}
 
-	t.WLine("}")
+	//t.WLine("}")
 	//--------------------------------------------------------------
 	//构建函数  public FileNameInfo()
 	t.WLine("	public %s(%s)", t.classBaseInfoName, baseInfo_data)
@@ -156,9 +156,9 @@ func (t *ClassCsharpSheetTable) DoClass() {
 	t.WLine("	}")
 	//--------------------------------------------------------------
 	//克隆
-	t.WLine("public %s Clone()", t.classBaseInfoName)
+	t.WLine("	public %s Clone()", t.classBaseInfoName)
 	t.WLine("	{")
-	t.WLine("	return new %s(){", t.classBaseInfoName)
+	t.WLine("		return new %s(){", t.classBaseInfoName)
 	baseInfo_data = ""
 	//添加参数
 	for _, cname := range t.ctypeNameList {
@@ -167,8 +167,9 @@ func (t *ClassCsharpSheetTable) DoClass() {
 		}
 		//zhushi := t.GetcTypeAnnotation(index)
 		//t.WLine("   /** %s */", zhushi)
-		t.WLine("		%s:t.%s,", cname, cname)
+		t.WLine("			%s:t.%s,", cname, cname)
 	}
+	t.WLine("		}")
 	t.WLine("	}")
 	t.WLine("}")
 }

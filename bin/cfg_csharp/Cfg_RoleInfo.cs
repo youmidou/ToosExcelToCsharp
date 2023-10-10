@@ -40,7 +40,6 @@ public class Cfg_RoleInfo_RoleInfo_Item
 	public float64 walkSpeed{ get; set; }
    /** 跑步速度 */
 	public string runSpeed{ get; set; }
-}
 	public Cfg_RoleInfo_RoleInfo_Item(string id,string name,string model,string icon,string hp,string roundSpeed,float64 walkSpeed,string runSpeed)
 	{
 	  t.id = id;
@@ -52,17 +51,18 @@ public class Cfg_RoleInfo_RoleInfo_Item
 	  t.walkSpeed = walkSpeed;
 	  t.runSpeed = runSpeed;
 	}
-public Cfg_RoleInfo_RoleInfo_Item Clone()
+	public Cfg_RoleInfo_RoleInfo_Item Clone()
 	{
-	return new Cfg_RoleInfo_RoleInfo_Item(){
-		id:t.id,
-		name:t.name,
-		model:t.model,
-		icon:t.icon,
-		hp:t.hp,
-		roundSpeed:t.roundSpeed,
-		walkSpeed:t.walkSpeed,
-		runSpeed:t.runSpeed,
+		return new Cfg_RoleInfo_RoleInfo_Item(){
+			id:t.id,
+			name:t.name,
+			model:t.model,
+			icon:t.icon,
+			hp:t.hp,
+			roundSpeed:t.roundSpeed,
+			walkSpeed:t.walkSpeed,
+			runSpeed:t.runSpeed,
+		}
 	}
 }
 

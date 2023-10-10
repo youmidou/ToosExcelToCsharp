@@ -36,7 +36,6 @@ public class Cfg_Effect_Effect_Item
 	public int32 Delay{ get; set; }
    /** 缩放系数 */
 	public float64 Scel{ get; set; }
-}
 	public Cfg_Effect_Effect_Item(int32 Id,string Effectres,string Des,int32 Time,int32 Node,int32 Delay,float64 Scel)
 	{
 	  t.Id = Id;
@@ -47,16 +46,17 @@ public class Cfg_Effect_Effect_Item
 	  t.Delay = Delay;
 	  t.Scel = Scel;
 	}
-public Cfg_Effect_Effect_Item Clone()
+	public Cfg_Effect_Effect_Item Clone()
 	{
-	return new Cfg_Effect_Effect_Item(){
-		Id:t.Id,
-		Effectres:t.Effectres,
-		Des:t.Des,
-		Time:t.Time,
-		Node:t.Node,
-		Delay:t.Delay,
-		Scel:t.Scel,
+		return new Cfg_Effect_Effect_Item(){
+			Id:t.Id,
+			Effectres:t.Effectres,
+			Des:t.Des,
+			Time:t.Time,
+			Node:t.Node,
+			Delay:t.Delay,
+			Scel:t.Scel,
+		}
 	}
 }
 

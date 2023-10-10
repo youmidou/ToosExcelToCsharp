@@ -45,7 +45,6 @@ public class Cfg_Eliminateskill_Eliminateskill_Item
 	public int32 Heroskill{ get; set; }
    /** 英雄使用技能延迟时间 */
 	public int32 Delaytime{ get; set; }
-}
 	public Cfg_Eliminateskill_Eliminateskill_Item(int32 Id,int32 Nameid,int32 Descriptionid,int32 Skilltype,string Deplete,int32 Eliminateid,string Skillicon,string Bottomframe,int32 Effectskillok,int32 Heroskill,int32 Delaytime)
 	{
 	  t.Id = Id;
@@ -60,20 +59,21 @@ public class Cfg_Eliminateskill_Eliminateskill_Item
 	  t.Heroskill = Heroskill;
 	  t.Delaytime = Delaytime;
 	}
-public Cfg_Eliminateskill_Eliminateskill_Item Clone()
+	public Cfg_Eliminateskill_Eliminateskill_Item Clone()
 	{
-	return new Cfg_Eliminateskill_Eliminateskill_Item(){
-		Id:t.Id,
-		Nameid:t.Nameid,
-		Descriptionid:t.Descriptionid,
-		Skilltype:t.Skilltype,
-		Deplete:t.Deplete,
-		Eliminateid:t.Eliminateid,
-		Skillicon:t.Skillicon,
-		Bottomframe:t.Bottomframe,
-		Effectskillok:t.Effectskillok,
-		Heroskill:t.Heroskill,
-		Delaytime:t.Delaytime,
+		return new Cfg_Eliminateskill_Eliminateskill_Item(){
+			Id:t.Id,
+			Nameid:t.Nameid,
+			Descriptionid:t.Descriptionid,
+			Skilltype:t.Skilltype,
+			Deplete:t.Deplete,
+			Eliminateid:t.Eliminateid,
+			Skillicon:t.Skillicon,
+			Bottomframe:t.Bottomframe,
+			Effectskillok:t.Effectskillok,
+			Heroskill:t.Heroskill,
+			Delaytime:t.Delaytime,
+		}
 	}
 }
 

@@ -46,7 +46,6 @@ public class Cfg_Grade_Grade_Item
 	public int32 Pondtype{ get; set; }
    /** 战斗角色模型缩放 */
 	public float64 RoleScale{ get; set; }
-}
 	public Cfg_Grade_Grade_Item(int32 Id,int32 Rank,int32 Score,int32 Pondtype,float64 RoleScale)
 	{
 	  t.Id = Id;
@@ -55,14 +54,15 @@ public class Cfg_Grade_Grade_Item
 	  t.Pondtype = Pondtype;
 	  t.RoleScale = RoleScale;
 	}
-public Cfg_Grade_Grade_Item Clone()
+	public Cfg_Grade_Grade_Item Clone()
 	{
-	return new Cfg_Grade_Grade_Item(){
-		Id:t.Id,
-		Rank:t.Rank,
-		Score:t.Score,
-		Pondtype:t.Pondtype,
-		RoleScale:t.RoleScale,
+		return new Cfg_Grade_Grade_Item(){
+			Id:t.Id,
+			Rank:t.Rank,
+			Score:t.Score,
+			Pondtype:t.Pondtype,
+			RoleScale:t.RoleScale,
+		}
 	}
 }
 
@@ -84,7 +84,6 @@ public class Cfg_Grade_RoleInfo_Item
 	public float64 walkSpeed{ get; set; }
    /** 跑步速度 */
 	public string runSpeed{ get; set; }
-}
 	public Cfg_Grade_RoleInfo_Item(string id,string name,string model,string icon,string hp,string roundSpeed,float64 walkSpeed,string runSpeed)
 	{
 	  t.id = id;
@@ -96,17 +95,18 @@ public class Cfg_Grade_RoleInfo_Item
 	  t.walkSpeed = walkSpeed;
 	  t.runSpeed = runSpeed;
 	}
-public Cfg_Grade_RoleInfo_Item Clone()
+	public Cfg_Grade_RoleInfo_Item Clone()
 	{
-	return new Cfg_Grade_RoleInfo_Item(){
-		id:t.id,
-		name:t.name,
-		model:t.model,
-		icon:t.icon,
-		hp:t.hp,
-		roundSpeed:t.roundSpeed,
-		walkSpeed:t.walkSpeed,
-		runSpeed:t.runSpeed,
+		return new Cfg_Grade_RoleInfo_Item(){
+			id:t.id,
+			name:t.name,
+			model:t.model,
+			icon:t.icon,
+			hp:t.hp,
+			roundSpeed:t.roundSpeed,
+			walkSpeed:t.walkSpeed,
+			runSpeed:t.runSpeed,
+		}
 	}
 }
 

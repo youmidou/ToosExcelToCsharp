@@ -36,7 +36,6 @@ public class Cfg_Resoure_Resoure_Item
 	public float64 Scale{ get; set; }
    /** 名称 */
 	public string Name{ get; set; }
-}
 	public Cfg_Resoure_Resoure_Item(int32 Id,string Prefab,float64 Scale,string Name)
 	{
 	  t.Id = Id;
@@ -44,13 +43,14 @@ public class Cfg_Resoure_Resoure_Item
 	  t.Scale = Scale;
 	  t.Name = Name;
 	}
-public Cfg_Resoure_Resoure_Item Clone()
+	public Cfg_Resoure_Resoure_Item Clone()
 	{
-	return new Cfg_Resoure_Resoure_Item(){
-		Id:t.Id,
-		Prefab:t.Prefab,
-		Scale:t.Scale,
-		Name:t.Name,
+		return new Cfg_Resoure_Resoure_Item(){
+			Id:t.Id,
+			Prefab:t.Prefab,
+			Scale:t.Scale,
+			Name:t.Name,
+		}
 	}
 }
 

@@ -72,7 +72,6 @@ public class Cfg_Qchess_Qchess_Item
 	public int32 Traileffect{ get; set; }
    /** 激活特效（棋子本身） */
 	public int32 Cheesactiveeffect{ get; set; }
-}
 	public Cfg_Qchess_Qchess_Item(int32 Id,string Name,int32 Type,int32 Color,int32 Effect,int32 Prefabid,string Cheesescale,int32 Depotid,int32 Trigger,int32 Usepriority,int32 Bornpriority,int32 Compositeeffect,int32 Prompteffect,int32 Choseeffect,int32 Flipeffect,int32 Cheescompositeeffect,int32 Cheesbordgroweffect,int32 Activewaiteffect,int32 Cheesactivewaiteffect,int32 Traileffect,int32 Cheesactiveeffect)
 	{
 	  t.Id = Id;
@@ -97,30 +96,31 @@ public class Cfg_Qchess_Qchess_Item
 	  t.Traileffect = Traileffect;
 	  t.Cheesactiveeffect = Cheesactiveeffect;
 	}
-public Cfg_Qchess_Qchess_Item Clone()
+	public Cfg_Qchess_Qchess_Item Clone()
 	{
-	return new Cfg_Qchess_Qchess_Item(){
-		Id:t.Id,
-		Name:t.Name,
-		Type:t.Type,
-		Color:t.Color,
-		Effect:t.Effect,
-		Prefabid:t.Prefabid,
-		Cheesescale:t.Cheesescale,
-		Depotid:t.Depotid,
-		Trigger:t.Trigger,
-		Usepriority:t.Usepriority,
-		Bornpriority:t.Bornpriority,
-		Compositeeffect:t.Compositeeffect,
-		Prompteffect:t.Prompteffect,
-		Choseeffect:t.Choseeffect,
-		Flipeffect:t.Flipeffect,
-		Cheescompositeeffect:t.Cheescompositeeffect,
-		Cheesbordgroweffect:t.Cheesbordgroweffect,
-		Activewaiteffect:t.Activewaiteffect,
-		Cheesactivewaiteffect:t.Cheesactivewaiteffect,
-		Traileffect:t.Traileffect,
-		Cheesactiveeffect:t.Cheesactiveeffect,
+		return new Cfg_Qchess_Qchess_Item(){
+			Id:t.Id,
+			Name:t.Name,
+			Type:t.Type,
+			Color:t.Color,
+			Effect:t.Effect,
+			Prefabid:t.Prefabid,
+			Cheesescale:t.Cheesescale,
+			Depotid:t.Depotid,
+			Trigger:t.Trigger,
+			Usepriority:t.Usepriority,
+			Bornpriority:t.Bornpriority,
+			Compositeeffect:t.Compositeeffect,
+			Prompteffect:t.Prompteffect,
+			Choseeffect:t.Choseeffect,
+			Flipeffect:t.Flipeffect,
+			Cheescompositeeffect:t.Cheescompositeeffect,
+			Cheesbordgroweffect:t.Cheesbordgroweffect,
+			Activewaiteffect:t.Activewaiteffect,
+			Cheesactivewaiteffect:t.Cheesactivewaiteffect,
+			Traileffect:t.Traileffect,
+			Cheesactiveeffect:t.Cheesactiveeffect,
+		}
 	}
 }
 

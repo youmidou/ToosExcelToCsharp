@@ -62,7 +62,6 @@ public class Cfg_Roles_Role_Item
 	public int32 Buy{ get; set; }
    /** 角色激活奖杯数量 */
 	public int32 Activation{ get; set; }
-}
 	public Cfg_Roles_Role_Item(int32 Id,int32 Prefab,string Show,int32 Level,string Name,string Head,int32 Quality,int32 Modelsize,int32 Levelupeffect,int32 Dieeffect,string Property,string Bloodline,string Bloodlength,int32 Roletype,string Detect,string Skill,string Atkexpress,string Hitexpress,string Flickehp,int32 Buy,int32 Activation)
 	{
 	  t.Id = Id;
@@ -87,30 +86,31 @@ public class Cfg_Roles_Role_Item
 	  t.Buy = Buy;
 	  t.Activation = Activation;
 	}
-public Cfg_Roles_Role_Item Clone()
+	public Cfg_Roles_Role_Item Clone()
 	{
-	return new Cfg_Roles_Role_Item(){
-		Id:t.Id,
-		Prefab:t.Prefab,
-		Show:t.Show,
-		Level:t.Level,
-		Name:t.Name,
-		Head:t.Head,
-		Quality:t.Quality,
-		Modelsize:t.Modelsize,
-		Levelupeffect:t.Levelupeffect,
-		Dieeffect:t.Dieeffect,
-		Property:t.Property,
-		Bloodline:t.Bloodline,
-		Bloodlength:t.Bloodlength,
-		Roletype:t.Roletype,
-		Detect:t.Detect,
-		Skill:t.Skill,
-		Atkexpress:t.Atkexpress,
-		Hitexpress:t.Hitexpress,
-		Flickehp:t.Flickehp,
-		Buy:t.Buy,
-		Activation:t.Activation,
+		return new Cfg_Roles_Role_Item(){
+			Id:t.Id,
+			Prefab:t.Prefab,
+			Show:t.Show,
+			Level:t.Level,
+			Name:t.Name,
+			Head:t.Head,
+			Quality:t.Quality,
+			Modelsize:t.Modelsize,
+			Levelupeffect:t.Levelupeffect,
+			Dieeffect:t.Dieeffect,
+			Property:t.Property,
+			Bloodline:t.Bloodline,
+			Bloodlength:t.Bloodlength,
+			Roletype:t.Roletype,
+			Detect:t.Detect,
+			Skill:t.Skill,
+			Atkexpress:t.Atkexpress,
+			Hitexpress:t.Hitexpress,
+			Flickehp:t.Flickehp,
+			Buy:t.Buy,
+			Activation:t.Activation,
+		}
 	}
 }
 

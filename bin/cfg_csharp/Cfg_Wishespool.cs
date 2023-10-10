@@ -34,7 +34,6 @@ public class Cfg_Wishespool_Wishespool_Item
 	public int32 WishesType{ get; set; }
    /** 祝福池 */
 	public string WishesPool{ get; set; }
-}
 	public Cfg_Wishespool_Wishespool_Item(int32 Id,int32 Level,int32 WishesType,string WishesPool)
 	{
 	  t.Id = Id;
@@ -42,13 +41,14 @@ public class Cfg_Wishespool_Wishespool_Item
 	  t.WishesType = WishesType;
 	  t.WishesPool = WishesPool;
 	}
-public Cfg_Wishespool_Wishespool_Item Clone()
+	public Cfg_Wishespool_Wishespool_Item Clone()
 	{
-	return new Cfg_Wishespool_Wishespool_Item(){
-		Id:t.Id,
-		Level:t.Level,
-		WishesType:t.WishesType,
-		WishesPool:t.WishesPool,
+		return new Cfg_Wishespool_Wishespool_Item(){
+			Id:t.Id,
+			Level:t.Level,
+			WishesType:t.WishesType,
+			WishesPool:t.WishesPool,
+		}
 	}
 }
 

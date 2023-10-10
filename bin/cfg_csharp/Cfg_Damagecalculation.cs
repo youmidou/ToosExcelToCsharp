@@ -33,7 +33,6 @@ public class Cfg_Damagecalculation_Damage_Item
 	public int32 Color{ get; set; }
    /** 结算类型 */
 	public int32 DamageType{ get; set; }
-}
 	public Cfg_Damagecalculation_Damage_Item(int32 Id,int32 EliminaTionType,int32 Color,int32 DamageType)
 	{
 	  t.Id = Id;
@@ -41,13 +40,14 @@ public class Cfg_Damagecalculation_Damage_Item
 	  t.Color = Color;
 	  t.DamageType = DamageType;
 	}
-public Cfg_Damagecalculation_Damage_Item Clone()
+	public Cfg_Damagecalculation_Damage_Item Clone()
 	{
-	return new Cfg_Damagecalculation_Damage_Item(){
-		Id:t.Id,
-		EliminaTionType:t.EliminaTionType,
-		Color:t.Color,
-		DamageType:t.DamageType,
+		return new Cfg_Damagecalculation_Damage_Item(){
+			Id:t.Id,
+			EliminaTionType:t.EliminaTionType,
+			Color:t.Color,
+			DamageType:t.DamageType,
+		}
 	}
 }
 

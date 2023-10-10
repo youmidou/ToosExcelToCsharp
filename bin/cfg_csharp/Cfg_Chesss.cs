@@ -29,19 +29,19 @@ public class Cfg_Chesss_Chesss_Item
 	public int32 Chessbord{ get; set; }
    /** 棋子配置 */
 	public string Chesscofig{ get; set; }
-}
 	public Cfg_Chesss_Chesss_Item(int32 Id,int32 Chessbord,string Chesscofig)
 	{
 	  t.Id = Id;
 	  t.Chessbord = Chessbord;
 	  t.Chesscofig = Chesscofig;
 	}
-public Cfg_Chesss_Chesss_Item Clone()
+	public Cfg_Chesss_Chesss_Item Clone()
 	{
-	return new Cfg_Chesss_Chesss_Item(){
-		Id:t.Id,
-		Chessbord:t.Chessbord,
-		Chesscofig:t.Chesscofig,
+		return new Cfg_Chesss_Chesss_Item(){
+			Id:t.Id,
+			Chessbord:t.Chessbord,
+			Chesscofig:t.Chesscofig,
+		}
 	}
 }
 

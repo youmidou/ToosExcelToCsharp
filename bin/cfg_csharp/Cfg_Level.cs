@@ -55,7 +55,6 @@ public class Cfg_Level_Level_Item
 	public string Chessres{ get; set; }
    /** 背景音乐 */
 	public string Music{ get; set; }
-}
 	public Cfg_Level_Level_Item(int32 Id,int32 Type,int32 Cup,int32 Pagesplit,int32 Performance,int32 Controlcamera,int32 Fighttime,int32 Overtime,string BattlefieldSize,string Rolebuild,string Chess,string Chessreset,int32 Chesshight,int32 Chesswidth,string Chessres,string Music)
 	{
 	  t.Id = Id;
@@ -75,25 +74,26 @@ public class Cfg_Level_Level_Item
 	  t.Chessres = Chessres;
 	  t.Music = Music;
 	}
-public Cfg_Level_Level_Item Clone()
+	public Cfg_Level_Level_Item Clone()
 	{
-	return new Cfg_Level_Level_Item(){
-		Id:t.Id,
-		Type:t.Type,
-		Cup:t.Cup,
-		Pagesplit:t.Pagesplit,
-		Performance:t.Performance,
-		Controlcamera:t.Controlcamera,
-		Fighttime:t.Fighttime,
-		Overtime:t.Overtime,
-		BattlefieldSize:t.BattlefieldSize,
-		Rolebuild:t.Rolebuild,
-		Chess:t.Chess,
-		Chessreset:t.Chessreset,
-		Chesshight:t.Chesshight,
-		Chesswidth:t.Chesswidth,
-		Chessres:t.Chessres,
-		Music:t.Music,
+		return new Cfg_Level_Level_Item(){
+			Id:t.Id,
+			Type:t.Type,
+			Cup:t.Cup,
+			Pagesplit:t.Pagesplit,
+			Performance:t.Performance,
+			Controlcamera:t.Controlcamera,
+			Fighttime:t.Fighttime,
+			Overtime:t.Overtime,
+			BattlefieldSize:t.BattlefieldSize,
+			Rolebuild:t.Rolebuild,
+			Chess:t.Chess,
+			Chessreset:t.Chessreset,
+			Chesshight:t.Chesshight,
+			Chesswidth:t.Chesswidth,
+			Chessres:t.Chessres,
+			Music:t.Music,
+		}
 	}
 }
 

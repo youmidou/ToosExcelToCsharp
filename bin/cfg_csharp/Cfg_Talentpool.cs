@@ -35,7 +35,6 @@ public class Cfg_Talentpool_Talentpool_Item
 	public int32 TalentType{ get; set; }
    /** 天赋池 */
 	public string TalentPool{ get; set; }
-}
 	public Cfg_Talentpool_Talentpool_Item(int32 Id,int32 Level,int32 TalentType,string TalentPool)
 	{
 	  t.Id = Id;
@@ -43,13 +42,14 @@ public class Cfg_Talentpool_Talentpool_Item
 	  t.TalentType = TalentType;
 	  t.TalentPool = TalentPool;
 	}
-public Cfg_Talentpool_Talentpool_Item Clone()
+	public Cfg_Talentpool_Talentpool_Item Clone()
 	{
-	return new Cfg_Talentpool_Talentpool_Item(){
-		Id:t.Id,
-		Level:t.Level,
-		TalentType:t.TalentType,
-		TalentPool:t.TalentPool,
+		return new Cfg_Talentpool_Talentpool_Item(){
+			Id:t.Id,
+			Level:t.Level,
+			TalentType:t.TalentType,
+			TalentPool:t.TalentPool,
+		}
 	}
 }
 

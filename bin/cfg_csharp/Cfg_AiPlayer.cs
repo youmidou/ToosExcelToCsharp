@@ -38,7 +38,6 @@ public class Cfg_AiPlayer_Aiplayer_Item
 	public int32 Cupnum{ get; set; }
    /** 行为树AI */
 	public int32 Ai{ get; set; }
-}
 	public Cfg_AiPlayer_Aiplayer_Item(int32 Id,string Name,string Icon,int32 Roleid,int32 Aimode,int32 Cupnum,int32 Ai)
 	{
 	  t.Id = Id;
@@ -49,16 +48,17 @@ public class Cfg_AiPlayer_Aiplayer_Item
 	  t.Cupnum = Cupnum;
 	  t.Ai = Ai;
 	}
-public Cfg_AiPlayer_Aiplayer_Item Clone()
+	public Cfg_AiPlayer_Aiplayer_Item Clone()
 	{
-	return new Cfg_AiPlayer_Aiplayer_Item(){
-		Id:t.Id,
-		Name:t.Name,
-		Icon:t.Icon,
-		Roleid:t.Roleid,
-		Aimode:t.Aimode,
-		Cupnum:t.Cupnum,
-		Ai:t.Ai,
+		return new Cfg_AiPlayer_Aiplayer_Item(){
+			Id:t.Id,
+			Name:t.Name,
+			Icon:t.Icon,
+			Roleid:t.Roleid,
+			Aimode:t.Aimode,
+			Cupnum:t.Cupnum,
+			Ai:t.Ai,
+		}
 	}
 }
 

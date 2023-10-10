@@ -28,19 +28,19 @@ public class Cfg_Name_Name_Item
 	public string Name{ get; set; }
    /** 头像 */
 	public string Icon{ get; set; }
-}
 	public Cfg_Name_Name_Item(int32 Id,string Name,string Icon)
 	{
 	  t.Id = Id;
 	  t.Name = Name;
 	  t.Icon = Icon;
 	}
-public Cfg_Name_Name_Item Clone()
+	public Cfg_Name_Name_Item Clone()
 	{
-	return new Cfg_Name_Name_Item(){
-		Id:t.Id,
-		Name:t.Name,
-		Icon:t.Icon,
+		return new Cfg_Name_Name_Item(){
+			Id:t.Id,
+			Name:t.Name,
+			Icon:t.Icon,
+		}
 	}
 }
 

@@ -42,7 +42,6 @@ public class Cfg_Teshuchess_Teshuchess_Item
 	public int32 Time{ get; set; }
    /** 重复生成 */
 	public int32 Repeatable{ get; set; }
-}
 	public Cfg_Teshuchess_Teshuchess_Item(int32 Id,int32 Ruleid,int32 Ruletype,int32 Ismove,int32 Choose,int32 Remove,int32 Remove1,int32 Remove2,int32 Remove3,int32 Time,int32 Repeatable)
 	{
 	  t.Id = Id;
@@ -57,20 +56,21 @@ public class Cfg_Teshuchess_Teshuchess_Item
 	  t.Time = Time;
 	  t.Repeatable = Repeatable;
 	}
-public Cfg_Teshuchess_Teshuchess_Item Clone()
+	public Cfg_Teshuchess_Teshuchess_Item Clone()
 	{
-	return new Cfg_Teshuchess_Teshuchess_Item(){
-		Id:t.Id,
-		Ruleid:t.Ruleid,
-		Ruletype:t.Ruletype,
-		Ismove:t.Ismove,
-		Choose:t.Choose,
-		Remove:t.Remove,
-		Remove1:t.Remove1,
-		Remove2:t.Remove2,
-		Remove3:t.Remove3,
-		Time:t.Time,
-		Repeatable:t.Repeatable,
+		return new Cfg_Teshuchess_Teshuchess_Item(){
+			Id:t.Id,
+			Ruleid:t.Ruleid,
+			Ruletype:t.Ruletype,
+			Ismove:t.Ismove,
+			Choose:t.Choose,
+			Remove:t.Remove,
+			Remove1:t.Remove1,
+			Remove2:t.Remove2,
+			Remove3:t.Remove3,
+			Time:t.Time,
+			Repeatable:t.Repeatable,
+		}
 	}
 }
 
