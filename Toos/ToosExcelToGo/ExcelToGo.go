@@ -49,11 +49,6 @@ func (t *ExcelToGo) Init() {
 	t.SheetTableMap = make(map[string]*ClassGoSheetTable)
 }
 
-type ExcelToGoItem struct {
-	// 中间内容
-	class_content string
-}
-
 func (t *ExcelToGo) GetcTypeName(index int) string {
 	//返回名字 默认int
 	ctype := ""
@@ -175,14 +170,7 @@ func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 		fmt.Println(err)
 		return
 	}
-	/**
-	0:规则第一行不要 备注用
-	1:第二行 属性名字 当为空字符串 本列不做数据导入
-	2：第三行 类型默认 int
-	3:属性说明
-	4:属性功能使用说明
 
-	*/
 	//t.SheetTableMap = make(map[string]*ClassGoSheetTable)
 	q := &ClassGoSheetTable{}
 	q.Init(t.FileName, sheetName, t)
@@ -196,198 +184,6 @@ func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 	//t.DoBaseInfo(rows)
 	//t.DocfgClass(rows)
 }
-
-func (t *ExcelToGo) DoBaseInfo(rows [][]string) {
-	//基本信息
-	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
-	for x, row := range rows {
-		switch x {
-		case 0:
-		case 1:
-			t.ctypeNameList = row
-		case 2: //类型
-			t.ctypeList = row
-		case 3: //注释
-			t.ctypeAnnotationList = row
-		case 4:
-
-			t.WLine2("type %s struct {", t.classBaseInfoName)
-			t.baseInfo_data = ""
-			//添加参数
-			for index, cname := range t.ctypeNameList {
-				if cname == "" {
-					continue
-				}
-				ctype := t.GetcTypeName(index)
-				zhushi := t.GetcTypeAnnotation(index)
-				t.WLine2("   /** %s */", zhushi)
-				t.WLine2("	%s %s ", cname, ctype)
-				//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
-
-				_temp := ","
-				//拿到参数串
-				if index == len(t.ctypeNameList)-1 {
-					_temp = ""
-				}
-				t.baseInfo_data += cname + " " + ctype + _temp
-			}
-
-			t.WLine2("}")
-
-			//构建函数  public FileNameInfo()
-			t.WLine2("func (t *%s) Init(%s) {", t.classBaseInfoName, t.baseInfo_data)
-			//参数赋值
-			for _, cname := range t.ctypeNameList {
-				if cname == "" {
-					continue
-				}
-				t.WLine2("	  t.%s = %s", cname, cname)
-			}
-			t.WLine2("	}")
-
-			//=====================================================
-		default:
-			break
-		}
-	}
-}
-
-func (t *ExcelToGo) DoGoMainClass(rows [][]string) {
-	t.WLine("type %s struct{", t.FileName)
-	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
-	t.WLine(t.file_class_content)
-	t.WLine("}")
-}
-func (t *ExcelToGo) DocfgClass(rows [][]string) {
-
-	t.WLine("type %s struct{", t.FileName)
-	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
-	t.WLineClassContent("	%s map[string]*%s", t.SheetName, t.classBaseInfoName)
-
-	t.WLine("}")
-
-	/*
-		t.WLine("func (t *cfg_role_role2_Item) Init(")
-		for x, row := range rows {
-			if x < 5 {
-				continue
-			}
-			if row == nil {
-				continue
-			}
-			canshuzhi := ""
-			_t := ","
-			//添加参数
-			for index, cname := range t.ctypeNameList {
-				colCell := ""
-				if cname == "" {
-					continue
-				}
-				ctype := t.GetcTypeName(index)
-
-				switch ctype {
-				case t_int:
-					if index > len(row)-1 {
-						//没有值根据类型 给默认值
-						colCell = t.GetcTypeValue(index)
-					} else {
-						colCell = row[index]
-						if colCell == "" {
-							colCell = t.GetcTypeValue(index)
-						}
-						if ctype == t_float {
-							colCell = row[index] + "f"
-						}
-					}
-				case t_string:
-					if index > len(row)-1 {
-						colCell = fmt.Sprintf("\"\"")
-					} else {
-						colCell = fmt.Sprintf("\"%s\"", row[index])
-					}
-				case t_float:
-					if index > len(row)-1 {
-						//没有值根据类型 给默认值
-						colCell = t.GetcTypeValue(index)
-					} else {
-						colCell = row[index]
-						if colCell == "" {
-							colCell = t.GetcTypeValue(index)
-						}
-						if ctype == t_float {
-							colCell = row[index] + "f"
-						}
-					}
-				case t_ints:
-					if index > len(row)-1 {
-						colCell = fmt.Sprintf("\"\"")
-					} else {
-						colCell = fmt.Sprintf("\"%s\"", row[index])
-					}
-				case t_strings:
-					if index > len(row)-1 {
-						//colCell = fmt.Sprintf("\"\"")
-						colCell = fmt.Sprintf("null")
-					} else {
-						//colCell = fmt.Sprintf("\"%s\"", row[index])
-
-						strs := row[index]
-						parts := strings.Split(strs, ";")
-						var str2 string
-						// 遍历分割后的部分并打印出来
-						for _, part := range parts {
-							//fmt.Println(part)
-							str2 += fmt.Sprintf("\"%s\",", part)
-						}
-						colCell = fmt.Sprintf("new[] {%s}", str2)
-
-					}
-				case t_floats:
-					if index > len(row)-1 {
-						colCell = fmt.Sprintf("\"\"")
-					} else {
-						colCell = fmt.Sprintf("\"%s\"", row[index])
-					}
-				default:
-					if index > len(row)-1 {
-						colCell = fmt.Sprintf("\"\"")
-					} else {
-						colCell = fmt.Sprintf("\"%s\"", row[index])
-					}
-					//log.Fatalf("有错误 ctype =%s 错误", ctype)
-				}
-				if index == len(t.ctypeNameList)-1 {
-					_t = ""
-				}
-				canshuzhi += colCell + _t
-			}
-
-			t.WLine("		[\"%s\"] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
-
-
-		}
-		t.WLine("	}")
-	*/
-}
-
-// 第一个参数id A3位置
-func (t *ExcelToGo) GetKeyByListOrDic() bool {
-	ctype := t.GetcTypeName(0)
-	if ctype == "int" {
-		return true
-	}
-	return false
-}
-
-// 获取注释
-func (t *ExcelToGo) GetcTypeAnnotation(index int) string {
-	zhushi := ""
-	if index < len(t.ctypeAnnotationList) {
-		zhushi = t.ctypeAnnotationList[index]
-	}
-	return zhushi
-}
-
 func (t *ExcelToGo) SaveCsharpFile() {
 	//dirPath := "./Cx_output"
 	dirPath := t.Output
@@ -416,21 +212,9 @@ func (t *ExcelToGo) SaveCsharpFile() {
 	t.file_content = ""
 }
 
-func (t *ExcelToGo) WLineClassContent(format string, a ...any) {
-	aline := fmt.Sprintf(format, a...)
-	t.file_class_content += aline + "\n"
-
-}
-
 func (t *ExcelToGo) WLine(format string, a ...any) {
 	aline := fmt.Sprintf(format, a...)
 	t.file_content += aline + "\n"
-
-}
-
-func (t *ExcelToGo) WLine2(format string, a ...any) {
-	aline := fmt.Sprintf(format, a...)
-	t.file2Content += aline + "\n"
 
 }
 

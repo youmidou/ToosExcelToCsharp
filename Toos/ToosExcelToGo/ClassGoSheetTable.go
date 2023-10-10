@@ -14,14 +14,23 @@ type ClassGoSheetTable struct {
 	CtypeNameList       []string
 	CtypeList           []string
 	CtypeAnnotationList []string
-	base                *ExcelToGo
+	//base                *ExcelToGo
 }
 
 func (t *ClassGoSheetTable) Init(FileName string, SheetName string, base *ExcelToGo) {
 	t.FileName = FileName
 	t.SheetName = SheetName
-	t.base = base
+	//t.base = base
 }
+
+/*
+*
+0:规则第一行不要 备注用
+1:第二行 属性名字 当为空字符串 本列不做数据导入
+2：第三行 类型默认 int
+3:属性说明
+4:属性功能使用说明
+*/
 func (t *ClassGoSheetTable) DoBaseInfo(rows [][]string) {
 	//基本信息
 	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
@@ -41,6 +50,34 @@ func (t *ClassGoSheetTable) DoBaseInfo(rows [][]string) {
 		}
 	}
 }
+
+// 获取注释
+func (t *ClassGoSheetTable) GetcTypeAnnotation(index int) string {
+	zhushi := ""
+	if index < len(t.CtypeAnnotationList) {
+		zhushi = t.CtypeAnnotationList[index]
+	}
+	return zhushi
+}
+func (t *ClassGoSheetTable) GetcTypeName(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
+	switch ctype {
+	case t_int:
+		ctype = "int32"
+	case t_string:
+	case t_float:
+		ctype = "float64"
+	case t_strings:
+	default:
+		ctype = t_string
+
+	}
+	return ctype
+}
 func (t *ClassGoSheetTable) DoClass() {
 	baseInfo_data := ""
 
@@ -50,8 +87,8 @@ func (t *ClassGoSheetTable) DoClass() {
 		if cname == "" {
 			continue
 		}
-		ctype := t.base.GetcTypeName(index)
-		zhushi := t.base.GetcTypeAnnotation(index)
+		ctype := t.GetcTypeName(index)
+		zhushi := t.GetcTypeAnnotation(index)
 		t.WLine("   /** %s */", zhushi)
 		t.WLine("	%s %s ", cname, ctype)
 		//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
