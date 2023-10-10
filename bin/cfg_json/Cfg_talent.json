@@ -1,0 +1,13 @@
+{
+	"Talent":{
+		"1":{"Id":"1","Nameid":"101","Descriptionid":"5001","Talenttype":"1","Talenticon":"UI_talent_101","Frame":"UI_frame_101","Repeat":"1","Talentcontent":"1"},
+		"2":{"Id":"2","Nameid":"102","Descriptionid":"5002","Talenttype":"1","Talenticon":"UI_talent_102","Frame":"UI_frame_102","Repeat":"0","Talentcontent":"2"},
+		"3":{"Id":"3","Nameid":"103","Descriptionid":"5003","Talenttype":"1","Talenticon":"UI_talent_103","Frame":"UI_frame_103","Repeat":"0","Talentcontent":"3"},
+		"4":{"Id":"4","Nameid":"104","Descriptionid":"5004","Talenttype":"1","Talenticon":"UI_talent_104","Frame":"UI_frame_104","Repeat":"1","Talentcontent":"4"},
+		"5":{"Id":"5","Nameid":"105","Descriptionid":"5005","Talenttype":"2","Talenticon":"UI_talent_105","Frame":"UI_frame_105","Repeat":"1","Talentcontent":"5"},
+		"6":{"Id":"6","Nameid":"106","Descriptionid":"5006","Talenttype":"2","Talenticon":"UI_talent_106","Frame":"UI_frame_106","Repeat":"0","Talentcontent":"6"},
+		"7":{"Id":"7","Nameid":"107","Descriptionid":"5007","Talenttype":"2","Talenticon":"UI_talent_107","Frame":"UI_frame_107","Repeat":"1","Talentcontent":"7"},
+		"8":{"Id":"8","Nameid":"108","Descriptionid":"5008","Talenttype":"2","Talenticon":"UI_talent_108","Frame":"UI_frame_108","Repeat":"0","Talentcontent":"8"},
+	},
+
+}

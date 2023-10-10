@@ -1,0 +1,10 @@
+{
+	"Eliminateskill":{
+		"1":{"Id":"1","Nameid":"101","Descriptionid":"201","Skilltype":"1","Deplete":"5,7","Eliminateid":"8","Skillicon":"UI_skill_icon_101","Bottomframe":"UI_bottom_frame_101","Effectskillok":"500","Heroskill":"2","Delaytime":"4500"},
+		"2":{"Id":"2","Nameid":"105","Descriptionid":"202","Skilltype":"3","Deplete":"1,10","Eliminateid":"14","Skillicon":"UI_skill_icon_105","Bottomframe":"UI_bottom_frame_102","Effectskillok":"504","Heroskill":"2","Delaytime":"2000"},
+		"3":{"Id":"3","Nameid":"106","Descriptionid":"203","Skilltype":"3","Deplete":"1,10","Eliminateid":"15","Skillicon":"UI_skill_icon_106","Bottomframe":"UI_bottom_frame_103","Effectskillok":"505","Heroskill":"2","Delaytime":"2000"},
+		"4":{"Id":"4","Nameid":"107","Descriptionid":"204","Skilltype":"4","Deplete":"2,15","Eliminateid":"16","Skillicon":"UI_skill_icon_107","Bottomframe":"UI_bottom_frame_104","Effectskillok":"506","Heroskill":"2","Delaytime":"2000"},
+		"5":{"Id":"5","Nameid":"108","Descriptionid":"205","Skilltype":"5","Deplete":"3,15","Eliminateid":"17","Skillicon":"UI_skill_icon_108","Bottomframe":"UI_bottom_frame_105","Effectskillok":"507","Heroskill":"2","Delaytime":"2000"},
+	},
+
+}

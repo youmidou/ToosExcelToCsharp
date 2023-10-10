@@ -98,15 +98,11 @@ func (t *ExcelToJson) DoClassTable(f *excelize.File, sheetlist []string) {
 
 // 所有整合
 func (t *ExcelToJson) DoAllIntegrate() {
-	t.WLine("type %s struct{", t.FileName)
-	for s, table := range t.SheetTableMap {
-		t.WLine("%s map[string]*%s", s, table.classBaseInfoName)
-	}
-	t.WLine("}")
-
+	t.WLine("{")
 	for _, table := range t.SheetTableMap {
 		t.WLine(table.GetContent())
 	}
+	t.WLine("}")
 
 	//
 }
@@ -122,7 +118,8 @@ func (t *ExcelToJson) DoSheetTable(f *excelize.File, sheetName string) {
 	q := &ClassJsonSheetTable{}
 	q.Init(t.FileName, sheetName)
 	q.DoBaseInfo(rows)
-	q.DoClass()
+	//q.DoClass()
+	q.DoCfgData(rows)
 	t.SheetTableMap[sheetName] = q
 }
 func (t *ExcelToJson) SaveCsharpFile() {
@@ -139,7 +136,7 @@ func (t *ExcelToJson) SaveCsharpFile() {
 		fmt.Println("Directory created successfully!")
 	}
 
-	outputFile := fmt.Sprintf("%s/%s.go", t.output, t.FileName)
+	outputFile := fmt.Sprintf("%s/%s.json", t.output, t.FileName)
 	// 将配置文件写入文件中
 	err := ioutil.WriteFile(outputFile, []byte(t.file_content), 0644)
 	if err != nil {

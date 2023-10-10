@@ -66,7 +66,7 @@ func main() {
 
 			js := &to_json.ExcelToJson{}
 			js.Init()
-			js.OpenExcelFile(fileName, filePath, "./bin/cfg")
+			js.OpenExcelFile(fileName, filePath, "./bin/cfg_json")
 		}
 	}
 	fmt.Printf("\n")

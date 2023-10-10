@@ -4,8 +4,8 @@ package cfg
 author:yh 
 */
 type Cfg_Grade struct{
-Grade map[string]*Cfg_Grade_Grade_Item
 RoleInfo map[string]*Cfg_Grade_RoleInfo_Item
+Grade map[string]*Cfg_Grade_Grade_Item
 }
 type Cfg_Grade_Grade_Item struct {
    /** 唯一值 */

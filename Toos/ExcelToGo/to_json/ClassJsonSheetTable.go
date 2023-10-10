@@ -2,6 +2,7 @@ package to_json
 
 import (
 	"fmt"
+	"strings"
 )
 
 type ClassJsonSheetTable struct {
@@ -11,7 +12,7 @@ type ClassJsonSheetTable struct {
 	file_init_content   string //
 	file_content        string //最终str
 	classBaseInfoName   string
-	CtypeNameList       []string
+	ctypeNameList       []string
 	CtypeList           []string
 	CtypeAnnotationList []string
 	//base                *ExcelToGo
@@ -38,7 +39,7 @@ func (t *ClassJsonSheetTable) DoBaseInfo(rows [][]string) {
 		switch x {
 		case 0:
 		case 1:
-			t.CtypeNameList = row
+			t.ctypeNameList = row
 		case 2: //类型
 			t.CtypeList = row
 		case 3: //注释
@@ -106,41 +107,134 @@ func (t *ClassJsonSheetTable) GetcTypeName(index int) string {
 func (t *ClassJsonSheetTable) DoClass() {
 	baseInfo_data := ""
 
-	t.WLine("type %s struct {", t.classBaseInfoName)
+	t.WLine("\"%s\":{", t.classBaseInfoName)
 	//添加参数
-	for index, cname := range t.CtypeNameList {
+	for index, cname := range t.ctypeNameList {
 		if cname == "" {
 			continue
 		}
 		ctype := t.GetcTypeName(index)
-		zhushi := t.GetcTypeAnnotation(index)
-		t.WLine("   /** %s */", zhushi)
-		t.WLine("	%s %s ", cname, ctype)
+		//zhushi := t.GetcTypeAnnotation(index)
+		//t.WLine("   /** %s */", zhushi)
+		//t.WLine("	%s %s ", cname, ctype)
 		//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
+		t.WLine("	\"%s\"={", cname)
+		t.WLine("	}")
 
 		_temp := ","
 		//拿到参数串
-		if index == len(t.CtypeNameList)-1 {
+		if index == len(t.ctypeNameList)-1 {
 			_temp = ""
 		}
-		baseInfo_data += cname + " " + ctype + _temp
+		baseInfo_data += ctype + " " + cname + _temp
 	}
 
 	t.WLine("}")
-
-	//构建函数  public FileNameInfo()
-	t.WLine("func (t *%s) Init(%s) {", t.classBaseInfoName, baseInfo_data)
-	//参数赋值
-	for _, cname := range t.CtypeNameList {
-		if cname == "" {
-			continue
+	/*
+		//构建函数  public FileNameInfo()
+		t.WLine("func (t *%s) Init(%s) {", t.classBaseInfoName, baseInfo_data)
+		//参数赋值
+		for _, cname := range t.ctypeNameList {
+			if cname == "" {
+				continue
+			}
+			t.WLine("	  t.%s = %s", cname, cname)
 		}
-		t.WLine("	  t.%s = %s", cname, cname)
-	}
+	*/
 	t.WLine("	}")
 
 }
 
+// 生成json结构体
+func (t *ClassJsonSheetTable) DoCfgData(rows [][]string) {
+	t.WLine("	\"%s\":{", t.SheetName)
+	for x, row := range rows {
+		if x < 5 {
+			continue
+		}
+		if row == nil {
+			continue
+		}
+		canshuzhi := ""
+		_t := ","
+		//添加参数
+		for index, cname := range t.ctypeNameList {
+			colCell := ""
+			if cname == "" {
+				continue
+			}
+			ctype := t.GetcTypeName(index)
+
+			switch ctype {
+			case t_int:
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if colCell == "" {
+						colCell = t.GetcTypeValue(index)
+					}
+				}
+			case t_string:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+			case t_float:
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if colCell == "" {
+						colCell = t.GetcTypeValue(index)
+					}
+					/*
+						if ctype == t_float {
+							colCell = row[index] + "f"
+						}*/
+				}
+			case t_strings:
+				if index > len(row)-1 {
+					//colCell = fmt.Sprintf("\"\"")
+					colCell = fmt.Sprintf("null")
+				} else {
+					//colCell = fmt.Sprintf("\"%s\"", row[index])
+
+					strs := row[index]
+					parts := strings.Split(strs, ";")
+					var str2 string
+					// 遍历分割后的部分并打印出来
+					for _, part := range parts {
+						//fmt.Println(part)
+						str2 += fmt.Sprintf("\"%s\",", part)
+					}
+					colCell = fmt.Sprintf("new[] {%s}", str2)
+
+				}
+			default:
+				if index > len(row)-1 {
+					colCell = fmt.Sprintf("\"\"")
+				} else {
+					colCell = fmt.Sprintf("\"%s\"", row[index])
+				}
+				//log.Fatalf("有错误 ctype =%s 错误", ctype)
+			}
+
+			if index == len(t.ctypeNameList)-1 {
+				_t = ""
+			}
+			tv := fmt.Sprintf("\"%s\":%s", cname, colCell)
+			canshuzhi += tv + _t
+		}
+
+		t.WLine("		\"%s\":{%s},", row[0], canshuzhi)
+
+	}
+	t.WLine("	},")
+}
 func (t *ClassJsonSheetTable) WLine(format string, a ...any) {
 	aline := fmt.Sprintf(format, a...)
 	t.file_content += aline + "\n"
