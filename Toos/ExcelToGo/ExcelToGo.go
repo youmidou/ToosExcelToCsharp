@@ -6,7 +6,7 @@ added by yh @ 2023/6/25 17:35
 package main
 
 import (
-	"ToosExcelToCsharp/Toos/ToosExcelToGo"
+	"ToosExcelToCsharp/Toos/ExcelToGo/to_go"
 	"fmt"
 	_ "github.com/xuri/excelize/v2"
 	"os"
@@ -14,15 +14,8 @@ import (
 	"time"
 )
 
-const (
-	t_int     = "int"
-	t_float   = "float"
-	t_string  = "string"
-	t_strings = "string[]"
-)
-
 func main() {
-	m := &ToosExcelToGo.ExcelToGoMain{}
+	m := &to_go.ExcelToGoMain{}
 	dirPath := "./excel"
 	// 检查文件夹是否存在
 	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
@@ -65,7 +58,7 @@ func main() {
 	for _, fileName := range fileNames {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
-			t := &ToosExcelToGo.ExcelToGo{}
+			t := &to_go.ExcelToGo{}
 			t.Init()
 			t.Output = "./bin/ExcelConfig" //./Cx_output
 			t.OpenExcelFile(fileName, filePath)

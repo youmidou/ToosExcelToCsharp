@@ -4,27 +4,27 @@ package ExcelConfig
 author:yh 
 */
 type cfg_grade struct{
-grade map[string]*cfg_grade_grade_Item
+Grade map[string]*cfg_grade_Grade_Item
 RoleInfo map[string]*cfg_grade_RoleInfo_Item
 }
-type cfg_grade_grade_Item struct {
+type cfg_grade_Grade_Item struct {
    /** 唯一值 */
-	id int32 
+	Id int32 
    /** 等级 */
-	rank int32 
+	Rank int32 
    /** 积分 */
-	score int32 
+	Score int32 
    /** 池子类型：1祝福，2天赋 */
-	Type int32 
+	Pondtype int32 
    /** 战斗角色模型缩放 */
-	rolescale float64 
+	RoleScale float64 
 }
-func (t *cfg_grade_grade_Item) Init(id int32,rank int32,score int32,Type int32,rolescale float64) {
-	  t.id = id
-	  t.rank = rank
-	  t.score = score
-	  t.Type = Type
-	  t.rolescale = rolescale
+func (t *cfg_grade_Grade_Item) Init(Id int32,Rank int32,Score int32,Pondtype int32,RoleScale float64) {
+	  t.Id = Id
+	  t.Rank = Rank
+	  t.Score = Score
+	  t.Pondtype = Pondtype
+	  t.RoleScale = RoleScale
 	}
 
 type cfg_grade_RoleInfo_Item struct {
