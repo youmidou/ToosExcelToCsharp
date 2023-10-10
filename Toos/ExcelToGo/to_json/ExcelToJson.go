@@ -70,15 +70,11 @@ func (t *ExcelToJson) OpenExcelFile(fileName string, filePath string) {
 
 // DoGoTableClass
 func (t *ExcelToJson) DoClassTable(f *excelize.File, sheetlist []string) {
-	t.WLine("package cfg")
-	t.WLine("/**")
-	// 获取当前时间
-	//currentTime := time.Now()
-	// 格式化为 "年:月:日 00:00" 的格式
-	//formattedTime := currentTime.Format("2006.01.02 15:04")
-	t.WLine("由 %s.xlsx excel文件生成 ...", t.FileName)
-	t.WLine("author:yh ")
-	t.WLine("*/")
+	//t.WLine("package cfg")
+	//t.WLine("/**")
+	//t.WLine("由 %s.xlsx excel文件生成 ...", t.FileName)
+	//t.WLine("author:yh ")
+	//t.WLine("*/")
 
 	n := len(sheetlist)
 

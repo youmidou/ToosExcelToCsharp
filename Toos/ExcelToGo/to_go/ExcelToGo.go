@@ -111,7 +111,8 @@ func (t *ExcelToGo) DoAllIntegrate() {
 		t.WLine(table.GetContent())
 	}
 
-	//
+	//生成json 配置文件
+
 }
 func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 	// 读取 Sheet1 中的数据
