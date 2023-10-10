@@ -8,21 +8,21 @@ RoleInfo map[string]*Cfg_roleInfo_RoleInfo_Item
 }
 type Cfg_roleInfo_RoleInfo_Item struct {
    /** ID:1~999999 */
-	id string 
+	id string `json:"id"`
    /** 角色名 */
-	name string 
+	name string `json:"name"`
    /** 模型配置路径 */
-	model string 
+	model string `json:"model"`
    /** 图标名 */
-	icon string 
+	icon string `json:"icon"`
    /** 初始血量 */
-	hp string 
+	hp string `json:"hp"`
    /** 转身速度 */
-	roundSpeed string 
+	roundSpeed string `json:"roundSpeed"`
    /** 行走速度 */
-	walkSpeed float64 
+	walkSpeed float64 `json:"walkSpeed"`
    /** 跑步速度 */
-	runSpeed string 
+	runSpeed string `json:"runSpeed"`
 }
 func (t *Cfg_roleInfo_RoleInfo_Item) Init(id string,name string,model string,icon string,hp string,roundSpeed string,walkSpeed float64,runSpeed string) {
 	  t.id = id

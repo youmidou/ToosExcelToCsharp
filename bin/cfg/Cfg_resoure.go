@@ -8,13 +8,13 @@ Resoure map[string]*Cfg_resoure_Resoure_Item
 }
 type Cfg_resoure_Resoure_Item struct {
    /** 唯一值 */
-	Id int32 
+	Id int32 `json:"Id"`
    /** 资源预制体 */
-	Prefab string 
+	Prefab string `json:"Prefab"`
    /** 缩放比列 */
-	Scale float64 
+	Scale float64 `json:"Scale"`
    /** 名称 */
-	Name string 
+	Name string `json:"Name"`
 }
 func (t *Cfg_resoure_Resoure_Item) Init(Id int32,Prefab string,Scale float64,Name string) {
 	  t.Id = Id

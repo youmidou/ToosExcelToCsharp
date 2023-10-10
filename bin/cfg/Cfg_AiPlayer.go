@@ -8,19 +8,19 @@ Aiplayer map[string]*Cfg_AiPlayer_Aiplayer_Item
 }
 type Cfg_AiPlayer_Aiplayer_Item struct {
    /** 主键 */
-	Id int32 
+	Id int32 `json:"Id"`
    /** 玩家姓名 */
-	Name string 
+	Name string `json:"Name"`
    /** 玩家头像 */
-	Icon string 
+	Icon string `json:"Icon"`
    /** 初始英雄ID */
-	Roleid int32 
+	Roleid int32 `json:"Roleid"`
    /** 挑战模式 */
-	Aimode int32 
+	Aimode int32 `json:"Aimode"`
    /** 奖杯数 */
-	Cupnum int32 
+	Cupnum int32 `json:"Cupnum"`
    /** 行为树AI */
-	Ai int32 
+	Ai int32 `json:"Ai"`
 }
 func (t *Cfg_AiPlayer_Aiplayer_Item) Init(Id int32,Name string,Icon string,Roleid int32,Aimode int32,Cupnum int32,Ai int32) {
 	  t.Id = Id

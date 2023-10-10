@@ -8,27 +8,27 @@ Quanju map[string]*Cfg_quanju_Quanju_Item
 }
 type Cfg_quanju_Quanju_Item struct {
    /** 唯一值 */
-	Id int32 
+	Id int32 `json:"Id"`
    /** 消除单个棋子积分值 */
-	Score int32 
+	Score int32 `json:"Score"`
    /** 伤害棋子造成伤害值 */
-	Damage int32 
+	Damage int32 `json:"Damage"`
    /** 生命棋子恢复生命值 */
-	Hp float64 
+	Hp float64 `json:"Hp"`
    /** 初始步数 */
-	Stepnumber int32 
+	Stepnumber int32 `json:"Stepnumber"`
    /** 步数恢复时间 */
-	Recover int32 
+	Recover int32 `json:"Recover"`
    /** 最大存储步数 */
-	Stepmax int32 
+	Stepmax int32 `json:"Stepmax"`
    /** 连击判断时间 */
-	Connecttime int32 
+	Connecttime int32 `json:"Connecttime"`
    /** 连击额外得分 */
-	Connectscore int32 
+	Connectscore int32 `json:"Connectscore"`
    /** 祝福类型 */
-	BlessType string 
+	BlessType string `json:"BlessType"`
    /** 普攻技能延迟使用时间 */
-	Skilltime int32 
+	Skilltime int32 `json:"Skilltime"`
 }
 func (t *Cfg_quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,Stepmax int32,Connecttime int32,Connectscore int32,BlessType string,Skilltime int32) {
 	  t.Id = Id

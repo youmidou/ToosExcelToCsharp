@@ -114,7 +114,8 @@ func (t *ClassGoSheetTable) DoClass() {
 		ctype := t.GetcTypeName(index)
 		zhushi := t.GetcTypeAnnotation(index)
 		t.WLine("   /** %s */", zhushi)
-		t.WLine("	%s %s ", cname, ctype)
+
+		t.WLine("	%s %s `json:\"%s\"`", cname, ctype, cname)
 		//t.WLine2("	public %s %s;//%s", ctype, cname, zhushi)
 
 		_temp := ","

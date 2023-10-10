@@ -9,31 +9,31 @@ Skilleffect map[string]*Cfg_skill_Skilleffect_Item
 }
 type Cfg_skill_Skill_Item struct {
    /** 主键id */
-	Id int32 
+	Id int32 `json:"Id"`
    /** 技能名称 */
-	Skillname string 
+	Skillname string `json:"Skillname"`
    /** 技能动作 */
-	Skillaction string 
+	Skillaction string `json:"Skillaction"`
    /** 攻击距离 */
-	Atkrange int32 
+	Atkrange int32 `json:"Atkrange"`
    /** 技能CD */
-	Skill int32 
+	Skill int32 `json:"Skill"`
    /** 攻击目标 */
-	Target int32 
+	Target int32 `json:"Target"`
    /** 攻击范围 */
-	Range int32 
+	Range int32 `json:"Range"`
    /** 是否有子弹 */
-	Bullet int32 
+	Bullet int32 `json:"Bullet"`
    /** 子弹预制件 */
-	Prefab string 
+	Prefab string `json:"Prefab"`
    /** 子弹移动速度 */
-	Speed int32 
+	Speed int32 `json:"Speed"`
    /** 动作持续时间 */
-	Actiontime int32 
+	Actiontime int32 `json:"Actiontime"`
    /** 技能释放是否播放动画 */
-	Action int32 
+	Action int32 `json:"Action"`
    /** 技能效果 */
-	Effect int32 
+	Effect int32 `json:"Effect"`
 }
 func (t *Cfg_skill_Skill_Item) Init(Id int32,Skillname string,Skillaction string,Atkrange int32,Skill int32,Target int32,Range int32,Bullet int32,Prefab string,Speed int32,Actiontime int32,Action int32,Effect int32) {
 	  t.Id = Id
@@ -53,19 +53,19 @@ func (t *Cfg_skill_Skill_Item) Init(Id int32,Skillname string,Skillaction string
 
 type Cfg_skill_Skilleffect_Item struct {
    /** 主键 */
-	Id int32 
+	Id int32 `json:"Id"`
    /** 效果目标 */
-	Target int32 
+	Target int32 `json:"Target"`
    /** 效果类型 */
-	EffectType int32 
+	EffectType int32 `json:"EffectType"`
    /** 具体数值 */
-	Value int32 
+	Value int32 `json:"Value"`
    /** 受击特效 */
-	HitEffect int32 
+	HitEffect int32 `json:"HitEffect"`
    /** 受击挂点 */
-	HitPoint int32 
+	HitPoint int32 `json:"HitPoint"`
    /** 受击音效 */
-	Hitsound string 
+	Hitsound string `json:"Hitsound"`
 }
 func (t *Cfg_skill_Skilleffect_Item) Init(Id int32,Target int32,EffectType int32,Value int32,HitEffect int32,HitPoint int32,Hitsound string) {
 	  t.Id = Id

@@ -8,37 +8,37 @@ Level map[string]*Cfg_level_Level_Item
 }
 type Cfg_level_Level_Item struct {
    /** ID:1~999999 */
-	Id int32 
+	Id int32 `json:"Id"`
    /** 战斗模式 */
-	Type int32 
+	Type int32 `json:"Type"`
    /** 奖杯数量 */
-	Cup int32 
+	Cup int32 `json:"Cup"`
    /** 场景切片效果 */
-	Pagesplit int32 
+	Pagesplit int32 `json:"Pagesplit"`
    /** 播放出场镜头 */
-	Performance int32 
+	Performance int32 `json:"Performance"`
    /** 摄像机控制 */
-	Controlcamera int32 
+	Controlcamera int32 `json:"Controlcamera"`
    /** 战斗时长 */
-	Fighttime int32 
+	Fighttime int32 `json:"Fighttime"`
    /** 加时赛时长 */
-	Overtime int32 
+	Overtime int32 `json:"Overtime"`
    /** 战场总格子大小 X宽度，y长度 */
-	BattlefieldSize string 
+	BattlefieldSize string `json:"BattlefieldSize"`
    /** 英雄生成坐标点 */
-	Rolebuild string 
+	Rolebuild string `json:"Rolebuild"`
    /** 棋盘配置 */
-	Chess string 
+	Chess string `json:"Chess"`
    /** 重置棋盘 */
-	Chessreset string 
+	Chessreset string `json:"Chessreset"`
    /** 棋盘高 */
-	Chesshight int32 
+	Chesshight int32 `json:"Chesshight"`
    /** 棋盘宽 */
-	Chesswidth int32 
+	Chesswidth int32 `json:"Chesswidth"`
    /** 棋盘资源 */
-	Chessres string 
+	Chessres string `json:"Chessres"`
    /** 背景音乐 */
-	Music string 
+	Music string `json:"Music"`
 }
 func (t *Cfg_level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int32,Performance int32,Controlcamera int32,Fighttime int32,Overtime int32,BattlefieldSize string,Rolebuild string,Chess string,Chessreset string,Chesshight int32,Chesswidth int32,Chessres string,Music string) {
 	  t.Id = Id

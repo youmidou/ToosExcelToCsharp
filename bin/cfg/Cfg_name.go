@@ -8,11 +8,11 @@ Name map[string]*Cfg_name_Name_Item
 }
 type Cfg_name_Name_Item struct {
    /** 主键 */
-	Id int32 
+	Id int32 `json:"Id"`
    /** 名字 */
-	Name string 
+	Name string `json:"Name"`
    /** 头像 */
-	Icon string 
+	Icon string `json:"Icon"`
 }
 func (t *Cfg_name_Name_Item) Init(Id int32,Name string,Icon string) {
 	  t.Id = Id
