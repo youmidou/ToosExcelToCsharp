@@ -25,7 +25,7 @@ const (
 
 type ExcelToJson struct {
 	F        *excelize.File
-	Output   string //输出生成文件路径 ./Cx_output
+	output   string //输出生成文件路径 ./Cx_output
 	FileName string //文件名字
 
 	classBaseName     string
@@ -45,7 +45,8 @@ func (t *ExcelToJson) Init() {
 }
 
 // 打开
-func (t *ExcelToJson) OpenExcelFile(fileName string, filePath string) {
+func (t *ExcelToJson) OpenExcelFile(fileName string, filePath string, output string) {
+	t.output = output
 	//"j-奖励表.xlsx"
 	f, err := excelize.OpenFile(filePath)
 	if err != nil {
@@ -126,7 +127,7 @@ func (t *ExcelToJson) DoSheetTable(f *excelize.File, sheetName string) {
 }
 func (t *ExcelToJson) SaveCsharpFile() {
 	//dirPath := "./Cx_output"
-	dirPath := t.Output
+	dirPath := t.output
 	// 检查文件夹是否存在
 	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
 		// 如果不存在则创建文件夹
@@ -138,7 +139,7 @@ func (t *ExcelToJson) SaveCsharpFile() {
 		fmt.Println("Directory created successfully!")
 	}
 
-	outputFile := fmt.Sprintf("%s/%s.go", t.Output, t.FileName)
+	outputFile := fmt.Sprintf("%s/%s.go", t.output, t.FileName)
 	// 将配置文件写入文件中
 	err := ioutil.WriteFile(outputFile, []byte(t.file_content), 0644)
 	if err != nil {

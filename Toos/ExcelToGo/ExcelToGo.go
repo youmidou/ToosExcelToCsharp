@@ -7,6 +7,7 @@ package main
 
 import (
 	"ToosExcelToCsharp/Toos/ExcelToGo/to_go"
+	"ToosExcelToCsharp/Toos/ExcelToGo/to_json"
 	"fmt"
 	_ "github.com/xuri/excelize/v2"
 	"os"
@@ -60,8 +61,12 @@ func main() {
 			filePath := filepath.Join(dirPath, fileName)
 			t := &to_go.ExcelToGo{}
 			t.Init()
-			t.Output = "./bin/cfg" //./Cx_output
-			t.OpenExcelFile(fileName, filePath)
+			output := "./bin/cfg" //./Cx_output
+			t.OpenExcelFile(fileName, filePath, output)
+
+			js := &to_json.ExcelToJson{}
+			js.Init()
+			js.OpenExcelFile(fileName, filePath, "./bin/cfg")
 		}
 	}
 	fmt.Printf("\n")
