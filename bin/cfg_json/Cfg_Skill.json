@@ -1,9 +1,9 @@
 {
 	"Skill":{
-		"1001":{"Id":"1001","Skillname":"火龙普攻","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","Action":"0","Effect":"1001"},
-		"1002":{"Id":"1002","Skillname":"火龙大招","Skillaction":"atk2","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","Action":"1","Effect":"1001"},
-		"1003":{"Id":"1003","Skillname":"射手普攻","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","Action":"0","Effect":"1001"},
-		"1004":{"Id":"1004","Skillname":"射手大招","Skillaction":"atk2","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","Action":"1","Effect":"1001"},
+		"1001":{"Id":"1001","Skillname":"火龙普攻","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"0","Action":"1","Effect":"1001"},
+		"1002":{"Id":"1002","Skillname":"火龙大招","Skillaction":"atk2","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"1","Action":"1","Effect":"1001"},
+		"1003":{"Id":"1003","Skillname":"射手普攻","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"0","Action":"1","Effect":"1001"},
+		"1004":{"Id":"1004","Skillname":"射手大招","Skillaction":"atk2","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"1","Action":"1","Effect":"1001"},
 	},
 
 	"Skilleffect":{

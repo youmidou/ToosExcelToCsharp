@@ -1,15 +1,9 @@
 {
 	"Resoure":{
-		"1":{"Id":"1","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄1"},
-		"2":{"Id":"2","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄2"},
-		"3":{"Id":"3","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄3"},
-		"4":{"Id":"4","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄4"},
-		"5":{"Id":"5","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄5"},
-		"6":{"Id":"6","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄6"},
-		"7":{"Id":"7","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄7"},
-		"8":{"Id":"8","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄8"},
-		"9":{"Id":"9","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄9"},
-		"10":{"Id":"10","Prefab":"xxxx.prefab","Scale":"1","Name":"英雄10"},
+		"1":{"Id":"1","Prefab":"Role/RolePrefab/Changgongshou/Changgongshou1.prefab","Scale":"1","Name":"英雄1","Levelupeffect":"1","Dieeffect":"2","Bloodline":"100,200,300"},
+		"2":{"Id":"2","Prefab":"Role/RolePrefab/Huolong/Huolong.prefab","Scale":"1","Name":"英雄2","Levelupeffect":"1","Dieeffect":"2","Bloodline":"100,200,300"},
+		"3":{"Id":"3","Prefab":"Role/RolePrefab/Xiaoemo/Xiaoemo.prefab","Scale":"1","Name":"英雄3","Levelupeffect":"1","Dieeffect":"2","Bloodline":"100,200,300"},
+		"4":{"Id":"4","Prefab":"Role/RolePrefab/Xiaotianshi/Xiaotianshi.prefab","Scale":"1","Name":"英雄4","Levelupeffect":"1","Dieeffect":"2","Bloodline":"100,200,300"},
 	},
 
 }

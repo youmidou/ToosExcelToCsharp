@@ -1,21 +1,24 @@
 {
 	"Talent":{
-		"1":{"Id":"1","Nameid":"101","Descriptionid":"5001","Talenttype":"1","Talenticon":"UI_talent_101","Frame":"UI_frame_101","Repeat":"1","Talentcontent":"1"},
-		"2":{"Id":"2","Nameid":"102","Descriptionid":"5002","Talenttype":"1","Talenticon":"UI_talent_102","Frame":"UI_frame_102","Repeat":"0","Talentcontent":"2"},
-		"3":{"Id":"3","Nameid":"103","Descriptionid":"5003","Talenttype":"1","Talenticon":"UI_talent_103","Frame":"UI_frame_103","Repeat":"0","Talentcontent":"3"},
-		"4":{"Id":"4","Nameid":"104","Descriptionid":"5004","Talenttype":"1","Talenticon":"UI_talent_104","Frame":"UI_frame_104","Repeat":"1","Talentcontent":"4"},
-		"5":{"Id":"5","Nameid":"105","Descriptionid":"5005","Talenttype":"2","Talenticon":"UI_talent_105","Frame":"UI_frame_105","Repeat":"1","Talentcontent":"5"},
-		"6":{"Id":"6","Nameid":"106","Descriptionid":"5006","Talenttype":"2","Talenticon":"UI_talent_106","Frame":"UI_frame_106","Repeat":"0","Talentcontent":"6"},
-		"7":{"Id":"7","Nameid":"107","Descriptionid":"5007","Talenttype":"2","Talenticon":"UI_talent_107","Frame":"UI_frame_107","Repeat":"1","Talentcontent":"7"},
-		"8":{"Id":"8","Nameid":"108","Descriptionid":"5008","Talenttype":"2","Talenticon":"UI_talent_108","Frame":"UI_frame_108","Repeat":"0","Talentcontent":"8"},
+		"1":{"Id":"1","Nameid":"101","Descriptionid":"5001","Talenttype":"1","Talenticon":"icon_gift_0000","Frame":"ui_gift_blue","Repeat":"1","Talentcontent":"1"},
+		"2":{"Id":"2","Nameid":"102","Descriptionid":"5002","Talenttype":"1","Talenticon":"icon_gift_0001","Frame":"ui_gift_blue","Repeat":"0","Talentcontent":"2"},
+		"3":{"Id":"3","Nameid":"103","Descriptionid":"5003","Talenttype":"1","Talenticon":"icon_gift_0002","Frame":"ui_gift_blue","Repeat":"0","Talentcontent":"3"},
+		"4":{"Id":"4","Nameid":"104","Descriptionid":"5004","Talenttype":"1","Talenticon":"icon_gift_0003","Frame":"ui_gift_green","Repeat":"1","Talentcontent":"4"},
+		"5":{"Id":"5","Nameid":"105","Descriptionid":"5005","Talenttype":"2","Talenticon":"icon_gift_0004","Frame":"ui_gift_green","Repeat":"1","Talentcontent":"5"},
+		"6":{"Id":"6","Nameid":"106","Descriptionid":"5006","Talenttype":"2","Talenticon":"icon_gift_0005","Frame":"ui_gift_green","Repeat":"0","Talentcontent":"6"},
+		"7":{"Id":"7","Nameid":"107","Descriptionid":"5007","Talenttype":"2","Talenticon":"icon_gift_0006","Frame":"ui_gift_purple","Repeat":"1","Talentcontent":"7"},
+		"8":{"Id":"8","Nameid":"108","Descriptionid":"5008","Talenttype":"2","Talenticon":"icon_gift_0007","Frame":"ui_gift_purple","Repeat":"0","Talentcontent":"8"},
 	},
 
 	"Talentcontent":{
-		"1":{"Id":"1","TalentType":"1001","Trigger":"1","Target":"1","PropertyChange":"","Buff":""},
-		"2":{"Id":"2","TalentType":"1002","Trigger":"2","Target":"1","PropertyChange":"","Buff":""},
-		"3":{"Id":"3","TalentType":"1003","Trigger":"2","Target":"2","PropertyChange":"","Buff":""},
-		"4":{"Id":"4","TalentType":"1004","Trigger":"4","Target":"2","PropertyChange":"","Buff":""},
-		"5":{"Id":"5","TalentType":"1005","Trigger":"5","Target":"2","PropertyChange":"","Buff":""},
+		"1":{"Id":"1","TalentType":"1","Trigger":"1","Target":"1","PropertyChange":"","Buff":""},
+		"2":{"Id":"2","TalentType":"2","Trigger":"2","Target":"1","PropertyChange":"","Buff":""},
+		"3":{"Id":"3","TalentType":"3","Trigger":"2","Target":"2","PropertyChange":"","Buff":""},
+		"4":{"Id":"4","TalentType":"4","Trigger":"4","Target":"2","PropertyChange":"","Buff":""},
+		"5":{"Id":"5","TalentType":"5","Trigger":"5","Target":"2","PropertyChange":"","Buff":""},
+		"6":{"Id":"6","TalentType":"6","Trigger":"","Target":"","PropertyChange":"","Buff":""},
+		"7":{"Id":"7","TalentType":"7","Trigger":"","Target":"","PropertyChange":"","Buff":""},
+		"8":{"Id":"8","TalentType":"8","Trigger":"","Target":"","PropertyChange":"","Buff":""},
 	},
 
 }

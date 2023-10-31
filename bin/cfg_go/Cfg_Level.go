@@ -27,6 +27,8 @@ type Cfg_Level_Level_Item struct {
 	BattlefieldSize string `json:"BattlefieldSize"`
    /** 英雄生成坐标点 */
 	Rolebuild string `json:"Rolebuild"`
+   /** 英雄出场特效 */
+	BuildEffect string `json:"BuildEffect"`
    /** 棋盘配置 */
 	Chess string `json:"Chess"`
    /** 重置棋盘 */
@@ -40,7 +42,7 @@ type Cfg_Level_Level_Item struct {
    /** 背景音乐 */
 	Music string `json:"Music"`
 }
-func (t *Cfg_Level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int32,Performance int32,Controlcamera int32,Fighttime int32,Overtime int32,BattlefieldSize string,Rolebuild string,Chess string,Chessreset string,Chesshight int32,Chesswidth int32,Chessres string,Music string) {
+func (t *Cfg_Level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int32,Performance int32,Controlcamera int32,Fighttime int32,Overtime int32,BattlefieldSize string,Rolebuild string,BuildEffect string,Chess string,Chessreset string,Chesshight int32,Chesswidth int32,Chessres string,Music string) {
 	  t.Id = Id
 	  t.Type = Type
 	  t.Cup = Cup
@@ -51,6 +53,7 @@ func (t *Cfg_Level_Level_Item) Init(Id int32,Type int32,Cup int32,Pagesplit int3
 	  t.Overtime = Overtime
 	  t.BattlefieldSize = BattlefieldSize
 	  t.Rolebuild = Rolebuild
+	  t.BuildEffect = BuildEffect
 	  t.Chess = Chess
 	  t.Chessreset = Chessreset
 	  t.Chesshight = Chesshight
@@ -70,6 +73,7 @@ func (t *Cfg_Level_Level_Item) Clone() *Cfg_Level_Level_Item {
 		Overtime:t.Overtime,
 		BattlefieldSize:t.BattlefieldSize,
 		Rolebuild:t.Rolebuild,
+		BuildEffect:t.BuildEffect,
 		Chess:t.Chess,
 		Chessreset:t.Chessreset,
 		Chesshight:t.Chesshight,

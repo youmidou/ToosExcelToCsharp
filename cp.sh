@@ -5,7 +5,8 @@
 #CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build ./Toos/ExcelToCsharp.go
 CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build ./Toos/ExcelToCsharp
 CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build ./Toos/ExcelToCsharp
-
+CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build ./Toos/ExcelToGo
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build ./Toos/ExcelToGo
 #输出路径bin
 output_dir="/Users/yh/Documents/github/crazy-elimination/Assets/ExcelTo"
 

@@ -15,10 +15,12 @@ type Cfg_Qchess_Qchess_Item struct {
 	Type int32 `json:"Type"`
    /** 棋子颜色 */
 	Color int32 `json:"Color"`
-   /** 棋子自身效果（1伤害，2回血） */
+   /** 特殊规则 */
+	SpecialPawn int32 `json:"SpecialPawn"`
+   /** 自身效果 */
 	Effect int32 `json:"Effect"`
-   /** 棋子预制体ID */
-	Prefabid int32 `json:"Prefabid"`
+   /** 棋子预制体 */
+	Prefab string `json:"Prefab"`
    /** 棋子模型碰撞体积
 格式：x,y,z
 万分比 */
@@ -26,7 +28,7 @@ type Cfg_Qchess_Qchess_Item struct {
    /** 合成方式
  */
 	Depotid int32 `json:"Depotid"`
-   /** 单个特殊棋子爆炸的效果ID */
+   /** 特殊棋子爆炸的效果ID */
 	Trigger int32 `json:"Trigger"`
    /** 棋子使用优先级
 （AI） */
@@ -42,12 +44,6 @@ type Cfg_Qchess_Qchess_Item struct {
 	Choseeffect int32 `json:"Choseeffect"`
    /** 棋子翻转特效（棋子位置） */
 	Flipeffect int32 `json:"Flipeffect"`
-   /** 通用合成中心高光特效（棋子本身 */
-	Cheescompositeeffect int32 `json:"Cheescompositeeffect"`
-   /** 通用合成棋盘格子表层高光特效（棋子位置） */
-	Cheesbordgroweffect int32 `json:"Cheesbordgroweffect"`
-   /** 激活特效排队（棋子本身） */
-	Activewaiteffect int32 `json:"Activewaiteffect"`
    /** 通用参与合成的棋子的拖尾特效（棋子本身） */
 	Cheesactivewaiteffect int32 `json:"Cheesactivewaiteffect"`
    /** 棋子拖尾特效（棋子本身） */
@@ -55,13 +51,14 @@ type Cfg_Qchess_Qchess_Item struct {
    /** 激活特效（棋子本身） */
 	Cheesactiveeffect int32 `json:"Cheesactiveeffect"`
 }
-func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,Effect int32,Prefabid int32,Cheesescale string,Depotid int32,Trigger int32,Usepriority int32,Bornpriority int32,Compositeeffect int32,Prompteffect int32,Choseeffect int32,Flipeffect int32,Cheescompositeeffect int32,Cheesbordgroweffect int32,Activewaiteffect int32,Cheesactivewaiteffect int32,Traileffect int32,Cheesactiveeffect int32) {
+func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,Cheesescale string,Depotid int32,Trigger int32,Usepriority int32,Bornpriority int32,Compositeeffect int32,Prompteffect int32,Choseeffect int32,Flipeffect int32,Cheesactivewaiteffect int32,Traileffect int32,Cheesactiveeffect int32) {
 	  t.Id = Id
 	  t.Name = Name
 	  t.Type = Type
 	  t.Color = Color
+	  t.SpecialPawn = SpecialPawn
 	  t.Effect = Effect
-	  t.Prefabid = Prefabid
+	  t.Prefab = Prefab
 	  t.Cheesescale = Cheesescale
 	  t.Depotid = Depotid
 	  t.Trigger = Trigger
@@ -71,9 +68,6 @@ func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int3
 	  t.Prompteffect = Prompteffect
 	  t.Choseeffect = Choseeffect
 	  t.Flipeffect = Flipeffect
-	  t.Cheescompositeeffect = Cheescompositeeffect
-	  t.Cheesbordgroweffect = Cheesbordgroweffect
-	  t.Activewaiteffect = Activewaiteffect
 	  t.Cheesactivewaiteffect = Cheesactivewaiteffect
 	  t.Traileffect = Traileffect
 	  t.Cheesactiveeffect = Cheesactiveeffect
@@ -84,8 +78,9 @@ func (t *Cfg_Qchess_Qchess_Item) Clone() *Cfg_Qchess_Qchess_Item {
 		Name:t.Name,
 		Type:t.Type,
 		Color:t.Color,
+		SpecialPawn:t.SpecialPawn,
 		Effect:t.Effect,
-		Prefabid:t.Prefabid,
+		Prefab:t.Prefab,
 		Cheesescale:t.Cheesescale,
 		Depotid:t.Depotid,
 		Trigger:t.Trigger,
@@ -95,9 +90,6 @@ func (t *Cfg_Qchess_Qchess_Item) Clone() *Cfg_Qchess_Qchess_Item {
 		Prompteffect:t.Prompteffect,
 		Choseeffect:t.Choseeffect,
 		Flipeffect:t.Flipeffect,
-		Cheescompositeeffect:t.Cheescompositeeffect,
-		Cheesbordgroweffect:t.Cheesbordgroweffect,
-		Activewaiteffect:t.Activewaiteffect,
 		Cheesactivewaiteffect:t.Cheesactivewaiteffect,
 		Traileffect:t.Traileffect,
 		Cheesactiveeffect:t.Cheesactiveeffect,

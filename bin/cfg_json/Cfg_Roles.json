@@ -1,7 +1,7 @@
 {
 	"Role":{
-		"1":{"Id":"1","Prefab":"1","Show":"1","Level":"1","Name":"火龙1","Head":"UI_Card_Head_21120","Quality":"1","Modelsize":"10000","Levelupeffect":"10001","Dieeffect":"10001","Property":"1,100;2,5;3,10","Bloodline":"0,10","Bloodlength":"15,15","Roletype":"0","Detect":"0,5185,0","Skill":"2,1","Atkexpress":"1,2,3","Hitexpress":"1,2,3","Flickehp":"50","Buy":"0","Activation":"0"},
-		"2":{"Id":"2","Prefab":"1","Show":"1","Level":"1","Name":"火龙2","Head":"UI_Card_Head_21120","Quality":"2","Modelsize":"10000","Levelupeffect":"10001","Dieeffect":"10001","Property":"1,100;2,5;3,10","Bloodline":"0,10","Bloodlength":"30,15","Roletype":"1","Detect":"0,7600,0","Skill":"2,1","Atkexpress":"1,2,3","Hitexpress":"1,2,3","Flickehp":"50","Buy":"0","Activation":"0"},
+		"1":{"Id":"1","Prefab":"1","Show":"1","Level":"1","Name":"火龙1","Head":"UI_Hero_bigHEAD01","Quality":"1","Property":"1,100;2,1;3,5;4,30","BuildEffect":"7","Roletype":"0","Detect":"0,5185,0","Skill":"2,1","Atkexpress":"emo__0000","Hitexpress":"emo__0001","Flickehp":"50","Buy":"0","Activation":"0"},
+		"2":{"Id":"2","Prefab":"1","Show":"1","Level":"1","Name":"火龙2","Head":"UI_Hero_bigHEAD01","Quality":"2","Property":"1,100;2,1;3,5;4,30","BuildEffect":"7","Roletype":"1","Detect":"0,7600,0","Skill":"2,1","Atkexpress":"emo__0000","Hitexpress":"emo__0001","Flickehp":"50","Buy":"0","Activation":"0"},
 	},
 
 }

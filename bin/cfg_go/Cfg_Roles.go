@@ -21,18 +21,10 @@ type Cfg_Roles_Role_Item struct {
 	Head string `json:"Head"`
    /** 角色品质 */
 	Quality int32 `json:"Quality"`
-   /** 模型比列 */
-	Modelsize int32 `json:"Modelsize"`
-   /** 升级特效 */
-	Levelupeffect int32 `json:"Levelupeffect"`
-   /** 死亡特效 */
-	Dieeffect int32 `json:"Dieeffect"`
    /** 角色属性 */
 	Property string `json:"Property"`
-   /** 我方血条偏移(x,y) */
-	Bloodline string `json:"Bloodline"`
-   /** 血条长度 */
-	Bloodlength string `json:"Bloodlength"`
+   /** 英雄出场特效 */
+	BuildEffect string `json:"BuildEffect"`
    /** 角色类型 */
 	Roletype int32 `json:"Roletype"`
    /** 角色伤害检测范围 */
@@ -50,7 +42,7 @@ type Cfg_Roles_Role_Item struct {
    /** 角色激活奖杯数量 */
 	Activation int32 `json:"Activation"`
 }
-func (t *Cfg_Roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Modelsize int32,Levelupeffect int32,Dieeffect int32,Property string,Bloodline string,Bloodlength string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
+func (t *Cfg_Roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Property string,BuildEffect string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Show = Show
@@ -58,12 +50,8 @@ func (t *Cfg_Roles_Role_Item) Init(Id int32,Prefab int32,Show string,Level int32
 	  t.Name = Name
 	  t.Head = Head
 	  t.Quality = Quality
-	  t.Modelsize = Modelsize
-	  t.Levelupeffect = Levelupeffect
-	  t.Dieeffect = Dieeffect
 	  t.Property = Property
-	  t.Bloodline = Bloodline
-	  t.Bloodlength = Bloodlength
+	  t.BuildEffect = BuildEffect
 	  t.Roletype = Roletype
 	  t.Detect = Detect
 	  t.Skill = Skill
@@ -82,12 +70,8 @@ func (t *Cfg_Roles_Role_Item) Clone() *Cfg_Roles_Role_Item {
 		Name:t.Name,
 		Head:t.Head,
 		Quality:t.Quality,
-		Modelsize:t.Modelsize,
-		Levelupeffect:t.Levelupeffect,
-		Dieeffect:t.Dieeffect,
 		Property:t.Property,
-		Bloodline:t.Bloodline,
-		Bloodlength:t.Bloodlength,
+		BuildEffect:t.BuildEffect,
 		Roletype:t.Roletype,
 		Detect:t.Detect,
 		Skill:t.Skill,
