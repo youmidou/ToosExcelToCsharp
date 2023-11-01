@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<< HEAD
+guid: 171741683feb3e54484355906a687db9
+=======
+<<<<<<<< HEAD:Assets/ExcelTo/excel/Cfg_Goods.xlsx.meta
+guid: 171741683feb3e54484355906a687db9
+========
+guid: 810f3b948656e49419d6e8530702c811
+>>>>>>>> develop:Assets/AssetsPackage/Common/fonts/text_1.tpsheet.meta
+>>>>>>> yudemo/10_7_demo
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
