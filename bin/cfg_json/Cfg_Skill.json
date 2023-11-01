@@ -1,16 +1,24 @@
 {
-	"Skill":{
-		"1001":{"Id":"1001","Skillname":"火龙普攻","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"0","Action":"1","Effect":"1001"},
-		"1002":{"Id":"1002","Skillname":"火龙大招","Skillaction":"atk2","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"1","Action":"1","Effect":"1001"},
-		"1003":{"Id":"1003","Skillname":"射手普攻","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"0","Action":"1","Effect":"1001"},
-		"1004":{"Id":"1004","Skillname":"射手大招","Skillaction":"atk2","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"buttle.prefab","Speed":"1000","Actiontime":"100","IsPlay":"1","Action":"1","Effect":"1001"},
+	"Skilleffect":{
+		"1001":{"Id":"1001","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill01_Huolong_hit.prefab","HitPoint":"1","Hitsound":""},
+		"1002":{"Id":"1002","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill01_Huolong_hit.prefab","HitPoint":"1","Hitsound":""},
+		"1003":{"Id":"1003","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill02_Huolong_hit.prefab","HitPoint":"1","Hitsound":""},
+		"1004":{"Id":"1004","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill03_Huolong_hit.prefab","HitPoint":"1","Hitsound":""},
+		"2001":{"Id":"2001","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill01_Changgongshou_hit.prefab","HitPoint":"1","Hitsound":""},
+		"2002":{"Id":"2002","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill01_Changgongshou_hit.prefab","HitPoint":"1","Hitsound":""},
+		"2003":{"Id":"2003","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill02_Changgongshou_hit.prefab","HitPoint":"1","Hitsound":""},
+		"2004":{"Id":"2004","Target":"2","EffectType":"1","Value":"10000","HitEffect":"Eff_skill03_Changgongshou_hit.prefab","HitPoint":"1","Hitsound":""},
 	},
 
-	"Skilleffect":{
-		"1":{"Id":"1","Target":"2","EffectType":"1","Value":"10000","HitEffect":"10011","HitPoint":"1","Hitsound":""},
-		"2":{"Id":"2","Target":"2","EffectType":"1","Value":"10000","HitEffect":"10011","HitPoint":"1","Hitsound":""},
-		"3":{"Id":"3","Target":"2","EffectType":"1","Value":"10000","HitEffect":"10011","HitPoint":"1","Hitsound":""},
-		"4":{"Id":"4","Target":"2","EffectType":"1","Value":"10000","HitEffect":"10011","HitPoint":"1","Hitsound":""},
+	"Skill":{
+		"1001":{"Id":"1001","Skillname":"火龙普攻","SkillIcon":"","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_Huolong_attack.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"","IsPlay":"0","Action":"","Effect":"1001"},
+		"1002":{"Id":"1002","Skillname":"火龙大招","SkillIcon":"","Skillaction":"skill01","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_skill01_Huolong_bullet.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"Eff_skill01_Huolong_freed.prefab","IsPlay":"1","Action":"1","Effect":"1002"},
+		"1003":{"Id":"1003","Skillname":"火龙祝福1","SkillIcon":"","Skillaction":"skill02","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_skill02_Huolong_bullet.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"Eff_skill02_Huolong_freed.prefab","IsPlay":"0","Action":"","Effect":"1003"},
+		"1004":{"Id":"1004","Skillname":"火龙祝福2","SkillIcon":"","Skillaction":"skill03","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_skill03_Huolong_bullet.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"Eff_skill03_Huolong_freed.prefab","IsPlay":"0","Action":"","Effect":"1004"},
+		"2001":{"Id":"2001","Skillname":"弓箭手普攻","SkillIcon":"","Skillaction":"atk1","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_Changgongshou_attack.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"","IsPlay":"0","Action":"","Effect":"2001"},
+		"2002":{"Id":"2002","Skillname":"弓箭手大招","SkillIcon":"","Skillaction":"skill01","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_skill01_Changgongshou_bullet.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"Eff_skill01_Changgongshou_freed.prefab","IsPlay":"1","Action":"1","Effect":"2002"},
+		"2003":{"Id":"2003","Skillname":"弓箭手祝福1","SkillIcon":"","Skillaction":"skill02","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_skill02_Changgongshou_bullet.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"Eff_skill02_Changgongshou_freed.prefab","IsPlay":"0","Action":"","Effect":"2003"},
+		"2004":{"Id":"2004","Skillname":"弓箭手祝福2","SkillIcon":"","Skillaction":"skill03","Atkrange":"9000","Skill":"","Target":"1","Range":"1","Bullet":"1","Prefab":"Eff_skill03_Changgongshou_bullet.prefab","Speed":"1000","Actiontime":"100","FreeEffect":"Eff_skill03_Changgongshou_freed.prefab","IsPlay":"0","Action":"","Effect":"2004"},
 	},
 
 }

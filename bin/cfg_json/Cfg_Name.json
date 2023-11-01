@@ -1,9 +1,9 @@
 {
 	"Name":{
-		"1":{"Id":"1","Name":"暗影疾风","Icon":"1001.png","headicon":"UI_PLAYER_HEAD2003"},
-		"2":{"Id":"2","Name":"赤焰烈火","Icon":"1001.png","headicon":"UI_PLAYER_HEAD3001"},
-		"3":{"Id":"3","Name":"幽灵之影","Icon":"1001.png","headicon":"UI_PLAYER_HEAD2003"},
-		"4":{"Id":"4","Name":"烈焰之怒","Icon":"1001.png","headicon":"UI_PLAYER_HEAD3001"},
+		"1":{"Id":"1","Name":"暗影疾风","Icon":"1001.png","Headicon":"UI_PLAYER_HEAD2003"},
+		"2":{"Id":"2","Name":"赤焰烈火","Icon":"1001.png","Headicon":"UI_PLAYER_HEAD3001"},
+		"3":{"Id":"3","Name":"幽灵之影","Icon":"1001.png","Headicon":"UI_PLAYER_HEAD2003"},
+		"4":{"Id":"4","Name":"烈焰之怒","Icon":"1001.png","Headicon":"UI_PLAYER_HEAD3001"},
 	},
 
 }

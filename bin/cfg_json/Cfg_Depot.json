@@ -1,5 +1,5 @@
 {
-	"depot":{
+	"Depot":{
 		"1":{"Id":"1","Detype":"1","DispelType":"1","Coordinate":"0,1,2","Priority":"1"},
 		"2":{"Id":"2","Detype":"1","DispelType":"1","Coordinate":"0,100,200","Priority":"2"},
 		"3":{"Id":"3","Detype":"1","DispelType":"2","Coordinate":"0,1,100,101","Priority":"3"},

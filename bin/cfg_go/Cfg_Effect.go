@@ -20,16 +20,16 @@ type Cfg_Effect_Effect_Item struct {
    /** 延迟播放时间 */
 	Delay int32 `json:"Delay"`
    /** 缩放系数 */
-	Scel float64 `json:"Scel"`
+	Scale float64 `json:"Scale"`
 }
-func (t *Cfg_Effect_Effect_Item) Init(Id int32,Effectres string,Des string,Time int32,Node int32,Delay int32,Scel float64) {
+func (t *Cfg_Effect_Effect_Item) Init(Id int32,Effectres string,Des string,Time int32,Node int32,Delay int32,Scale float64) {
 	  t.Id = Id
 	  t.Effectres = Effectres
 	  t.Des = Des
 	  t.Time = Time
 	  t.Node = Node
 	  t.Delay = Delay
-	  t.Scel = Scel
+	  t.Scale = Scale
 	}
 func (t *Cfg_Effect_Effect_Item) Clone() *Cfg_Effect_Effect_Item {
 	return &Cfg_Effect_Effect_Item{
@@ -39,7 +39,7 @@ func (t *Cfg_Effect_Effect_Item) Clone() *Cfg_Effect_Effect_Item {
 		Time:t.Time,
 		Node:t.Node,
 		Delay:t.Delay,
-		Scel:t.Scel,
+		Scale:t.Scale,
 	}
 }
 

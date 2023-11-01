@@ -12,22 +12,22 @@ type Cfg_Talentpool_Talentpool_Item struct {
    /** 英雄等级 */
 	Level int32 `json:"Level"`
    /** 天赋类型 */
-	TalentType int32 `json:"TalentType"`
+	SType int32 `json:"SType"`
    /** 天赋池 */
-	TalentPool string `json:"TalentPool"`
+	Pool string `json:"Pool"`
 }
-func (t *Cfg_Talentpool_Talentpool_Item) Init(Id int32,Level int32,TalentType int32,TalentPool string) {
+func (t *Cfg_Talentpool_Talentpool_Item) Init(Id int32,Level int32,SType int32,Pool string) {
 	  t.Id = Id
 	  t.Level = Level
-	  t.TalentType = TalentType
-	  t.TalentPool = TalentPool
+	  t.SType = SType
+	  t.Pool = Pool
 	}
 func (t *Cfg_Talentpool_Talentpool_Item) Clone() *Cfg_Talentpool_Talentpool_Item {
 	return &Cfg_Talentpool_Talentpool_Item{
 		Id:t.Id,
 		Level:t.Level,
-		TalentType:t.TalentType,
-		TalentPool:t.TalentPool,
+		SType:t.SType,
+		Pool:t.Pool,
 	}
 }
 

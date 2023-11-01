@@ -4,28 +4,10 @@ package cfg_go
 author:yh 
 */
 type Cfg_Eliminateskill struct{
-	eliminateeffect map[string]*Cfg_Eliminateskill_eliminateeffect_Item
-	coordinate map[string]*Cfg_Eliminateskill_coordinate_Item
 	Eliminateskill map[string]*Cfg_Eliminateskill_Eliminateskill_Item
+	Eliminateeffect map[string]*Cfg_Eliminateskill_Eliminateeffect_Item
+	Coordinate map[string]*Cfg_Eliminateskill_Coordinate_Item
 }
-type Cfg_Eliminateskill_coordinate_Item struct {
-   /** 主键ID */
-	id int32 `json:"id"`
-   /** 参数：
- */
-	a_arrayints_init_value string `json:"a_arrayints_init_value"`
-}
-func (t *Cfg_Eliminateskill_coordinate_Item) Init(id int32,a_arrayints_init_value string) {
-	  t.id = id
-	  t.a_arrayints_init_value = a_arrayints_init_value
-	}
-func (t *Cfg_Eliminateskill_coordinate_Item) Clone() *Cfg_Eliminateskill_coordinate_Item {
-	return &Cfg_Eliminateskill_coordinate_Item{
-		id:t.id,
-		a_arrayints_init_value:t.a_arrayints_init_value,
-	}
-}
-
 type Cfg_Eliminateskill_Eliminateskill_Item struct {
    /** 主键 */
 	Id int32 `json:"Id"`
@@ -33,6 +15,8 @@ type Cfg_Eliminateskill_Eliminateskill_Item struct {
 	Nameid string `json:"Nameid"`
    /** 描述信息 */
 	Descriptionid string `json:"Descriptionid"`
+   /** 消除类型 */
+	ClearType int32 `json:"ClearType"`
    /** 技能类型 */
 	Skilltype int32 `json:"Skilltype"`
    /** 使用条件 */
@@ -50,10 +34,11 @@ type Cfg_Eliminateskill_Eliminateskill_Item struct {
    /** 英雄使用技能延迟时间 */
 	Delaytime int32 `json:"Delaytime"`
 }
-func (t *Cfg_Eliminateskill_Eliminateskill_Item) Init(Id int32,Nameid string,Descriptionid string,Skilltype int32,Deplete string,Eliminateid int32,Skillicon string,Bottomframe string,Effectskillok int32,Heroskill int32,Delaytime int32) {
+func (t *Cfg_Eliminateskill_Eliminateskill_Item) Init(Id int32,Nameid string,Descriptionid string,ClearType int32,Skilltype int32,Deplete string,Eliminateid int32,Skillicon string,Bottomframe string,Effectskillok int32,Heroskill int32,Delaytime int32) {
 	  t.Id = Id
 	  t.Nameid = Nameid
 	  t.Descriptionid = Descriptionid
+	  t.ClearType = ClearType
 	  t.Skilltype = Skilltype
 	  t.Deplete = Deplete
 	  t.Eliminateid = Eliminateid
@@ -68,6 +53,7 @@ func (t *Cfg_Eliminateskill_Eliminateskill_Item) Clone() *Cfg_Eliminateskill_Eli
 		Id:t.Id,
 		Nameid:t.Nameid,
 		Descriptionid:t.Descriptionid,
+		ClearType:t.ClearType,
 		Skilltype:t.Skilltype,
 		Deplete:t.Deplete,
 		Eliminateid:t.Eliminateid,
@@ -79,7 +65,7 @@ func (t *Cfg_Eliminateskill_Eliminateskill_Item) Clone() *Cfg_Eliminateskill_Eli
 	}
 }
 
-type Cfg_Eliminateskill_eliminateeffect_Item struct {
+type Cfg_Eliminateskill_Eliminateeffect_Item struct {
    /** 效果ID */
 	Id int32 `json:"Id"`
    /** 棋子颜色 */
@@ -106,7 +92,7 @@ type Cfg_Eliminateskill_eliminateeffect_Item struct {
    /** 一字消执行时间 */
 	YzixiaoTime string `json:"YzixiaoTime"`
 }
-func (t *Cfg_Eliminateskill_eliminateeffect_Item) Init(Id int32,Colorid int32,Dispeltype int32,Combinationeffect1 string,Combinationeffect2 string,Combinationeffect3 string,Effectplaytime int32,EffectFlytime int32,Playtime int32,Endplaytime int32,Chessstage int32,YzixiaoTime string) {
+func (t *Cfg_Eliminateskill_Eliminateeffect_Item) Init(Id int32,Colorid int32,Dispeltype int32,Combinationeffect1 string,Combinationeffect2 string,Combinationeffect3 string,Effectplaytime int32,EffectFlytime int32,Playtime int32,Endplaytime int32,Chessstage int32,YzixiaoTime string) {
 	  t.Id = Id
 	  t.Colorid = Colorid
 	  t.Dispeltype = Dispeltype
@@ -120,8 +106,8 @@ func (t *Cfg_Eliminateskill_eliminateeffect_Item) Init(Id int32,Colorid int32,Di
 	  t.Chessstage = Chessstage
 	  t.YzixiaoTime = YzixiaoTime
 	}
-func (t *Cfg_Eliminateskill_eliminateeffect_Item) Clone() *Cfg_Eliminateskill_eliminateeffect_Item {
-	return &Cfg_Eliminateskill_eliminateeffect_Item{
+func (t *Cfg_Eliminateskill_Eliminateeffect_Item) Clone() *Cfg_Eliminateskill_Eliminateeffect_Item {
+	return &Cfg_Eliminateskill_Eliminateeffect_Item{
 		Id:t.Id,
 		Colorid:t.Colorid,
 		Dispeltype:t.Dispeltype,
@@ -134,6 +120,24 @@ func (t *Cfg_Eliminateskill_eliminateeffect_Item) Clone() *Cfg_Eliminateskill_el
 		Endplaytime:t.Endplaytime,
 		Chessstage:t.Chessstage,
 		YzixiaoTime:t.YzixiaoTime,
+	}
+}
+
+type Cfg_Eliminateskill_Coordinate_Item struct {
+   /** 主键ID */
+	id int32 `json:"id"`
+   /** 参数：
+ */
+	a_arrayints_init_value string `json:"a_arrayints_init_value"`
+}
+func (t *Cfg_Eliminateskill_Coordinate_Item) Init(id int32,a_arrayints_init_value string) {
+	  t.id = id
+	  t.a_arrayints_init_value = a_arrayints_init_value
+	}
+func (t *Cfg_Eliminateskill_Coordinate_Item) Clone() *Cfg_Eliminateskill_Coordinate_Item {
+	return &Cfg_Eliminateskill_Coordinate_Item{
+		id:t.id,
+		a_arrayints_init_value:t.a_arrayints_init_value,
 	}
 }
 

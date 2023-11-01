@@ -14,20 +14,20 @@ type Cfg_Name_Name_Item struct {
    /** 头像 */
 	Icon string `json:"Icon"`
    /** 头像框 */
-	headicon string `json:"headicon"`
+	Headicon string `json:"Headicon"`
 }
-func (t *Cfg_Name_Name_Item) Init(Id int32,Name string,Icon string,headicon string) {
+func (t *Cfg_Name_Name_Item) Init(Id int32,Name string,Icon string,Headicon string) {
 	  t.Id = Id
 	  t.Name = Name
 	  t.Icon = Icon
-	  t.headicon = headicon
+	  t.Headicon = Headicon
 	}
 func (t *Cfg_Name_Name_Item) Clone() *Cfg_Name_Name_Item {
 	return &Cfg_Name_Name_Item{
 		Id:t.Id,
 		Name:t.Name,
 		Icon:t.Icon,
-		headicon:t.headicon,
+		Headicon:t.Headicon,
 	}
 }
 

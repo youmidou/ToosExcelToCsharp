@@ -25,9 +25,6 @@ type Cfg_Qchess_Qchess_Item struct {
 格式：x,y,z
 万分比 */
 	Cheesescale string `json:"Cheesescale"`
-   /** 合成方式
- */
-	Depotid int32 `json:"Depotid"`
    /** 特殊棋子爆炸的效果ID */
 	Trigger int32 `json:"Trigger"`
    /** 棋子使用优先级
@@ -51,7 +48,7 @@ type Cfg_Qchess_Qchess_Item struct {
    /** 激活特效（棋子本身） */
 	Cheesactiveeffect int32 `json:"Cheesactiveeffect"`
 }
-func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,Cheesescale string,Depotid int32,Trigger int32,Usepriority int32,Bornpriority int32,Compositeeffect int32,Prompteffect int32,Choseeffect int32,Flipeffect int32,Cheesactivewaiteffect int32,Traileffect int32,Cheesactiveeffect int32) {
+func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,Cheesescale string,Trigger int32,Usepriority int32,Bornpriority int32,Compositeeffect int32,Prompteffect int32,Choseeffect int32,Flipeffect int32,Cheesactivewaiteffect int32,Traileffect int32,Cheesactiveeffect int32) {
 	  t.Id = Id
 	  t.Name = Name
 	  t.Type = Type
@@ -60,7 +57,6 @@ func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int3
 	  t.Effect = Effect
 	  t.Prefab = Prefab
 	  t.Cheesescale = Cheesescale
-	  t.Depotid = Depotid
 	  t.Trigger = Trigger
 	  t.Usepriority = Usepriority
 	  t.Bornpriority = Bornpriority
@@ -82,7 +78,6 @@ func (t *Cfg_Qchess_Qchess_Item) Clone() *Cfg_Qchess_Qchess_Item {
 		Effect:t.Effect,
 		Prefab:t.Prefab,
 		Cheesescale:t.Cheesescale,
-		Depotid:t.Depotid,
 		Trigger:t.Trigger,
 		Usepriority:t.Usepriority,
 		Bornpriority:t.Bornpriority,

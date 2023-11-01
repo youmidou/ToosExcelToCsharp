@@ -1,14 +1,14 @@
 {
 	"Eliminateskill":{
-		"1":{"Id":"1","Nameid":"爱神","Descriptionid":"爱神技能描述","Skilltype":"1","Deplete":"5,7","Eliminateid":"8","Skillicon":"UI_skill_0003","Bottomframe":"UI_skill_frame","Effectskillok":"500","Heroskill":"2","Delaytime":"4500"},
-		"2":{"Id":"2","Nameid":"诡计之神","Descriptionid":"诡计之神技能描述","Skilltype":"3","Deplete":"1,10","Eliminateid":"14","Skillicon":"UI_skill_0005","Bottomframe":"UI_skill_frame","Effectskillok":"504","Heroskill":"2","Delaytime":"2000"},
-		"3":{"Id":"3","Nameid":"爱神","Descriptionid":"爱神技能描述","Skilltype":"3","Deplete":"1,10","Eliminateid":"15","Skillicon":"UI_skill_0004","Bottomframe":"UI_skill_frame","Effectskillok":"505","Heroskill":"2","Delaytime":"2000"},
-		"4":{"Id":"4","Nameid":"诡计之神","Descriptionid":"诡计之神技能描述","Skilltype":"4","Deplete":"2,8","Eliminateid":"16","Skillicon":"UI_skill_0006","Bottomframe":"UI_skill_frame","Effectskillok":"506","Heroskill":"2","Delaytime":"2000"},
-		"5":{"Id":"5","Nameid":"火龙大招","Descriptionid":"火龙大招","Skilltype":"5","Deplete":"3,8","Eliminateid":"17","Skillicon":"UI_skill_icon_108","Bottomframe":"UI_skill_frame","Effectskillok":"507","Heroskill":"2","Delaytime":""},
-		"6":{"Id":"6","Nameid":"小松鼠大招","Descriptionid":"小松鼠大招","Skilltype":"5","Deplete":"3,8","Eliminateid":"18","Skillicon":"UI_skill_0002","Bottomframe":"UI_skill_frame","Effectskillok":"507","Heroskill":"2","Delaytime":"2000"},
+		"1":{"Id":"1","Nameid":"爱神","Descriptionid":"爱神技能描述","ClearType":"2","Skilltype":"1","Deplete":"5,7","Eliminateid":"8","Skillicon":"UI_skill_0003","Bottomframe":"UI_skill_frame","Effectskillok":"500","Heroskill":"2","Delaytime":"4500"},
+		"2":{"Id":"2","Nameid":"诡计之神","Descriptionid":"诡计之神技能描述","ClearType":"2","Skilltype":"3","Deplete":"1,10","Eliminateid":"14","Skillicon":"UI_skill_0005","Bottomframe":"UI_skill_frame","Effectskillok":"504","Heroskill":"2","Delaytime":"2000"},
+		"3":{"Id":"3","Nameid":"爱神","Descriptionid":"爱神技能描述","ClearType":"2","Skilltype":"3","Deplete":"1,10","Eliminateid":"15","Skillicon":"UI_skill_0004","Bottomframe":"UI_skill_frame","Effectskillok":"505","Heroskill":"2","Delaytime":"2000"},
+		"4":{"Id":"4","Nameid":"诡计之神","Descriptionid":"诡计之神技能描述","ClearType":"2","Skilltype":"4","Deplete":"3,8","Eliminateid":"16","Skillicon":"UI_skill_0006","Bottomframe":"UI_skill_frame","Effectskillok":"506","Heroskill":"2","Delaytime":"2000"},
+		"5":{"Id":"5","Nameid":"火龙大招","Descriptionid":"火龙大招","ClearType":"1","Skilltype":"5","Deplete":"2,8","Eliminateid":"17","Skillicon":"UI_skill_icon_108","Bottomframe":"UI_skill_frame","Effectskillok":"507","Heroskill":"1002","Delaytime":""},
+		"6":{"Id":"6","Nameid":"小松鼠大招","Descriptionid":"小松鼠大招","ClearType":"1","Skilltype":"5","Deplete":"2,8","Eliminateid":"18","Skillicon":"UI_skill_0002","Bottomframe":"UI_skill_frame","Effectskillok":"507","Heroskill":"2002","Delaytime":"2000"},
 	},
 
-	"eliminateeffect":{
+	"Eliminateeffect":{
 		"1":{"Id":"1","Colorid":"1","Dispeltype":"1","Combinationeffect1":"","Combinationeffect2":"","Combinationeffect3":"130001,-1,-1,-1","Effectplaytime":"","EffectFlytime":"","Playtime":"","Endplaytime":"500","Chessstage":"","YzixiaoTime":""},
 		"2":{"Id":"2","Colorid":"2","Dispeltype":"1","Combinationeffect1":"","Combinationeffect2":"","Combinationeffect3":"130002,-1,-1,-1","Effectplaytime":"","EffectFlytime":"","Playtime":"","Endplaytime":"500","Chessstage":"","YzixiaoTime":""},
 		"3":{"Id":"3","Colorid":"3","Dispeltype":"1","Combinationeffect1":"","Combinationeffect2":"","Combinationeffect3":"130003,-1,-1,-1","Effectplaytime":"","EffectFlytime":"","Playtime":"","Endplaytime":"500","Chessstage":"","YzixiaoTime":""},
@@ -26,7 +26,7 @@
 		"15":{"Id":"15","Colorid":"5","Dispeltype":"1","Combinationeffect1":"260001,-1,-1,-1","Combinationeffect2":"110305,0,1,2,9","Combinationeffect3":"260001,-1,-1,-1","Effectplaytime":"100","EffectFlytime":"700","Playtime":"800","Endplaytime":"800","Chessstage":"2","YzixiaoTime":"500,442,383,317,250,167,0,167,250,317,383,442,500"},
 	},
 
-	"coordinate":{
+	"Coordinate":{
 		"1":{"id":"1","a_arrayints_init_value":"0"},
 		"2":{"id":"2","a_arrayints_init_value":"-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6"},
 		"3":{"id":"3","a_arrayints_init_value":"-101,-100,-99,-1,0,1,99,100,101"},
