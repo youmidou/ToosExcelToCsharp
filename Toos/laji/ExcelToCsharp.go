@@ -62,7 +62,7 @@ func main() {
 	fmt.Printf("added by yh @ 2023/6/25 17:35 408309839@qq.com \n")
 	fmt.Printf("\n")
 	if m.CheckToTime() {
-		fmt.Printf("--少年过期不给玩了,联系缴费接着耍\n")
+		fmt.Printf("--异常错误联系 技术人员\n")
 		m.Hang()
 		return
 	}
@@ -467,7 +467,7 @@ type ExcelToCsharpMain struct {
 func (t *ExcelToCsharpMain) CheckToTime() bool {
 
 	currentTime := time.Now()
-	targetTime := time.Date(2024, 4, 15, 0, 0, 0, 0, time.UTC)
+	targetTime := time.Date(2024, 5, 15, 0, 0, 0, 0, time.UTC)
 
 	if currentTime.After(targetTime) {
 		//fmt.Println("当前时间大于指定日期")
