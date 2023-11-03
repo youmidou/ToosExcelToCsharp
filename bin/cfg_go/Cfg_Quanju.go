@@ -11,9 +11,9 @@ type Cfg_Quanju_Quanju_Item struct {
 	Id int32 `json:"Id"`
    /** 消除单个棋子积分值 */
 	Score int32 `json:"Score"`
-   /** 伤害棋子造成伤害值 */
+   /** 伤害棋子造成伤害值系数 */
 	Damage int32 `json:"Damage"`
-   /** 生命棋子恢复生命值 */
+   /** 生命棋子恢复生命值系数 */
 	Hp float64 `json:"Hp"`
    /** 初始步数 */
 	Stepnumber int32 `json:"Stepnumber"`

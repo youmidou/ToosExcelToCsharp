@@ -4,9 +4,9 @@ package cfg_go
 author:yh 
 */
 type Cfg_Eliminateskill struct{
-	Eliminateskill map[string]*Cfg_Eliminateskill_Eliminateskill_Item
 	Eliminateeffect map[string]*Cfg_Eliminateskill_Eliminateeffect_Item
 	Coordinate map[string]*Cfg_Eliminateskill_Coordinate_Item
+	Eliminateskill map[string]*Cfg_Eliminateskill_Eliminateskill_Item
 }
 type Cfg_Eliminateskill_Eliminateskill_Item struct {
    /** 主键 */

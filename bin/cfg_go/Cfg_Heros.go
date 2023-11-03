@@ -1,12 +1,12 @@
 package cfg_go
 /**
-由 Cfg_Hreos.xlsx excel文件生成 ...
+由 Cfg_Heros.xlsx excel文件生成 ...
 author:yh 
 */
-type Cfg_Hreos struct{
-	Heors map[string]*Cfg_Hreos_Heors_Item
+type Cfg_Heros struct{
+	Heros map[string]*Cfg_Heros_Heros_Item
 }
-type Cfg_Hreos_Heors_Item struct {
+type Cfg_Heros_Heros_Item struct {
    /** 主键 */
 	Id int32 `json:"Id"`
    /** 角色资源 */
@@ -23,6 +23,8 @@ type Cfg_Hreos_Heors_Item struct {
 	Quality int32 `json:"Quality"`
    /** 初始血量 */
 	Hp int32 `json:"Hp"`
+   /** 最大血量 */
+	MaxHp int32 `json:"MaxHp"`
    /** 攻击 */
 	Atk int32 `json:"Atk"`
    /** 初始步数 */
@@ -48,7 +50,7 @@ type Cfg_Hreos_Heors_Item struct {
    /** 角色激活奖杯数量 */
 	Activation int32 `json:"Activation"`
 }
-func (t *Cfg_Hreos_Heors_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
+func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,MaxHp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Show = Show
@@ -57,6 +59,7 @@ func (t *Cfg_Hreos_Heors_Item) Init(Id int32,Prefab int32,Show string,Level int3
 	  t.Head = Head
 	  t.Quality = Quality
 	  t.Hp = Hp
+	  t.MaxHp = MaxHp
 	  t.Atk = Atk
 	  t.Step = Step
 	  t.RecoveryTime = RecoveryTime
@@ -70,8 +73,8 @@ func (t *Cfg_Hreos_Heors_Item) Init(Id int32,Prefab int32,Show string,Level int3
 	  t.Buy = Buy
 	  t.Activation = Activation
 	}
-func (t *Cfg_Hreos_Heors_Item) Clone() *Cfg_Hreos_Heors_Item {
-	return &Cfg_Hreos_Heors_Item{
+func (t *Cfg_Heros_Heros_Item) Clone() *Cfg_Heros_Heros_Item {
+	return &Cfg_Heros_Heros_Item{
 		Id:t.Id,
 		Prefab:t.Prefab,
 		Show:t.Show,
@@ -80,6 +83,7 @@ func (t *Cfg_Hreos_Heors_Item) Clone() *Cfg_Hreos_Heors_Item {
 		Head:t.Head,
 		Quality:t.Quality,
 		Hp:t.Hp,
+		MaxHp:t.MaxHp,
 		Atk:t.Atk,
 		Step:t.Step,
 		RecoveryTime:t.RecoveryTime,

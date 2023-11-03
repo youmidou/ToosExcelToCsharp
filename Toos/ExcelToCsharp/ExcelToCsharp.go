@@ -52,12 +52,13 @@ func main() {
 	fmt.Printf("added by yh @ 2023/6/25 17:35 408309839@qq.com \n")
 	fmt.Printf("\n")
 	if m.CheckToTime() {
-		fmt.Printf("--少年过期不给玩了,联系缴费接着耍\n")
+		fmt.Printf("--少年有报错联系管理员...\n")
 		m.Hang()
 		return
 	}
-	output := "../Hotfix/ExcelConfig"
 
+	//output := "./bin/ExcelConfig"
+	output := "../Hotfix/ExcelConfig"
 	//output := "./bin/cfg_csharp" //./Cx_output
 	m.DeleteFiles(output, ".cs")
 
