@@ -66,6 +66,19 @@ func (t *ClassCsharpSheetTable) DoBaseInfo(rows [][]string) {
 	}
 }
 
+// 获取IdKey
+func (t *ClassCsharpSheetTable) GetIdKeyType() string {
+	//返回值
+	ctype := t.GetcTypeName(0)
+	switch ctype {
+	case "int":
+		return "int"
+	case "string":
+		return "string"
+	}
+	return ctype
+}
+
 // 默认值
 func (t *ClassCsharpSheetTable) GetcTypeValue(index int) string {
 	//返回值
@@ -195,9 +208,10 @@ func (t *ClassCsharpSheetTable) GetDataContent() string {
 func (t *ClassCsharpSheetTable) DoDataInfo(rows [][]string) {
 
 	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
-	t.WLine2("	public static Dictionary<string,%s> %s = new Dictionary<string,%s>()", t.classBaseInfoName,
-		t.SheetName,
-		t.classBaseInfoName)
+	keyIdType := t.GetIdKeyType()
+	t.WLine2("	public static Dictionary<%s,%s> %s = new Dictionary<%s,%s>()",
+		keyIdType, t.classBaseInfoName, t.SheetName,
+		keyIdType, t.classBaseInfoName)
 
 	t.WLine2("	{")
 	for x, row := range rows {
@@ -294,7 +308,14 @@ func (t *ClassCsharpSheetTable) DoDataInfo(rows [][]string) {
 			canshuzhi += colCell + _t
 		}
 
-		t.WLine2("		[\"%s\"] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
+		//keyIdType := t.GetIdKeyType()
+		if row[0] != "" {
+			if keyIdType == t_int {
+				t.WLine2("		[%s] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
+			} else {
+				t.WLine2("		[\"%s\"] = new %s(%s),", row[0], t.classBaseInfoName, canshuzhi)
+			}
+		}
 
 		/*
 			if x == 20 {
