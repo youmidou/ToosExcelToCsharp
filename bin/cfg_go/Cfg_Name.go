@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Name struct{
-	Name map[string]*Cfg_Name_Name_Item
+	Name map[int32]*Cfg_Name_Name_Item
 }
 type Cfg_Name_Name_Item struct {
    /** 主键 */

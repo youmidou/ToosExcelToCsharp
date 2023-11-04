@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Level struct{
-	Level map[string]*Cfg_Level_Level_Item
+	Level map[int32]*Cfg_Level_Level_Item
 }
 type Cfg_Level_Level_Item struct {
    /** ID:1~999999 */

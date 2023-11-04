@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Effect struct{
-	Effect map[string]*Cfg_Effect_Effect_Item
+	Effect map[int32]*Cfg_Effect_Effect_Item
 }
 type Cfg_Effect_Effect_Item struct {
    /** 主键 */

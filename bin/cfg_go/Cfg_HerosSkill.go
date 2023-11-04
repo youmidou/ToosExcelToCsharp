@@ -4,8 +4,8 @@ package cfg_go
 author:yh 
 */
 type Cfg_HerosSkill struct{
-	HerosSkill map[string]*Cfg_HerosSkill_HerosSkill_Item
-	Skilleffect map[string]*Cfg_HerosSkill_Skilleffect_Item
+	HerosSkill map[int32]*Cfg_HerosSkill_HerosSkill_Item
+	Skilleffect map[int32]*Cfg_HerosSkill_Skilleffect_Item
 }
 type Cfg_HerosSkill_HerosSkill_Item struct {
    /** 主键id */

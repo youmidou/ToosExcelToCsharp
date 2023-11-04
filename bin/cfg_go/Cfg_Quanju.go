@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Quanju struct{
-	Quanju map[string]*Cfg_Quanju_Quanju_Item
+	Quanju map[int32]*Cfg_Quanju_Quanju_Item
 }
 type Cfg_Quanju_Quanju_Item struct {
    /** 唯一值 */

@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Depot struct{
-	Depot map[string]*Cfg_Depot_Depot_Item
+	Depot map[int32]*Cfg_Depot_Depot_Item
 }
 type Cfg_Depot_Depot_Item struct {
    /** 主键 */

@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_AiPlayer struct{
-	Aiplayer map[string]*Cfg_AiPlayer_Aiplayer_Item
+	Aiplayer map[int32]*Cfg_AiPlayer_Aiplayer_Item
 }
 type Cfg_AiPlayer_Aiplayer_Item struct {
    /** 主键 */

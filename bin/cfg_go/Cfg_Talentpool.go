@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Talentpool struct{
-	Talentpool map[string]*Cfg_Talentpool_Talentpool_Item
+	Talentpool map[int32]*Cfg_Talentpool_Talentpool_Item
 }
 type Cfg_Talentpool_Talentpool_Item struct {
    /** 主键id */

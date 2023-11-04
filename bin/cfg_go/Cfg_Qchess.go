@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Qchess struct{
-	Qchess map[string]*Cfg_Qchess_Qchess_Item
+	Qchess map[int32]*Cfg_Qchess_Qchess_Item
 }
 type Cfg_Qchess_Qchess_Item struct {
    /** 棋子ID */

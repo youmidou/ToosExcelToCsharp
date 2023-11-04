@@ -57,6 +57,19 @@ func (t *ClassGoSheetTable) DoBaseInfo(rows [][]string) {
 	}
 }
 
+// 获取IdKey
+func (t *ClassGoSheetTable) GetIdKeyType() string {
+	//返回值
+	ctype := t.GetcTypeName(0)
+	switch ctype {
+	case "int":
+		return "Int32"
+	case "string":
+		return "string"
+	}
+	return ctype
+}
+
 // 默认值
 func (t *ClassGoSheetTable) GetcTypeValue(index int) string {
 	//返回值

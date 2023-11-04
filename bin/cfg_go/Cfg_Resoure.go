@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Resoure struct{
-	Resoure map[string]*Cfg_Resoure_Resoure_Item
+	Resoure map[int32]*Cfg_Resoure_Resoure_Item
 }
 type Cfg_Resoure_Resoure_Item struct {
    /** 唯一值 */

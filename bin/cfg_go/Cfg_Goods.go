@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Goods struct{
-	Good map[string]*Cfg_Goods_Good_Item
+	Good map[int32]*Cfg_Goods_Good_Item
 }
 type Cfg_Goods_Good_Item struct {
    /** 主键 */

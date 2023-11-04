@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Chesss struct{
-	Chesss map[string]*Cfg_Chesss_Chesss_Item
+	Chesss map[int32]*Cfg_Chesss_Chesss_Item
 }
 type Cfg_Chesss_Chesss_Item struct {
    /** ID:1~999999 */

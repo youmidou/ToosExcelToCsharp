@@ -226,8 +226,10 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string) {
 			if index == len(t.ctypeNameList)-1 {
 				_t = ""
 			}
+
 			tv := fmt.Sprintf("\"%s\":%s", cname, colCell)
 			canshuzhi += tv + _t
+
 		}
 
 		t.WLine("		\"%s\":{%s},", row[0], canshuzhi)

@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Wishespool struct{
-	Wishespool map[string]*Cfg_Wishespool_Wishespool_Item
+	Wishespool map[int32]*Cfg_Wishespool_Wishespool_Item
 }
 type Cfg_Wishespool_Wishespool_Item struct {
    /** 主键id */

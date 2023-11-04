@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Heros struct{
-	Heros map[string]*Cfg_Heros_Heros_Item
+	Heros map[int32]*Cfg_Heros_Heros_Item
 }
 type Cfg_Heros_Heros_Item struct {
    /** 主键 */

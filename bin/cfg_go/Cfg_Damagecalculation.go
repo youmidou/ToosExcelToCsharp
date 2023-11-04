@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Damagecalculation struct{
-	Damage map[string]*Cfg_Damagecalculation_Damage_Item
+	Damage map[int32]*Cfg_Damagecalculation_Damage_Item
 }
 type Cfg_Damagecalculation_Damage_Item struct {
    /** 主键id */

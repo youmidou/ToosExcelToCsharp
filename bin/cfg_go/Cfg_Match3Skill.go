@@ -4,10 +4,28 @@ package cfg_go
 author:yh 
 */
 type Cfg_Match3Skill struct{
-	Match3Skill map[string]*Cfg_Match3Skill_Match3Skill_Item
-	Eliminateeffect map[string]*Cfg_Match3Skill_Eliminateeffect_Item
-	Coordinate map[string]*Cfg_Match3Skill_Coordinate_Item
+	Match3Skill map[int32]*Cfg_Match3Skill_Match3Skill_Item
+	Eliminateeffect map[int32]*Cfg_Match3Skill_Eliminateeffect_Item
+	Coordinate map[int32]*Cfg_Match3Skill_Coordinate_Item
 }
+type Cfg_Match3Skill_Coordinate_Item struct {
+   /** 主键ID */
+	id int32 `json:"id"`
+   /** 参数：
+ */
+	a_arrayints_init_value string `json:"a_arrayints_init_value"`
+}
+func (t *Cfg_Match3Skill_Coordinate_Item) Init(id int32,a_arrayints_init_value string) {
+	  t.id = id
+	  t.a_arrayints_init_value = a_arrayints_init_value
+	}
+func (t *Cfg_Match3Skill_Coordinate_Item) Clone() *Cfg_Match3Skill_Coordinate_Item {
+	return &Cfg_Match3Skill_Coordinate_Item{
+		id:t.id,
+		a_arrayints_init_value:t.a_arrayints_init_value,
+	}
+}
+
 type Cfg_Match3Skill_Match3Skill_Item struct {
    /** 主键 */
 	Id int32 `json:"Id"`
@@ -124,24 +142,6 @@ func (t *Cfg_Match3Skill_Eliminateeffect_Item) Clone() *Cfg_Match3Skill_Eliminat
 		Endplaytime:t.Endplaytime,
 		Chessstage:t.Chessstage,
 		YzixiaoTime:t.YzixiaoTime,
-	}
-}
-
-type Cfg_Match3Skill_Coordinate_Item struct {
-   /** 主键ID */
-	id int32 `json:"id"`
-   /** 参数：
- */
-	a_arrayints_init_value string `json:"a_arrayints_init_value"`
-}
-func (t *Cfg_Match3Skill_Coordinate_Item) Init(id int32,a_arrayints_init_value string) {
-	  t.id = id
-	  t.a_arrayints_init_value = a_arrayints_init_value
-	}
-func (t *Cfg_Match3Skill_Coordinate_Item) Clone() *Cfg_Match3Skill_Coordinate_Item {
-	return &Cfg_Match3Skill_Coordinate_Item{
-		id:t.id,
-		a_arrayints_init_value:t.a_arrayints_init_value,
 	}
 }
 

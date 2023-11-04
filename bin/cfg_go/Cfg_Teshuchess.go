@@ -4,7 +4,7 @@ package cfg_go
 author:yh 
 */
 type Cfg_Teshuchess struct{
-	Teshuchess map[string]*Cfg_Teshuchess_Teshuchess_Item
+	Teshuchess map[int32]*Cfg_Teshuchess_Teshuchess_Item
 }
 type Cfg_Teshuchess_Teshuchess_Item struct {
    /** 主键 */
