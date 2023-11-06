@@ -4,8 +4,8 @@ package cfg_go
 author:yh 
 */
 type Cfg_Talent struct{
-	Talentcontent map[int32]*Cfg_Talent_Talentcontent_Item
 	Talent map[int32]*Cfg_Talent_Talent_Item
+	Talentcontent map[int32]*Cfg_Talent_Talentcontent_Item
 }
 type Cfg_Talent_Talent_Item struct {
    /** ID:1~999999 */
@@ -13,38 +13,40 @@ type Cfg_Talent_Talent_Item struct {
    /** 文本id */
 	Nameid int32 `json:"Nameid"`
    /** 描述id */
-	Descriptionid int32 `json:"Descriptionid"`
-   /** 类型 */
-	Talenttype int32 `json:"Talenttype"`
+	DesId int32 `json:"DesId"`
+   /** 类型(1爱神，2智慧之神，3风暴之神，4诡计之神
+) */
+	TalentType int32 `json:"TalentType"`
    /** 图标 */
-	Talenticon string `json:"Talenticon"`
+	TalentIcon string `json:"TalentIcon"`
    /** 边框 */
 	Frame string `json:"Frame"`
-   /** 是否可重复 */
+   /** 是否可重复(0不可以，1可以
+) */
 	Repeat int32 `json:"Repeat"`
-   /** 天赋效果 */
-	Talentcontent int32 `json:"Talentcontent"`
+   /** 天赋效果(Talentcontent的ID) */
+	TalentContent int32 `json:"TalentContent"`
 }
-func (t *Cfg_Talent_Talent_Item) Init(Id int32,Nameid int32,Descriptionid int32,Talenttype int32,Talenticon string,Frame string,Repeat int32,Talentcontent int32) {
+func (t *Cfg_Talent_Talent_Item) Init(Id int32,Nameid int32,DesId int32,TalentType int32,TalentIcon string,Frame string,Repeat int32,TalentContent int32) {
 	  t.Id = Id
 	  t.Nameid = Nameid
-	  t.Descriptionid = Descriptionid
-	  t.Talenttype = Talenttype
-	  t.Talenticon = Talenticon
+	  t.DesId = DesId
+	  t.TalentType = TalentType
+	  t.TalentIcon = TalentIcon
 	  t.Frame = Frame
 	  t.Repeat = Repeat
-	  t.Talentcontent = Talentcontent
+	  t.TalentContent = TalentContent
 	}
 func (t *Cfg_Talent_Talent_Item) Clone() *Cfg_Talent_Talent_Item {
 	return &Cfg_Talent_Talent_Item{
 		Id:t.Id,
 		Nameid:t.Nameid,
-		Descriptionid:t.Descriptionid,
-		Talenttype:t.Talenttype,
-		Talenticon:t.Talenticon,
+		DesId:t.DesId,
+		TalentType:t.TalentType,
+		TalentIcon:t.TalentIcon,
 		Frame:t.Frame,
 		Repeat:t.Repeat,
-		Talentcontent:t.Talentcontent,
+		TalentContent:t.TalentContent,
 	}
 }
 

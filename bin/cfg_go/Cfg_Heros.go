@@ -13,13 +13,14 @@ type Cfg_Heros_Heros_Item struct {
 	Prefab int32 `json:"Prefab"`
    /** 展示模型 */
 	Show string `json:"Show"`
-   /** 角色初始等级 */
+   /** 初始等级 */
 	Level int32 `json:"Level"`
    /** 名称 */
 	Name string `json:"Name"`
    /** 头像 */
 	Head string `json:"Head"`
-   /** 角色品质 */
+   /** 角色品质
+(注释：1、绿，2、蓝，3、紫，4、橙，5、红） */
 	Quality int32 `json:"Quality"`
    /** 初始血量 */
 	Hp int32 `json:"Hp"`
@@ -33,24 +34,27 @@ type Cfg_Heros_Heros_Item struct {
 	RecoveryTime int32 `json:"RecoveryTime"`
    /** 英雄出场特效 */
 	BuildEffect string `json:"BuildEffect"`
-   /** 角色类型 */
-	Roletype int32 `json:"Roletype"`
+   /** 英雄类型
+(注释：0：地面
+1：空中
+） */
+	HeroType int32 `json:"HeroType"`
    /** 角色伤害检测范围 */
 	Detect string `json:"Detect"`
-   /** 主动技能 */
-	Skill string `json:"Skill"`
+   /** 英雄技能 */
+	ElimiSkill int32 `json:"ElimiSkill"`
    /** 攻击表情 */
-	Atkexpress string `json:"Atkexpress"`
+	AtkExpress string `json:"AtkExpress"`
    /** 受击表情 */
-	Hitexpress string `json:"Hitexpress"`
+	HitExpress string `json:"HitExpress"`
    /** 血条闪烁血量值 */
-	Flickehp string `json:"Flickehp"`
+	FlickeHp string `json:"FlickeHp"`
    /** 购买角色花费金币数 */
 	Buy int32 `json:"Buy"`
    /** 角色激活奖杯数量 */
 	Activation int32 `json:"Activation"`
 }
-func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,MaxHp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect string,Roletype int32,Detect string,Skill string,Atkexpress string,Hitexpress string,Flickehp string,Buy int32,Activation int32) {
+func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,MaxHp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect string,HeroType int32,Detect string,ElimiSkill int32,AtkExpress string,HitExpress string,FlickeHp string,Buy int32,Activation int32) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Show = Show
@@ -64,12 +68,12 @@ func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int3
 	  t.Step = Step
 	  t.RecoveryTime = RecoveryTime
 	  t.BuildEffect = BuildEffect
-	  t.Roletype = Roletype
+	  t.HeroType = HeroType
 	  t.Detect = Detect
-	  t.Skill = Skill
-	  t.Atkexpress = Atkexpress
-	  t.Hitexpress = Hitexpress
-	  t.Flickehp = Flickehp
+	  t.ElimiSkill = ElimiSkill
+	  t.AtkExpress = AtkExpress
+	  t.HitExpress = HitExpress
+	  t.FlickeHp = FlickeHp
 	  t.Buy = Buy
 	  t.Activation = Activation
 	}
@@ -88,12 +92,12 @@ func (t *Cfg_Heros_Heros_Item) Clone() *Cfg_Heros_Heros_Item {
 		Step:t.Step,
 		RecoveryTime:t.RecoveryTime,
 		BuildEffect:t.BuildEffect,
-		Roletype:t.Roletype,
+		HeroType:t.HeroType,
 		Detect:t.Detect,
-		Skill:t.Skill,
-		Atkexpress:t.Atkexpress,
-		Hitexpress:t.Hitexpress,
-		Flickehp:t.Flickehp,
+		ElimiSkill:t.ElimiSkill,
+		AtkExpress:t.AtkExpress,
+		HitExpress:t.HitExpress,
+		FlickeHp:t.FlickeHp,
 		Buy:t.Buy,
 		Activation:t.Activation,
 	}

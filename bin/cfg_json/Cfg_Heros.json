@@ -1,7 +1,7 @@
 {
 	"Heros":{
-		"1":{"Id":"1","Prefab":"2","Show":"1","Level":"1","Name":"火龙1","Head":"UI_Hero_bigHEAD01","Quality":"2","Hp":"100","MaxHp":"100","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","Roletype":"0","Detect":"0,5185,0","Skill":"1002,1001","Atkexpress":"emo__0000","Hitexpress":"emo__0001","Flickehp":"50","Buy":"0","Activation":"0"},
-		"2":{"Id":"2","Prefab":"2","Show":"1","Level":"1","Name":"火龙2","Head":"UI_Hero_bigHEAD01","Quality":"2","Hp":"100","MaxHp":"100","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","Roletype":"1","Detect":"0,7600,0","Skill":"1002,1001","Atkexpress":"emo__0000","Hitexpress":"emo__0001","Flickehp":"50","Buy":"0","Activation":"0"},
+		"1":{"Id":"1","Prefab":"2","Show":"1","Level":"1","Name":"火龙1","Head":"UI_Hero_bigHEAD01","Quality":"2","Hp":"100","MaxHp":"100","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","HeroType":"0","Detect":"0,5185,0","ElimiSkill":"101","AtkExpress":"emo__0000","HitExpress":"emo__0001","FlickeHp":"50","Buy":"0","Activation":"0"},
+		"2":{"Id":"2","Prefab":"2","Show":"1","Level":"1","Name":"火龙2","Head":"UI_Hero_bigHEAD01","Quality":"2","Hp":"100","MaxHp":"100","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","HeroType":"1","Detect":"0,7600,0","ElimiSkill":"101","AtkExpress":"emo__0000","HitExpress":"emo__0001","FlickeHp":"50","Buy":"0","Activation":"0"},
 	},
 
 }

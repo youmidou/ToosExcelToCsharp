@@ -20,38 +20,40 @@ type Cfg_Quanju_Quanju_Item struct {
    /** 步数恢复时间 */
 	Recover int32 `json:"Recover"`
    /** 最大存储步数 */
-	Stepmax int32 `json:"Stepmax"`
+	StepMax int32 `json:"StepMax"`
    /** 连击判断时间 */
-	Connecttime int32 `json:"Connecttime"`
+	ConnectTime int32 `json:"ConnectTime"`
    /** 连击额外得分 */
-	Connectscore int32 `json:"Connectscore"`
+	ConnectScore int32 `json:"ConnectScore"`
    /** 筛选天赋数量 */
-	Upnumber int32 `json:"Upnumber"`
+	UpNumber int32 `json:"UpNumber"`
    /** 祝福类型 */
 	BlessType string `json:"BlessType"`
    /** 普攻技能延迟使用时间 */
-	Skilltime int32 `json:"Skilltime"`
-   /** 天赋悬浮外观 */
-	Talentface string `json:"Talentface"`
-   /** 悬浮外观缩放 */
+	SkillTime int32 `json:"SkillTime"`
+   /** 天赋悬浮外观(注释：天赋ID,模型id
+) */
+	TalentFace string `json:"TalentFace"`
+   /** 悬浮外观缩放(注释：等级,缩放比列
+） */
 	FaceScale string `json:"FaceScale"`
    /** 获取祝福天赋时特效 */
 	AchieveEffect int32 `json:"AchieveEffect"`
 }
-func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,Stepmax int32,Connecttime int32,Connectscore int32,Upnumber int32,BlessType string,Skilltime int32,Talentface string,FaceScale string,AchieveEffect int32) {
+func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,StepMax int32,ConnectTime int32,ConnectScore int32,UpNumber int32,BlessType string,SkillTime int32,TalentFace string,FaceScale string,AchieveEffect int32) {
 	  t.Id = Id
 	  t.Score = Score
 	  t.Damage = Damage
 	  t.Hp = Hp
 	  t.Stepnumber = Stepnumber
 	  t.Recover = Recover
-	  t.Stepmax = Stepmax
-	  t.Connecttime = Connecttime
-	  t.Connectscore = Connectscore
-	  t.Upnumber = Upnumber
+	  t.StepMax = StepMax
+	  t.ConnectTime = ConnectTime
+	  t.ConnectScore = ConnectScore
+	  t.UpNumber = UpNumber
 	  t.BlessType = BlessType
-	  t.Skilltime = Skilltime
-	  t.Talentface = Talentface
+	  t.SkillTime = SkillTime
+	  t.TalentFace = TalentFace
 	  t.FaceScale = FaceScale
 	  t.AchieveEffect = AchieveEffect
 	}
@@ -63,13 +65,13 @@ func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 		Hp:t.Hp,
 		Stepnumber:t.Stepnumber,
 		Recover:t.Recover,
-		Stepmax:t.Stepmax,
-		Connecttime:t.Connecttime,
-		Connectscore:t.Connectscore,
-		Upnumber:t.Upnumber,
+		StepMax:t.StepMax,
+		ConnectTime:t.ConnectTime,
+		ConnectScore:t.ConnectScore,
+		UpNumber:t.UpNumber,
 		BlessType:t.BlessType,
-		Skilltime:t.Skilltime,
-		Talentface:t.Talentface,
+		SkillTime:t.SkillTime,
+		TalentFace:t.TalentFace,
 		FaceScale:t.FaceScale,
 		AchieveEffect:t.AchieveEffect,
 	}

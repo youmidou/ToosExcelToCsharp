@@ -16,19 +16,19 @@ type Cfg_Resoure_Resoure_Item struct {
    /** 模型名称 */
 	Name string `json:"Name"`
    /** 升级特效 */
-	Levelupeffect int32 `json:"Levelupeffect"`
+	LevelUpEffect int32 `json:"LevelUpEffect"`
    /** 死亡特效 */
-	Dieeffect int32 `json:"Dieeffect"`
+	DieEffect int32 `json:"DieEffect"`
    /** 血条长宽高 */
 	Bloodline string `json:"Bloodline"`
 }
-func (t *Cfg_Resoure_Resoure_Item) Init(Id int32,Prefab string,Scale float64,Name string,Levelupeffect int32,Dieeffect int32,Bloodline string) {
+func (t *Cfg_Resoure_Resoure_Item) Init(Id int32,Prefab string,Scale float64,Name string,LevelUpEffect int32,DieEffect int32,Bloodline string) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Scale = Scale
 	  t.Name = Name
-	  t.Levelupeffect = Levelupeffect
-	  t.Dieeffect = Dieeffect
+	  t.LevelUpEffect = LevelUpEffect
+	  t.DieEffect = DieEffect
 	  t.Bloodline = Bloodline
 	}
 func (t *Cfg_Resoure_Resoure_Item) Clone() *Cfg_Resoure_Resoure_Item {
@@ -37,8 +37,8 @@ func (t *Cfg_Resoure_Resoure_Item) Clone() *Cfg_Resoure_Resoure_Item {
 		Prefab:t.Prefab,
 		Scale:t.Scale,
 		Name:t.Name,
-		Levelupeffect:t.Levelupeffect,
-		Dieeffect:t.Dieeffect,
+		LevelUpEffect:t.LevelUpEffect,
+		DieEffect:t.DieEffect,
 		Bloodline:t.Bloodline,
 	}
 }

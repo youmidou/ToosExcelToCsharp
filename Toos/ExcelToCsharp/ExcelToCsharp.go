@@ -57,8 +57,8 @@ func main() {
 		return
 	}
 
-	//output := "./bin/ExcelConfig"
-	output := "../Hotfix/ExcelConfig"
+	output := "./bin/ExcelConfig"
+	//output := "../Hotfix/ExcelConfig"
 	//output := "./bin/cfg_csharp" //./Cx_output
 	m.DeleteFiles(output, ".cs")
 

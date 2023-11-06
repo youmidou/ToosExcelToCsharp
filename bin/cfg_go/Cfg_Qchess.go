@@ -11,9 +11,25 @@ type Cfg_Qchess_Qchess_Item struct {
 	Id int32 `json:"Id"`
    /** 棋子名称 */
 	Name string `json:"Name"`
-   /** 棋子类型 */
+   /** 棋子类型
+（1：普通棋子
+2：小飞机
+3：一字消（横向）
+4：一字消（竖向）
+5：小炸弹
+6：同色消
+7 冰冻棋子
+8 不可破坏棋子
+） */
 	Type int32 `json:"Type"`
-   /** 棋子颜色 */
+   /** 棋子颜色
+(0、无颜色
+1、绿色
+2、蓝色
+3、紫色
+4、金色
+5、红色
+) */
 	Color int32 `json:"Color"`
    /** 特殊规则 */
 	SpecialPawn int32 `json:"SpecialPawn"`
@@ -24,7 +40,7 @@ type Cfg_Qchess_Qchess_Item struct {
    /** 棋子模型碰撞体积
 格式：x,y,z
 万分比 */
-	Cheesescale string `json:"Cheesescale"`
+	CheeseScale string `json:"CheeseScale"`
    /** 棋子移动速度 */
 	MoveSpeed int32 `json:"MoveSpeed"`
    /** 棋子掉落速度 */
@@ -38,17 +54,17 @@ type Cfg_Qchess_Qchess_Item struct {
 （AI） */
 	Bornpriority int32 `json:"Bornpriority"`
    /** 特殊棋子合成特效 */
-	Compositeeffect int32 `json:"Compositeeffect"`
+	CompositeEffect int32 `json:"CompositeEffect"`
    /** 棋子提示特效（棋子本身） */
-	Prompteffect int32 `json:"Prompteffect"`
+	PromptEffect int32 `json:"PromptEffect"`
    /** 棋子选中特效（棋子位置） */
-	Choseeffect int32 `json:"Choseeffect"`
+	ChoseEffect int32 `json:"ChoseEffect"`
    /** 棋子拖尾特效 */
-	Traileffect int32 `json:"Traileffect"`
+	TrailEffect int32 `json:"TrailEffect"`
    /** 激活特效（棋子本身） */
-	Cheesactiveeffect int32 `json:"Cheesactiveeffect"`
+	ActiveEffect int32 `json:"ActiveEffect"`
 }
-func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,Cheesescale string,MoveSpeed int32,DropSpeed int32,Trigger int32,Usepriority int32,Bornpriority int32,Compositeeffect int32,Prompteffect int32,Choseeffect int32,Traileffect int32,Cheesactiveeffect int32) {
+func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,CheeseScale string,MoveSpeed int32,DropSpeed int32,Trigger int32,Usepriority int32,Bornpriority int32,CompositeEffect int32,PromptEffect int32,ChoseEffect int32,TrailEffect int32,ActiveEffect int32) {
 	  t.Id = Id
 	  t.Name = Name
 	  t.Type = Type
@@ -56,17 +72,17 @@ func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int3
 	  t.SpecialPawn = SpecialPawn
 	  t.Effect = Effect
 	  t.Prefab = Prefab
-	  t.Cheesescale = Cheesescale
+	  t.CheeseScale = CheeseScale
 	  t.MoveSpeed = MoveSpeed
 	  t.DropSpeed = DropSpeed
 	  t.Trigger = Trigger
 	  t.Usepriority = Usepriority
 	  t.Bornpriority = Bornpriority
-	  t.Compositeeffect = Compositeeffect
-	  t.Prompteffect = Prompteffect
-	  t.Choseeffect = Choseeffect
-	  t.Traileffect = Traileffect
-	  t.Cheesactiveeffect = Cheesactiveeffect
+	  t.CompositeEffect = CompositeEffect
+	  t.PromptEffect = PromptEffect
+	  t.ChoseEffect = ChoseEffect
+	  t.TrailEffect = TrailEffect
+	  t.ActiveEffect = ActiveEffect
 	}
 func (t *Cfg_Qchess_Qchess_Item) Clone() *Cfg_Qchess_Qchess_Item {
 	return &Cfg_Qchess_Qchess_Item{
@@ -77,17 +93,17 @@ func (t *Cfg_Qchess_Qchess_Item) Clone() *Cfg_Qchess_Qchess_Item {
 		SpecialPawn:t.SpecialPawn,
 		Effect:t.Effect,
 		Prefab:t.Prefab,
-		Cheesescale:t.Cheesescale,
+		CheeseScale:t.CheeseScale,
 		MoveSpeed:t.MoveSpeed,
 		DropSpeed:t.DropSpeed,
 		Trigger:t.Trigger,
 		Usepriority:t.Usepriority,
 		Bornpriority:t.Bornpriority,
-		Compositeeffect:t.Compositeeffect,
-		Prompteffect:t.Prompteffect,
-		Choseeffect:t.Choseeffect,
-		Traileffect:t.Traileffect,
-		Cheesactiveeffect:t.Cheesactiveeffect,
+		CompositeEffect:t.CompositeEffect,
+		PromptEffect:t.PromptEffect,
+		ChoseEffect:t.ChoseEffect,
+		TrailEffect:t.TrailEffect,
+		ActiveEffect:t.ActiveEffect,
 	}
 }
 

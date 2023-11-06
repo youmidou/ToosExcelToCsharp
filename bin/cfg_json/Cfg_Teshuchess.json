@@ -1,7 +1,7 @@
 {
 	"Teshuchess":{
-		"1":{"Id":"1","Ruleid":"1","Ruletype":"1001","Ismove":"1","Choose":"1","Remove":"1","Remove1":"1","Remove2":"2","Remove3":"","Time":"","Repeatable":"1"},
-		"2":{"Id":"2","Ruleid":"2","Ruletype":"1002","Ismove":"2","Choose":"1","Remove":"2","Remove1":"","Remove2":"","Remove3":"","Time":"5","Repeatable":"2"},
+		"1":{"Id":"1","Ruleid":"1","Ruletype":"1001","Ismove":"1","Choose":"1","Remove":"1","Remove1":"1","Remove2":"2","Remove3":"","Time":"","RepeaTable":"1"},
+		"2":{"Id":"2","Ruleid":"2","Ruletype":"1002","Ismove":"2","Choose":"1","Remove":"2","Remove1":"","Remove2":"","Remove3":"","Time":"5","RepeaTable":"2"},
 	},
 
 }

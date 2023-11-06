@@ -1,6 +1,7 @@
 package to_csharp
 
 import (
+	"ToosExcelToCsharp/TudouFramework/sys_base"
 	"fmt"
 	"strings"
 )
@@ -238,7 +239,8 @@ func (t *ClassCsharpSheetTable) DoDataInfo(rows [][]string) {
 					colCell = t.GetcTypeValue(index)
 				} else {
 					colCell = row[index]
-					if colCell == "" {
+
+					if sys_base.IsNullOrEmpty(colCell) {
 						colCell = t.GetcTypeValue(index)
 					}
 					if ctype == t_float {

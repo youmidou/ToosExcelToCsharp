@@ -11,9 +11,10 @@ type Cfg_Talentpool_Talentpool_Item struct {
 	Id int32 `json:"Id"`
    /** 英雄等级 */
 	Level int32 `json:"Level"`
-   /** 天赋类型 */
+   /** 天赋类型(1爱神，2智慧之神，3风暴之神，4诡计之神
+) */
 	SType int32 `json:"SType"`
-   /** 天赋池 */
+   /** 天赋池(天赋id，权重;) */
 	Pool string `json:"Pool"`
 }
 func (t *Cfg_Talentpool_Talentpool_Item) Init(Id int32,Level int32,SType int32,Pool string) {

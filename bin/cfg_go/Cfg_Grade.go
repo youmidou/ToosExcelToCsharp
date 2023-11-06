@@ -14,16 +14,16 @@ type Cfg_Grade_Grade_Item struct {
 	Rank int32 `json:"Rank"`
    /** 积分 */
 	Score int32 `json:"Score"`
-   /** 池子类型：1祝福，2天赋 */
-	Pondtype int32 `json:"Pondtype"`
+   /** 池子类型(1祝福，2天赋) */
+	PondType int32 `json:"PondType"`
    /** 战斗角色模型缩放 */
 	RoleScale float64 `json:"RoleScale"`
 }
-func (t *Cfg_Grade_Grade_Item) Init(Id int32,Rank int32,Score int32,Pondtype int32,RoleScale float64) {
+func (t *Cfg_Grade_Grade_Item) Init(Id int32,Rank int32,Score int32,PondType int32,RoleScale float64) {
 	  t.Id = Id
 	  t.Rank = Rank
 	  t.Score = Score
-	  t.Pondtype = Pondtype
+	  t.PondType = PondType
 	  t.RoleScale = RoleScale
 	}
 func (t *Cfg_Grade_Grade_Item) Clone() *Cfg_Grade_Grade_Item {
@@ -31,7 +31,7 @@ func (t *Cfg_Grade_Grade_Item) Clone() *Cfg_Grade_Grade_Item {
 		Id:t.Id,
 		Rank:t.Rank,
 		Score:t.Score,
-		Pondtype:t.Pondtype,
+		PondType:t.PondType,
 		RoleScale:t.RoleScale,
 	}
 }

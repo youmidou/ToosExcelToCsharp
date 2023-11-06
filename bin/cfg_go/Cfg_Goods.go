@@ -9,13 +9,15 @@ type Cfg_Goods struct{
 type Cfg_Goods_Good_Item struct {
    /** 主键 */
 	Id int32 `json:"Id"`
-   /** 物品类型 */
+   /** 物品类型
+(1、道具,2、英雄卡牌,3、礼包) */
 	GoodType int32 `json:"GoodType"`
    /** 物品名称 */
 	Name string `json:"Name"`
    /** 物品描述 */
 	Des string `json:"Des"`
-   /** 品质 */
+   /** 品质
+(1、蓝色,2、紫色,3、橙色) */
 	Quality int32 `json:"Quality"`
    /** 礼包物品 */
 	GiftBag string `json:"GiftBag"`

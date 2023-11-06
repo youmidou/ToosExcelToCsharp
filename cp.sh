@@ -19,10 +19,10 @@ output_dir="/Users/yh/Documents/github/crazy-elimination/Assets/ExcelTo"
 #fi
 
 # 创建文件夹
-echo "Creating folder..."
-mkdir "$output_dir"
+#echo "Creating folder..."
+#mkdir "$output_dir"
 
 
-cp ExcelToCsharp "$output_dir/"
-cp ExcelToCsharp.exe "$output_dir/"
+#cp ExcelToCsharp "$output_dir/"
+#cp ExcelToCsharp.exe "$output_dir/"
 
