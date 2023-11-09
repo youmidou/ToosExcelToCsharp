@@ -1,6 +1,7 @@
 package to_json
 
 import (
+	"ToosExcelToCsharp/TudouFramework/sys_base"
 	"fmt"
 	"strings"
 )
@@ -172,7 +173,7 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string) {
 					colCell = t.GetcTypeValue(index)
 				} else {
 					colCell = row[index]
-					if colCell == "" {
+					if !sys_base.StringIsNullOrEmpty(colCell) {
 						colCell = t.GetcTypeValue(index)
 					}
 				}

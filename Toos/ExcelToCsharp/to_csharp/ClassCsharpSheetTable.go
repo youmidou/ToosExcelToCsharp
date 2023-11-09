@@ -240,7 +240,7 @@ func (t *ClassCsharpSheetTable) DoDataInfo(rows [][]string) {
 				} else {
 					colCell = row[index]
 
-					if sys_base.IsNullOrEmpty(colCell) {
+					if sys_base.StringIsNullOrEmpty(colCell) {
 						colCell = t.GetcTypeValue(index)
 					}
 					if ctype == t_float {
