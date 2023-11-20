@@ -41,10 +41,12 @@ type Cfg_Qchess_Qchess_Item struct {
 格式：x,y,z
 万分比 */
 	CheeseScale string `json:"CheeseScale"`
-   /** 棋子移动速度 */
+   /** 棋子移动时间 */
 	MoveSpeed int32 `json:"MoveSpeed"`
-   /** 棋子掉落速度 */
+   /** 棋子掉落时间 */
 	DropSpeed int32 `json:"DropSpeed"`
+   /** 棋子碰撞消失时间 */
+	EliminateTime int32 `json:"EliminateTime"`
    /** 棋子消除爆炸特效 */
 	Trigger int32 `json:"Trigger"`
    /** 棋子使用优先级
@@ -64,7 +66,7 @@ type Cfg_Qchess_Qchess_Item struct {
    /** 激活特效（棋子本身） */
 	ActiveEffect int32 `json:"ActiveEffect"`
 }
-func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,CheeseScale string,MoveSpeed int32,DropSpeed int32,Trigger int32,Usepriority int32,Bornpriority int32,CompositeEffect int32,PromptEffect int32,ChoseEffect int32,TrailEffect int32,ActiveEffect int32) {
+func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,CheeseScale string,MoveSpeed int32,DropSpeed int32,EliminateTime int32,Trigger int32,Usepriority int32,Bornpriority int32,CompositeEffect int32,PromptEffect int32,ChoseEffect int32,TrailEffect int32,ActiveEffect int32) {
 	  t.Id = Id
 	  t.Name = Name
 	  t.Type = Type
@@ -75,6 +77,7 @@ func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int3
 	  t.CheeseScale = CheeseScale
 	  t.MoveSpeed = MoveSpeed
 	  t.DropSpeed = DropSpeed
+	  t.EliminateTime = EliminateTime
 	  t.Trigger = Trigger
 	  t.Usepriority = Usepriority
 	  t.Bornpriority = Bornpriority
@@ -96,6 +99,7 @@ func (t *Cfg_Qchess_Qchess_Item) Clone() *Cfg_Qchess_Qchess_Item {
 		CheeseScale:t.CheeseScale,
 		MoveSpeed:t.MoveSpeed,
 		DropSpeed:t.DropSpeed,
+		EliminateTime:t.EliminateTime,
 		Trigger:t.Trigger,
 		Usepriority:t.Usepriority,
 		Bornpriority:t.Bornpriority,

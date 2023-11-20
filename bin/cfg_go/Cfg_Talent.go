@@ -10,10 +10,10 @@ type Cfg_Talent struct{
 type Cfg_Talent_Talent_Item struct {
    /** ID:1~999999 */
 	Id int32 `json:"Id"`
-   /** 文本id */
-	Nameid int32 `json:"Nameid"`
-   /** 描述id */
-	DesId int32 `json:"DesId"`
+   /** 天赋名称 */
+	Nameid string `json:"Nameid"`
+   /** 描述 */
+	DesId string `json:"DesId"`
    /** 类型(1爱神，2智慧之神，3风暴之神，4诡计之神
 ) */
 	TalentType int32 `json:"TalentType"`
@@ -27,7 +27,7 @@ type Cfg_Talent_Talent_Item struct {
    /** 天赋效果(Talentcontent的ID) */
 	TalentContent int32 `json:"TalentContent"`
 }
-func (t *Cfg_Talent_Talent_Item) Init(Id int32,Nameid int32,DesId int32,TalentType int32,TalentIcon string,Frame string,Repeat int32,TalentContent int32) {
+func (t *Cfg_Talent_Talent_Item) Init(Id int32,Nameid string,DesId string,TalentType int32,TalentIcon string,Frame string,Repeat int32,TalentContent int32) {
 	  t.Id = Id
 	  t.Nameid = Nameid
 	  t.DesId = DesId
@@ -59,16 +59,19 @@ type Cfg_Talent_Talentcontent_Item struct {
 	Trigger int32 `json:"Trigger"`
    /** 目标 */
 	Target int32 `json:"Target"`
+   /** 目标值 */
+	Value int32 `json:"Value"`
    /** 属性改变 */
 	PropertyChange int32 `json:"PropertyChange"`
    /** 增加buff */
 	Buff int32 `json:"Buff"`
 }
-func (t *Cfg_Talent_Talentcontent_Item) Init(Id int32,TalentType int32,Trigger int32,Target int32,PropertyChange int32,Buff int32) {
+func (t *Cfg_Talent_Talentcontent_Item) Init(Id int32,TalentType int32,Trigger int32,Target int32,Value int32,PropertyChange int32,Buff int32) {
 	  t.Id = Id
 	  t.TalentType = TalentType
 	  t.Trigger = Trigger
 	  t.Target = Target
+	  t.Value = Value
 	  t.PropertyChange = PropertyChange
 	  t.Buff = Buff
 	}
@@ -78,6 +81,7 @@ func (t *Cfg_Talent_Talentcontent_Item) Clone() *Cfg_Talent_Talentcontent_Item {
 		TalentType:t.TalentType,
 		Trigger:t.Trigger,
 		Target:t.Target,
+		Value:t.Value,
 		PropertyChange:t.PropertyChange,
 		Buff:t.Buff,
 	}

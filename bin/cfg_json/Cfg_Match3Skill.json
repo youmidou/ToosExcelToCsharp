@@ -1,16 +1,13 @@
 {
-	"Match3Skill":{
-		"101":{"Id":"101","HeroSkillIds":"1002,1003,1004,1001","ChessboardSkillIds":"101","Description":"火龙关联技能"},
-		"102":{"Id":"102","HeroSkillIds":"1002,1003,1004,1001","ChessboardSkillIds":"101","Description":"松鼠关联技能"},
-	},
-
 	"Match3ChessboardSkill":{
-		"1":{"Id":"1","Name":"爱神","Description":"爱神技能描述","ClearType":"2","Point":"2","ActiveColor":"5","ActiveNum":"7","BoardSkillIId":"1","SkillIcon":"UI_skill_0003","BottomFrame":"UI_skill_frame","EffectsKillok":"500","DelayTime":"4500"},
-		"2":{"Id":"2","Name":"诡计之神","Description":"诡计之神技能描述","ClearType":"2","Point":"2","ActiveColor":"1","ActiveNum":"10","BoardSkillIId":"1","SkillIcon":"UI_skill_0005","BottomFrame":"UI_skill_frame","EffectsKillok":"504","DelayTime":"2000"},
-		"3":{"Id":"3","Name":"爱神","Description":"爱神技能描述","ClearType":"2","Point":"2","ActiveColor":"1","ActiveNum":"10","BoardSkillIId":"1","SkillIcon":"UI_skill_0004","BottomFrame":"UI_skill_frame","EffectsKillok":"505","DelayTime":"2000"},
-		"4":{"Id":"4","Name":"诡计之神","Description":"诡计之神技能描述","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"8","BoardSkillIId":"1","SkillIcon":"UI_skill_0006","BottomFrame":"UI_skill_frame","EffectsKillok":"506","DelayTime":"2000"},
-		"101":{"Id":"101","Name":"火龙大招消除","Description":"火龙大招消除","ClearType":"1","Point":"2","ActiveColor":"3","ActiveNum":"8","BoardSkillIId":"1","SkillIcon":"UI_skill_icon_108","BottomFrame":"UI_skill_frame","EffectsKillok":"507","DelayTime":"2000"},
-		"201":{"Id":"201","Name":"小松鼠大招消除","Description":"小松鼠大招消除","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"8","BoardSkillIId":"1","SkillIcon":"UI_skill_0002","BottomFrame":"UI_skill_frame","EffectsKillok":"507","DelayTime":"2000"},
+		"1":{"Id":"1","Name":"球状闪电","Description":"风暴中心产生3颗球状闪电，消除移动方向上的棋子","ClearType":"2","Point":"2","ActiveColor":"5","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0003","BottomFrame":"UI_skill_frame","EffectsKillok":"500","DelayTime":"4500"},
+		"2":{"Id":"2","Name":"病毒感染","Description":"病毒扩散，随机感染7颗棋子并消除","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0005","BottomFrame":"UI_skill_frame","EffectsKillok":"504","DelayTime":"2000"},
+		"3":{"Id":"3","Name":"巨石震撼","Description":"投掷巨石砸向棋盘，消除落点3*3范围棋子","ClearType":"2","Point":"2","ActiveColor":"1","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0004","BottomFrame":"UI_skill_frame","EffectsKillok":"505","DelayTime":"2000"},
+		"4":{"Id":"4","Name":"火神","Description":"随机选中棋盘6个棋子，将该棋子变成同一种颜色（颜色随机）","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0006","BottomFrame":"UI_skill_frame","EffectsKillok":"506","DelayTime":"2000"},
+		"5":{"Id":"5","Name":"狡诈","Description":"消除棋盘中间横向1排棋子","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0004","BottomFrame":"UI_skill_frame","EffectsKillok":"505","DelayTime":"2000"},
+		"6":{"Id":"6","Name":"幽灵列车","Description":"幽灵列车穿过棋盘，消除路径的2列棋子","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0006","BottomFrame":"UI_skill_frame","EffectsKillok":"506","DelayTime":"2000"},
+		"101":{"Id":"101","Name":"极速轰炸","Description":"轰战机支援战场，轰炸对手棋盘并燃烧棋子","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"11","BoardSkillIId":"1","SkillIcon":"UI_skill_0002","BottomFrame":"UI_skill_frame","EffectsKillok":"507","DelayTime":"2000"},
+		"201":{"Id":"201","Name":"黑珍珠号","Description":"从未知海域行驶而来的幽灵船，裹挟风霜冰冻对手棋子","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"11","BoardSkillIId":"1","SkillIcon":"UI_skill_0001","BottomFrame":"UI_skill_frame","EffectsKillok":"507","DelayTime":"2000"},
 	},
 
 	"ChessboardEffect":{

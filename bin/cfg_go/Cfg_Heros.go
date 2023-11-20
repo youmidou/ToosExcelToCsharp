@@ -33,7 +33,7 @@ type Cfg_Heros_Heros_Item struct {
    /** 步数恢复时间 */
 	RecoveryTime int32 `json:"RecoveryTime"`
    /** 英雄出场特效 */
-	BuildEffect string `json:"BuildEffect"`
+	BuildEffect int32 `json:"BuildEffect"`
    /** 英雄类型
 (注释：0：地面
 1：空中
@@ -41,8 +41,10 @@ type Cfg_Heros_Heros_Item struct {
 	HeroType int32 `json:"HeroType"`
    /** 角色伤害检测范围 */
 	Detect string `json:"Detect"`
+   /** 棋盘大招 */
+	EliSkills int32 `json:"EliSkills"`
    /** 英雄技能 */
-	ElimiSkill int32 `json:"ElimiSkill"`
+	HeroSkill string `json:"HeroSkill"`
    /** 攻击表情 */
 	AtkExpress string `json:"AtkExpress"`
    /** 受击表情 */
@@ -54,7 +56,7 @@ type Cfg_Heros_Heros_Item struct {
    /** 角色激活奖杯数量 */
 	Activation int32 `json:"Activation"`
 }
-func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,MaxHp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect string,HeroType int32,Detect string,ElimiSkill int32,AtkExpress string,HitExpress string,FlickeHp string,Buy int32,Activation int32) {
+func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,MaxHp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect int32,HeroType int32,Detect string,EliSkills int32,HeroSkill string,AtkExpress string,HitExpress string,FlickeHp string,Buy int32,Activation int32) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Show = Show
@@ -70,7 +72,8 @@ func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int3
 	  t.BuildEffect = BuildEffect
 	  t.HeroType = HeroType
 	  t.Detect = Detect
-	  t.ElimiSkill = ElimiSkill
+	  t.EliSkills = EliSkills
+	  t.HeroSkill = HeroSkill
 	  t.AtkExpress = AtkExpress
 	  t.HitExpress = HitExpress
 	  t.FlickeHp = FlickeHp
@@ -94,7 +97,8 @@ func (t *Cfg_Heros_Heros_Item) Clone() *Cfg_Heros_Heros_Item {
 		BuildEffect:t.BuildEffect,
 		HeroType:t.HeroType,
 		Detect:t.Detect,
-		ElimiSkill:t.ElimiSkill,
+		EliSkills:t.EliSkills,
+		HeroSkill:t.HeroSkill,
 		AtkExpress:t.AtkExpress,
 		HitExpress:t.HitExpress,
 		FlickeHp:t.FlickeHp,

@@ -1,4 +1,15 @@
 {
+	"Grade":{
+		"1":{"Id":"1","Rank":"0","Score":"0","PondType":"0","RoleScale":"1"},
+		"2":{"Id":"2","Rank":"1","Score":"50","PondType":"1","RoleScale":"1"},
+		"3":{"Id":"3","Rank":"2","Score":"150","PondType":"1","RoleScale":"1.2"},
+		"4":{"Id":"4","Rank":"3","Score":"5000","PondType":"1","RoleScale":"1.5"},
+		"5":{"Id":"5","Rank":"4","Score":"10000","PondType":"2","RoleScale":"1.5"},
+		"6":{"Id":"6","Rank":"5","Score":"12000","PondType":"2","RoleScale":"1.5"},
+		"7":{"Id":"7","Rank":"6","Score":"15000","PondType":"2","RoleScale":"2"},
+		"8":{"Id":"8","Rank":"7","Score":"16000","PondType":"2","RoleScale":"2"},
+	},
+
 	"RoleInfo":{
 		"1":{"id":"1","name":"任务","model":"","icon":"46_11100033","hp":"100","roundSpeed":"10","walkSpeed":"0.8","runSpeed":"2"},
 		"2":{"id":"2","name":"时间","model":"Fighter","icon":"46_11100033","hp":"100","roundSpeed":"10","walkSpeed":"0.8","runSpeed":"2"},
@@ -6,17 +17,6 @@
 		"200":{"id":"200","name":"wawa","model":"Fighter","icon":"46_11100033","hp":"","roundSpeed":"","walkSpeed":"","runSpeed":""},
 		"300":{"id":"300","name":"biuniu","model":"Fighter","icon":"46_11100033","hp":"","roundSpeed":"","walkSpeed":"","runSpeed":""},
 		"55":{"id":"55","name":"","model":"","icon":"","hp":"","roundSpeed":"","walkSpeed":"0.8","runSpeed":""},
-	},
-
-	"Grade":{
-		"1":{"Id":"1","Rank":"0","Score":"0","PondType":"0","RoleScale":"1"},
-		"2":{"Id":"2","Rank":"1","Score":"40","PondType":"1","RoleScale":"1"},
-		"3":{"Id":"3","Rank":"2","Score":"100","PondType":"2","RoleScale":"1.2"},
-		"4":{"Id":"4","Rank":"3","Score":"200","PondType":"1","RoleScale":"1.2"},
-		"5":{"Id":"5","Rank":"4","Score":"360","PondType":"2","RoleScale":"1.5"},
-		"6":{"Id":"6","Rank":"5","Score":"600","PondType":"2","RoleScale":"1.5"},
-		"7":{"Id":"7","Rank":"6","Score":"1000","PondType":"2","RoleScale":"2"},
-		"8":{"Id":"8","Rank":"7","Score":"1800","PondType":"2","RoleScale":"2"},
 	},
 
 }

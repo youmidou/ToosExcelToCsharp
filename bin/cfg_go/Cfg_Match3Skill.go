@@ -4,7 +4,6 @@ package cfg_go
 author:yh 
 */
 type Cfg_Match3Skill struct{
-	Match3Skill map[int32]*Cfg_Match3Skill_Match3Skill_Item
 	Match3ChessboardSkill map[int32]*Cfg_Match3Skill_Match3ChessboardSkill_Item
 	ChessboardEffect map[int32]*Cfg_Match3Skill_ChessboardEffect_Item
 }
@@ -105,31 +104,6 @@ func (t *Cfg_Match3Skill_ChessboardEffect_Item) Clone() *Cfg_Match3Skill_Chessbo
 		Chose:t.Chose,
 		Parameter:t.Parameter,
 		Effects:t.Effects,
-	}
-}
-
-type Cfg_Match3Skill_Match3Skill_Item struct {
-   /** 主键 */
-	Id int32 `json:"Id"`
-   /** 英雄技能ID */
-	HeroSkillIds string `json:"HeroSkillIds"`
-   /** 英雄大招ID（棋盘） */
-	ChessboardSkillIds string `json:"ChessboardSkillIds"`
-   /** 描述 */
-	Description string `json:"Description"`
-}
-func (t *Cfg_Match3Skill_Match3Skill_Item) Init(Id int32,HeroSkillIds string,ChessboardSkillIds string,Description string) {
-	  t.Id = Id
-	  t.HeroSkillIds = HeroSkillIds
-	  t.ChessboardSkillIds = ChessboardSkillIds
-	  t.Description = Description
-	}
-func (t *Cfg_Match3Skill_Match3Skill_Item) Clone() *Cfg_Match3Skill_Match3Skill_Item {
-	return &Cfg_Match3Skill_Match3Skill_Item{
-		Id:t.Id,
-		HeroSkillIds:t.HeroSkillIds,
-		ChessboardSkillIds:t.ChessboardSkillIds,
-		Description:t.Description,
 	}
 }
 

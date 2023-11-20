@@ -40,6 +40,9 @@
 		"38":{"Id":"38","EffectRes":"Effect/Scene_Eff/prefab/Eff_Chess/Eff_chess_zhadan_dianhuo.prefab","EffectName":"炸弹点火特效","Time":"0","Node":"0","Delay":"","Scale":"1"},
 		"39":{"Id":"39","EffectRes":"Effect/Scene_Eff/prefab/Eff_Chess/Eff_chess_zhadan_hecheng.prefab","EffectName":"炸弹合成特效","Time":"0","Node":"0","Delay":"","Scale":"1"},
 		"40":{"Id":"40","EffectRes":"Effect/Scene_Eff/prefab/Eff_Chess/Eff_chess_huojian_Vxiaochu.prefab","EffectName":"火箭消除特效(竖向)","Time":"0","Node":"0","Delay":"","Scale":"1"},
+		"41":{"Id":"41","EffectRes":"UI/Common/prefab/Eff_UI_tongyong_jihuo.prefab","EffectName":"技能激活特效","Time":"0","Node":"0","Delay":"","Scale":"1"},
+		"42":{"Id":"42","EffectRes":"Effect/Skill_Eff/Prefab/Eff_Xiaoemo/Eff_skill_Xiaoemo_Levelup.prefab","EffectName":"小恶魔出现特效","Time":"0","Node":"0","Delay":"","Scale":"1"},
+		"43":{"Id":"43","EffectRes":"Effect/Skill_Eff/Prefab/Eff_Xiaotianshi/Eff_skill_Xiaotianshi_Levelup.prefab","EffectName":"小天使出现特效","Time":"0","Node":"0","Delay":"","Scale":""},
 	},
 
 }

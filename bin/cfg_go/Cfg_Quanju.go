@@ -15,12 +15,14 @@ type Cfg_Quanju_Quanju_Item struct {
 	Damage int32 `json:"Damage"`
    /** 生命棋子恢复生命值系数 */
 	Hp float64 `json:"Hp"`
+   /** 角色升级特效 */
+	LevelUp int32 `json:"LevelUp"`
    /** 初始步数 */
 	Stepnumber int32 `json:"Stepnumber"`
    /** 步数恢复时间 */
 	Recover int32 `json:"Recover"`
-   /** 最大存储步数 */
-	StepMax int32 `json:"StepMax"`
+   /** 恢复步数次数 */
+	ResStep int32 `json:"ResStep"`
    /** 连击判断时间 */
 	ConnectTime int32 `json:"ConnectTime"`
    /** 连击额外得分 */
@@ -31,7 +33,7 @@ type Cfg_Quanju_Quanju_Item struct {
 	BlessType string `json:"BlessType"`
    /** 普攻技能延迟使用时间 */
 	SkillTime int32 `json:"SkillTime"`
-   /** 天赋悬浮外观(注释：天赋ID,模型id
+   /** 挂件悬浮外观(注释：祝福ID,模型id
 ) */
 	TalentFace string `json:"TalentFace"`
    /** 悬浮外观缩放(注释：等级,缩放比列
@@ -39,15 +41,24 @@ type Cfg_Quanju_Quanju_Item struct {
 	FaceScale string `json:"FaceScale"`
    /** 获取祝福天赋时特效 */
 	AchieveEffect int32 `json:"AchieveEffect"`
+   /** 技能激活特效 */
+	ActEffect int32 `json:"ActEffect"`
+   /** AI释放间隔时间（注释：AI移动棋子间隔时间） */
+	FreeTime int32 `json:"FreeTime"`
+   /** 挂件拖尾效果 */
+	TrailEffect string `json:"TrailEffect"`
+   /** 道具消耗步数 */
+	Consume int32 `json:"Consume"`
 }
-func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,Stepnumber int32,Recover int32,StepMax int32,ConnectTime int32,ConnectScore int32,UpNumber int32,BlessType string,SkillTime int32,TalentFace string,FaceScale string,AchieveEffect int32) {
+func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,LevelUp int32,Stepnumber int32,Recover int32,ResStep int32,ConnectTime int32,ConnectScore int32,UpNumber int32,BlessType string,SkillTime int32,TalentFace string,FaceScale string,AchieveEffect int32,ActEffect int32,FreeTime int32,TrailEffect string,Consume int32) {
 	  t.Id = Id
 	  t.Score = Score
 	  t.Damage = Damage
 	  t.Hp = Hp
+	  t.LevelUp = LevelUp
 	  t.Stepnumber = Stepnumber
 	  t.Recover = Recover
-	  t.StepMax = StepMax
+	  t.ResStep = ResStep
 	  t.ConnectTime = ConnectTime
 	  t.ConnectScore = ConnectScore
 	  t.UpNumber = UpNumber
@@ -56,6 +67,10 @@ func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float
 	  t.TalentFace = TalentFace
 	  t.FaceScale = FaceScale
 	  t.AchieveEffect = AchieveEffect
+	  t.ActEffect = ActEffect
+	  t.FreeTime = FreeTime
+	  t.TrailEffect = TrailEffect
+	  t.Consume = Consume
 	}
 func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 	return &Cfg_Quanju_Quanju_Item{
@@ -63,9 +78,10 @@ func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 		Score:t.Score,
 		Damage:t.Damage,
 		Hp:t.Hp,
+		LevelUp:t.LevelUp,
 		Stepnumber:t.Stepnumber,
 		Recover:t.Recover,
-		StepMax:t.StepMax,
+		ResStep:t.ResStep,
 		ConnectTime:t.ConnectTime,
 		ConnectScore:t.ConnectScore,
 		UpNumber:t.UpNumber,
@@ -74,6 +90,10 @@ func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 		TalentFace:t.TalentFace,
 		FaceScale:t.FaceScale,
 		AchieveEffect:t.AchieveEffect,
+		ActEffect:t.ActEffect,
+		FreeTime:t.FreeTime,
+		TrailEffect:t.TrailEffect,
+		Consume:t.Consume,
 	}
 }
 
