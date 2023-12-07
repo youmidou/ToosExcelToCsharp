@@ -4,8 +4,8 @@ package cfg_go
 author:yh 
 */
 type Cfg_Talent struct{
-	Talent map[int32]*Cfg_Talent_Talent_Item
 	Talentcontent map[int32]*Cfg_Talent_Talentcontent_Item
+	Talent map[int32]*Cfg_Talent_Talent_Item
 }
 type Cfg_Talent_Talent_Item struct {
    /** ID:1~999999 */
@@ -21,8 +21,7 @@ type Cfg_Talent_Talent_Item struct {
 	TalentIcon string `json:"TalentIcon"`
    /** 边框 */
 	Frame string `json:"Frame"`
-   /** 是否可重复(0不可以，1可以
-) */
+   /** 是否可重复筛选(0不可以，1可以) */
 	Repeat int32 `json:"Repeat"`
    /** 天赋效果(Talentcontent的ID) */
 	TalentContent int32 `json:"TalentContent"`
@@ -59,21 +58,24 @@ type Cfg_Talent_Talentcontent_Item struct {
 	Trigger int32 `json:"Trigger"`
    /** 目标 */
 	Target int32 `json:"Target"`
+   /** 参数类型 */
+	ValueType int32 `json:"ValueType"`
    /** 目标值 */
-	Value int32 `json:"Value"`
-   /** 属性改变 */
-	PropertyChange int32 `json:"PropertyChange"`
-   /** 增加buff */
-	Buff int32 `json:"Buff"`
+	ConditionValue int32 `json:"ConditionValue"`
+   /** 生效值 */
+	EffectValue int32 `json:"EffectValue"`
+   /** 生成道具 */
+	Prop int32 `json:"Prop"`
 }
-func (t *Cfg_Talent_Talentcontent_Item) Init(Id int32,TalentType int32,Trigger int32,Target int32,Value int32,PropertyChange int32,Buff int32) {
+func (t *Cfg_Talent_Talentcontent_Item) Init(Id int32,TalentType int32,Trigger int32,Target int32,ValueType int32,ConditionValue int32,EffectValue int32,Prop int32) {
 	  t.Id = Id
 	  t.TalentType = TalentType
 	  t.Trigger = Trigger
 	  t.Target = Target
-	  t.Value = Value
-	  t.PropertyChange = PropertyChange
-	  t.Buff = Buff
+	  t.ValueType = ValueType
+	  t.ConditionValue = ConditionValue
+	  t.EffectValue = EffectValue
+	  t.Prop = Prop
 	}
 func (t *Cfg_Talent_Talentcontent_Item) Clone() *Cfg_Talent_Talentcontent_Item {
 	return &Cfg_Talent_Talentcontent_Item{
@@ -81,9 +83,10 @@ func (t *Cfg_Talent_Talentcontent_Item) Clone() *Cfg_Talent_Talentcontent_Item {
 		TalentType:t.TalentType,
 		Trigger:t.Trigger,
 		Target:t.Target,
-		Value:t.Value,
-		PropertyChange:t.PropertyChange,
-		Buff:t.Buff,
+		ValueType:t.ValueType,
+		ConditionValue:t.ConditionValue,
+		EffectValue:t.EffectValue,
+		Prop:t.Prop,
 	}
 }
 

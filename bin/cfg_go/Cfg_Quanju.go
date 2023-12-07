@@ -19,6 +19,8 @@ type Cfg_Quanju_Quanju_Item struct {
 	LevelUp int32 `json:"LevelUp"`
    /** 初始步数 */
 	Stepnumber int32 `json:"Stepnumber"`
+   /** 时间恢复方式 */
+	RecoverType int32 `json:"RecoverType"`
    /** 步数恢复时间 */
 	Recover int32 `json:"Recover"`
    /** 恢复步数次数 */
@@ -49,14 +51,17 @@ type Cfg_Quanju_Quanju_Item struct {
 	TrailEffect string `json:"TrailEffect"`
    /** 道具消耗步数 */
 	Consume int32 `json:"Consume"`
+   /** 血量闪屏 */
+	Splash int32 `json:"Splash"`
 }
-func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,LevelUp int32,Stepnumber int32,Recover int32,ResStep int32,ConnectTime int32,ConnectScore int32,UpNumber int32,BlessType string,SkillTime int32,TalentFace string,FaceScale string,AchieveEffect int32,ActEffect int32,FreeTime int32,TrailEffect string,Consume int32) {
+func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,LevelUp int32,Stepnumber int32,RecoverType int32,Recover int32,ResStep int32,ConnectTime int32,ConnectScore int32,UpNumber int32,BlessType string,SkillTime int32,TalentFace string,FaceScale string,AchieveEffect int32,ActEffect int32,FreeTime int32,TrailEffect string,Consume int32,Splash int32) {
 	  t.Id = Id
 	  t.Score = Score
 	  t.Damage = Damage
 	  t.Hp = Hp
 	  t.LevelUp = LevelUp
 	  t.Stepnumber = Stepnumber
+	  t.RecoverType = RecoverType
 	  t.Recover = Recover
 	  t.ResStep = ResStep
 	  t.ConnectTime = ConnectTime
@@ -71,6 +76,7 @@ func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float
 	  t.FreeTime = FreeTime
 	  t.TrailEffect = TrailEffect
 	  t.Consume = Consume
+	  t.Splash = Splash
 	}
 func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 	return &Cfg_Quanju_Quanju_Item{
@@ -80,6 +86,7 @@ func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 		Hp:t.Hp,
 		LevelUp:t.LevelUp,
 		Stepnumber:t.Stepnumber,
+		RecoverType:t.RecoverType,
 		Recover:t.Recover,
 		ResStep:t.ResStep,
 		ConnectTime:t.ConnectTime,
@@ -94,6 +101,7 @@ func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 		FreeTime:t.FreeTime,
 		TrailEffect:t.TrailEffect,
 		Consume:t.Consume,
+		Splash:t.Splash,
 	}
 }
 
