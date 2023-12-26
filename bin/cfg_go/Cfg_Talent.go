@@ -4,8 +4,8 @@ package cfg_go
 author:yh 
 */
 type Cfg_Talent struct{
-	Talentcontent map[int32]*Cfg_Talent_Talentcontent_Item
 	Talent map[int32]*Cfg_Talent_Talent_Item
+	Talentcontent map[int32]*Cfg_Talent_Talentcontent_Item
 }
 type Cfg_Talent_Talent_Item struct {
    /** ID:1~999999 */

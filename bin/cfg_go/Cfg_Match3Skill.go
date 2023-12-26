@@ -7,35 +7,6 @@ type Cfg_Match3Skill struct{
 	Match3ChessboardSkill map[int32]*Cfg_Match3Skill_Match3ChessboardSkill_Item
 	ChessboardEffect map[int32]*Cfg_Match3Skill_ChessboardEffect_Item
 }
-type Cfg_Match3Skill_ChessboardEffect_Item struct {
-   /** 棋盘消除id */
-	Id int32 `json:"Id"`
-   /** 消除类型 */
-	DispelType int32 `json:"DispelType"`
-   /** 是否选择棋子 */
-	Chose int32 `json:"Chose"`
-   /** 类型参数 */
-	Parameter int32 `json:"Parameter"`
-   /** 消除效果 */
-	Effects string `json:"Effects"`
-}
-func (t *Cfg_Match3Skill_ChessboardEffect_Item) Init(Id int32,DispelType int32,Chose int32,Parameter int32,Effects string) {
-	  t.Id = Id
-	  t.DispelType = DispelType
-	  t.Chose = Chose
-	  t.Parameter = Parameter
-	  t.Effects = Effects
-	}
-func (t *Cfg_Match3Skill_ChessboardEffect_Item) Clone() *Cfg_Match3Skill_ChessboardEffect_Item {
-	return &Cfg_Match3Skill_ChessboardEffect_Item{
-		Id:t.Id,
-		DispelType:t.DispelType,
-		Chose:t.Chose,
-		Parameter:t.Parameter,
-		Effects:t.Effects,
-	}
-}
-
 type Cfg_Match3Skill_Match3ChessboardSkill_Item struct {
    /** 主键 */
 	Id int32 `json:"Id"`
@@ -104,6 +75,35 @@ func (t *Cfg_Match3Skill_Match3ChessboardSkill_Item) Clone() *Cfg_Match3Skill_Ma
 		BottomFrame:t.BottomFrame,
 		EffectsKillok:t.EffectsKillok,
 		DelayTime:t.DelayTime,
+	}
+}
+
+type Cfg_Match3Skill_ChessboardEffect_Item struct {
+   /** 棋盘消除id */
+	Id int32 `json:"Id"`
+   /** 消除类型 */
+	DispelType int32 `json:"DispelType"`
+   /** 是否选择棋子 */
+	Chose int32 `json:"Chose"`
+   /** 类型参数 */
+	Parameter int32 `json:"Parameter"`
+   /** 消除效果 */
+	Effects string `json:"Effects"`
+}
+func (t *Cfg_Match3Skill_ChessboardEffect_Item) Init(Id int32,DispelType int32,Chose int32,Parameter int32,Effects string) {
+	  t.Id = Id
+	  t.DispelType = DispelType
+	  t.Chose = Chose
+	  t.Parameter = Parameter
+	  t.Effects = Effects
+	}
+func (t *Cfg_Match3Skill_ChessboardEffect_Item) Clone() *Cfg_Match3Skill_ChessboardEffect_Item {
+	return &Cfg_Match3Skill_ChessboardEffect_Item{
+		Id:t.Id,
+		DispelType:t.DispelType,
+		Chose:t.Chose,
+		Parameter:t.Parameter,
+		Effects:t.Effects,
 	}
 }
 
