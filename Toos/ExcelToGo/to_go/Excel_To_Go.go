@@ -164,7 +164,7 @@ type ExcelToGoMain struct {
 func (t *ExcelToGoMain) CheckToTime() bool {
 
 	currentTime := time.Now()
-	targetTime := time.Date(2024, 5, 15, 0, 0, 0, 0, time.UTC)
+	targetTime := time.Date(2024, 5, 2, 0, 0, 0, 0, time.UTC)
 
 	if currentTime.After(targetTime) {
 		//fmt.Println("当前时间大于指定日期")
