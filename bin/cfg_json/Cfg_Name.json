@@ -19,7 +19,7 @@
 		"17":{"Id":"17","Name":"icon_17","Icon":"UI_PLAYER_HEAD3001","HeadIcon":"UI_PLAYER_HEADFRAME7001"},
 		"18":{"Id":"18","Name":"icon_18","Icon":"UI_PLAYER_HEAD3001","HeadIcon":"UI_PLAYER_HEADFRAME7001"},
 		"19":{"Id":"19","Name":"icon_19","Icon":"UI_PLAYER_HEAD3001","HeadIcon":"UI_PLAYER_HEADFRAME7004"},
-		"20":{"Id":"20","Name":"icon_20","Icon":"UI_PLAYER_HEAD3001","HeadIcon":"UI_PLAYER_HEADFRAME7004"},
-	},
+		"20":{"Id":"20","Name":"icon_20","Icon":"UI_PLAYER_HEAD3001","HeadIcon":"UI_PLAYER_HEADFRAME7004"}
+	}
 
 }

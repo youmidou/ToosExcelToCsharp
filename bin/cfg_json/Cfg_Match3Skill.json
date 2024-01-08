@@ -1,13 +1,35 @@
 {
 	"Match3ChessboardSkill":{
-		"1":{"Id":"1","Name":"球状闪电","Description":"风暴中心产生3颗球状闪电，消除移动方向上的棋子","ClearType":"2","Point":"2","ActiveColor":"5","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0003","BottomFrame":"UI_skill_frame","EffectsKillok":"500","DelayTime":"4500"},
-		"2":{"Id":"2","Name":"病毒感染","Description":"病毒扩散，随机感染7颗棋子并消除","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0005","BottomFrame":"UI_skill_frame","EffectsKillok":"504","DelayTime":"2000"},
-		"3":{"Id":"3","Name":"巨石震撼","Description":"投掷巨石砸向棋盘，消除落点3*3范围棋子","ClearType":"2","Point":"2","ActiveColor":"1","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0004","BottomFrame":"UI_skill_frame","EffectsKillok":"505","DelayTime":"2000"},
-		"4":{"Id":"4","Name":"火神","Description":"随机选中棋盘6个棋子，将该棋子变成同一种颜色（颜色随机）","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0006","BottomFrame":"UI_skill_frame","EffectsKillok":"506","DelayTime":"2000"},
-		"5":{"Id":"5","Name":"狡诈","Description":"消除棋盘中间横向1排棋子","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0004","BottomFrame":"UI_skill_frame","EffectsKillok":"505","DelayTime":"2000"},
-		"6":{"Id":"6","Name":"幽灵列车","Description":"幽灵列车穿过棋盘，消除路径的2列棋子","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"UI_skill_0006","BottomFrame":"UI_skill_frame","EffectsKillok":"506","DelayTime":"2000"},
-		"101":{"Id":"101","Name":"极速轰炸","Description":"轰战机支援战场，轰炸对手棋盘并燃烧棋子","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"11","BoardSkillIId":"1","SkillIcon":"UI_skill_0002","BottomFrame":"UI_skill_frame","EffectsKillok":"507","DelayTime":"2000"},
-		"201":{"Id":"201","Name":"黑珍珠号","Description":"从未知海域行驶而来的幽灵船，裹挟风霜冰冻对手棋子","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"11","BoardSkillIId":"1","SkillIcon":"UI_skill_0001","BottomFrame":"UI_skill_frame","EffectsKillok":"507","DelayTime":"2000"},
+		"1":{"Id":"1","Name":"球状闪电","Description":"创造3颗球状闪电，消除飞行碰到的棋子","ClearType":"2","Point":"2","ActiveColor":"5","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"icon_skill01","BottomFrame":"panel_jinengkuang","EffectsKillok":"500","DelayTime":"4500"},
+		"2":{"Id":"2","Name":"病毒感染","Description":"病毒扩散，感染7颗棋子并消除","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"6","BoardSkillIId":"1","SkillIcon":"icon_skill02","BottomFrame":"panel_jinengkuang","EffectsKillok":"504","DelayTime":"2000"},
+		"3":{"Id":"3","Name":"巨石震撼","Description":"投掷巨石，消除3*3范围棋子","ClearType":"2","Point":"2","ActiveColor":"1","ActiveNum":"6","BoardSkillIId":"1","SkillIcon":"icon_skill03","BottomFrame":"panel_jinengkuang","EffectsKillok":"505","DelayTime":"2000"},
+		"4":{"Id":"4","Name":"同化","Description":"随机选中6颗棋子，变成相同颜色","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"6","BoardSkillIId":"1","SkillIcon":"icon_skill04","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"5":{"Id":"5","Name":"狡诈","Description":"消除中间1排棋子","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"6","BoardSkillIId":"1","SkillIcon":"icon_skill05","BottomFrame":"panel_jinengkuang","EffectsKillok":"505","DelayTime":"2000"},
+		"6":{"Id":"6","Name":"幽灵列车","Description":"幽灵列车行驶过棋盘，消除2列棋子","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"12","BoardSkillIId":"1","SkillIcon":"icon_skill06","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"7":{"Id":"7","Name":"斩击","Description":"选择1颗棋子，切割其所在行和列","ClearType":"2","Point":"1","ActiveColor":"4","ActiveNum":"12","BoardSkillIId":"1","SkillIcon":"icon_skill07","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"8":{"Id":"8","Name":"双色棋子","Description":"将5颗红色或绿色棋子替换为红蓝双色棋子","ClearType":"2","Point":"2","ActiveColor":"5","ActiveNum":"6","BoardSkillIId":"1","SkillIcon":"icon_skill08","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"9":{"Id":"9","Name":"时间转换","Description":"生成1颗时钟棋子：时钟存在期间，每次消除获得积分翻倍","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"icon_skill09","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"10":{"Id":"10","Name":"爱心","Description":"选择1颗棋子，将所有同色棋子变成爱心并消除。本次消除回复生命","ClearType":"2","Point":"1","ActiveColor":"5","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"icon_skill10","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"11":{"Id":"11","Name":"魔法创造","Description":"创造2个消除道具","ClearType":"2","Point":"2","ActiveColor":"1","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"icon_skill11","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"12":{"Id":"12","Name":"随机染色","Description":"将所有红色棋子相邻的2颗棋子替换成红色棋子<color=#00FF33>（需求15红)</color>","ClearType":"2","Point":"2","ActiveColor":"5","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_skill12","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"13":{"Id":"13","Name":"随机染色","Description":"将所有紫色棋子相邻的2颗棋子替换成紫色棋子<color=#00FF33>（需求15紫)</color>","ClearType":"2","Point":"2","ActiveColor":"3","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_skill12","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"14":{"Id":"14","Name":"随机染色","Description":"将所有黄色棋子相邻的2颗棋子替换成黄色棋子<color=#00FF33>（需求15黄)</color>","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_skill12","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"15":{"Id":"15","Name":"随机染色","Description":"将所有绿色棋子相邻的2颗棋子替换成绿色棋子<color=#00FF33>（需求15绿)</color>","ClearType":"2","Point":"2","ActiveColor":"1","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_skill12","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"16":{"Id":"16","Name":"面包作坊","Description":"棋盘左上角建造面包作坊<color=#00FF33>（特殊棋子)</color>。每次消除作坊会产生晃动，并随机向棋盘抛出一个面包<color=#00FF33>（棋子)</color><color=#00FF33>（消除和产生面包同时进行)</color>。点击面包回复2点生命。","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"icon_skill13","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"17":{"Id":"17","Name":"魔镜","Description":"棋盘左上角出现魔镜<color=#00FF33>（特殊棋子)</color>。每当棋盘产生特殊消除道具<color=#00FF33>（小飞机，一字消，炸弹，同色消)</color>时，会对其进行复制。","ClearType":"2","Point":"2","ActiveColor":"4","ActiveNum":"9","BoardSkillIId":"1","SkillIcon":"icon_skill14","BottomFrame":"panel_jinengkuang","EffectsKillok":"506","DelayTime":"2000"},
+		"1001":{"Id":"1001","Name":"combo绝招","Description":"轰战机支援战场，轰炸对手棋盘<color=#00FF33>（需求15蓝)</color>","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"UI_skill_0002","BottomFrame":"panel_jinengkuang","EffectsKillok":"507","DelayTime":"2000"},
+		"101":{"Id":"101","Name":"极速轰炸","Description":"绝技：轰战机支援战场，轰炸对手棋盘","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_huoqiangshou","BottomFrame":"panel_jinengkuang","EffectsKillok":"507","DelayTime":"2000"},
+		"201":{"Id":"201","Name":"黑珍珠号","Description":"绝技：深海中驶来的幽灵船，裹挟风霜冰冻对手","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_xiong","BottomFrame":"panel_jinengkuang","EffectsKillok":"507","DelayTime":"2000"},
+		"301":{"Id":"301","Name":"箭矢","Description":"绝技：箭矢从天而降掉落棋盘命中绿色的棋子并且十字消除，消除完毕对手棋盘所有特殊棋子被藤蔓缠绕","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_gongjianshou","BottomFrame":"panel_jinengkuang","EffectsKillok":"507","DelayTime":"2000"},
+		"401":{"Id":"401","Name":"火球跳动","Description":"绝技：棋盘上随机生成5颗跳动的火球并且消除移动路径上的所有棋子<color=#00FF33>（需求15蓝)</color>","ClearType":"1","Point":"2","ActiveColor":"2","ActiveNum":"15","BoardSkillIId":"1","SkillIcon":"icon_huolong","BottomFrame":"panel_jinengkuang","EffectsKillok":"507","DelayTime":"2000"}
+	},
+
+	"ElimeSkill":{
+		"1":{"Id":"1","ElimType":"1","Des":"落雷","SkillAction":"skill01","EffectID":"58"},
+		"2":{"Id":"2","ElimType":"2","Des":"暴风","SkillAction":"skill01","EffectID":"59"},
+		"3":{"Id":"3","ElimType":"3","Des":"落石","SkillAction":"skill01","EffectID":"60"},
+		"4":{"Id":"4","ElimType":"4","Des":"狂风","SkillAction":"skill01","EffectID":"61"},
+		"5":{"Id":"5","ElimType":"5","Des":"爆雷","SkillAction":"skill01","EffectID":"61"}
 	},
 
 	"ChessboardEffect":{
@@ -16,7 +38,7 @@
 		"3":{"Id":"3","DispelType":"3","Chose":"1","Parameter":"3","Effects":""},
 		"4":{"Id":"4","DispelType":"4","Chose":"2","Parameter":"","Effects":""},
 		"5":{"Id":"5","DispelType":"5","Chose":"1","Parameter":"","Effects":""},
-		"6":{"Id":"6","DispelType":"6","Chose":"1","Parameter":"","Effects":""},
+		"6":{"Id":"6","DispelType":"6","Chose":"1","Parameter":"","Effects":""}
 	},
 
 }

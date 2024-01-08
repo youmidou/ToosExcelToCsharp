@@ -45,6 +45,8 @@ type Cfg_Heros_Heros_Item struct {
 	EliSkills int32 `json:"EliSkills"`
    /** 英雄技能 */
 	HeroSkill string `json:"HeroSkill"`
+   /** 特殊消除技能 */
+	ElimeSkill string `json:"ElimeSkill"`
    /** 攻击表情 */
 	AtkExpress string `json:"AtkExpress"`
    /** 受击表情 */
@@ -52,11 +54,13 @@ type Cfg_Heros_Heros_Item struct {
    /** 血条闪烁血量值 */
 	FlickeHp string `json:"FlickeHp"`
    /** 购买角色花费金币数 */
-	Buy int32 `json:"Buy"`
-   /** 角色激活奖杯数量 */
+	BuyUseNum int32 `json:"BuyUseNum"`
+   /** 角色使用条件 */
 	Activation int32 `json:"Activation"`
+   /** 默认使用次数 */
+	UseNum int32 `json:"UseNum"`
 }
-func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,MaxHp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect int32,HeroType int32,Detect string,EliSkills int32,HeroSkill string,AtkExpress string,HitExpress string,FlickeHp string,Buy int32,Activation int32) {
+func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int32,Name string,Head string,Quality int32,Hp int32,MaxHp int32,Atk int32,Step int32,RecoveryTime int32,BuildEffect int32,HeroType int32,Detect string,EliSkills int32,HeroSkill string,ElimeSkill string,AtkExpress string,HitExpress string,FlickeHp string,BuyUseNum int32,Activation int32,UseNum int32) {
 	  t.Id = Id
 	  t.Prefab = Prefab
 	  t.Show = Show
@@ -74,11 +78,13 @@ func (t *Cfg_Heros_Heros_Item) Init(Id int32,Prefab int32,Show string,Level int3
 	  t.Detect = Detect
 	  t.EliSkills = EliSkills
 	  t.HeroSkill = HeroSkill
+	  t.ElimeSkill = ElimeSkill
 	  t.AtkExpress = AtkExpress
 	  t.HitExpress = HitExpress
 	  t.FlickeHp = FlickeHp
-	  t.Buy = Buy
+	  t.BuyUseNum = BuyUseNum
 	  t.Activation = Activation
+	  t.UseNum = UseNum
 	}
 func (t *Cfg_Heros_Heros_Item) Clone() *Cfg_Heros_Heros_Item {
 	return &Cfg_Heros_Heros_Item{
@@ -99,11 +105,13 @@ func (t *Cfg_Heros_Heros_Item) Clone() *Cfg_Heros_Heros_Item {
 		Detect:t.Detect,
 		EliSkills:t.EliSkills,
 		HeroSkill:t.HeroSkill,
+		ElimeSkill:t.ElimeSkill,
 		AtkExpress:t.AtkExpress,
 		HitExpress:t.HitExpress,
 		FlickeHp:t.FlickeHp,
-		Buy:t.Buy,
+		BuyUseNum:t.BuyUseNum,
 		Activation:t.Activation,
+		UseNum:t.UseNum,
 	}
 }
 

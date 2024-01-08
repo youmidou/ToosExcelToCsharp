@@ -5,6 +5,7 @@ author:yh
 */
 type Cfg_Match3Skill struct{
 	Match3ChessboardSkill map[int32]*Cfg_Match3Skill_Match3ChessboardSkill_Item
+	ElimeSkill map[int32]*Cfg_Match3Skill_ElimeSkill_Item
 	ChessboardEffect map[int32]*Cfg_Match3Skill_ChessboardEffect_Item
 }
 type Cfg_Match3Skill_Match3ChessboardSkill_Item struct {
@@ -75,6 +76,35 @@ func (t *Cfg_Match3Skill_Match3ChessboardSkill_Item) Clone() *Cfg_Match3Skill_Ma
 		BottomFrame:t.BottomFrame,
 		EffectsKillok:t.EffectsKillok,
 		DelayTime:t.DelayTime,
+	}
+}
+
+type Cfg_Match3Skill_ElimeSkill_Item struct {
+   /** 主键id */
+	Id int32 `json:"Id"`
+   /** 消除类型 */
+	ElimType int32 `json:"ElimType"`
+   /** 技能名 */
+	Des string `json:"Des"`
+   /** 技能动作 */
+	SkillAction string `json:"SkillAction"`
+   /** 召唤特效 */
+	EffectID int32 `json:"EffectID"`
+}
+func (t *Cfg_Match3Skill_ElimeSkill_Item) Init(Id int32,ElimType int32,Des string,SkillAction string,EffectID int32) {
+	  t.Id = Id
+	  t.ElimType = ElimType
+	  t.Des = Des
+	  t.SkillAction = SkillAction
+	  t.EffectID = EffectID
+	}
+func (t *Cfg_Match3Skill_ElimeSkill_Item) Clone() *Cfg_Match3Skill_ElimeSkill_Item {
+	return &Cfg_Match3Skill_ElimeSkill_Item{
+		Id:t.Id,
+		ElimType:t.ElimType,
+		Des:t.Des,
+		SkillAction:t.SkillAction,
+		EffectID:t.EffectID,
 	}
 }
 

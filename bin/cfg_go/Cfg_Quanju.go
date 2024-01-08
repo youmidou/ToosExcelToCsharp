@@ -20,7 +20,7 @@ type Cfg_Quanju_Quanju_Item struct {
    /** 初始步数 */
 	Stepnumber int32 `json:"Stepnumber"`
    /** 时间恢复方式 */
-	RecoverType int32 `json:"RecoverType"`
+	RecoverTes int32 `json:"RecoverTes"`
    /** 步数恢复时间 */
 	Recover int32 `json:"Recover"`
    /** 恢复步数次数 */
@@ -53,15 +53,31 @@ type Cfg_Quanju_Quanju_Item struct {
 	Consume int32 `json:"Consume"`
    /** 血量闪屏 */
 	Splash int32 `json:"Splash"`
+   /** 技能池1 */
+	SkillPool1 string `json:"SkillPool1"`
+   /** 技能池2 */
+	SkillPool2 string `json:"SkillPool2"`
+   /** combo间隔时间 */
+	TimeCombo int32 `json:"TimeCombo"`
+   /** 动作优先级释放 */
+	ActionPriority string `json:"ActionPriority"`
+   /** 天赋刷新消耗 */
+	UsePrice string `json:"UsePrice"`
+   /** 天赋池子 */
+	TalentPool string `json:"TalentPool"`
+   /** 死亡模型 */
+	DeadModel int32 `json:"DeadModel"`
+   /** combo绝招数 */
+	ComboNum int32 `json:"ComboNum"`
 }
-func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,LevelUp int32,Stepnumber int32,RecoverType int32,Recover int32,ResStep int32,ConnectTime int32,ConnectScore int32,UpNumber int32,BlessType string,SkillTime int32,TalentFace string,FaceScale string,AchieveEffect int32,ActEffect int32,FreeTime int32,TrailEffect string,Consume int32,Splash int32) {
+func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float64,LevelUp int32,Stepnumber int32,RecoverTes int32,Recover int32,ResStep int32,ConnectTime int32,ConnectScore int32,UpNumber int32,BlessType string,SkillTime int32,TalentFace string,FaceScale string,AchieveEffect int32,ActEffect int32,FreeTime int32,TrailEffect string,Consume int32,Splash int32,SkillPool1 string,SkillPool2 string,TimeCombo int32,ActionPriority string,UsePrice string,TalentPool string,DeadModel int32,ComboNum int32) {
 	  t.Id = Id
 	  t.Score = Score
 	  t.Damage = Damage
 	  t.Hp = Hp
 	  t.LevelUp = LevelUp
 	  t.Stepnumber = Stepnumber
-	  t.RecoverType = RecoverType
+	  t.RecoverTes = RecoverTes
 	  t.Recover = Recover
 	  t.ResStep = ResStep
 	  t.ConnectTime = ConnectTime
@@ -77,6 +93,14 @@ func (t *Cfg_Quanju_Quanju_Item) Init(Id int32,Score int32,Damage int32,Hp float
 	  t.TrailEffect = TrailEffect
 	  t.Consume = Consume
 	  t.Splash = Splash
+	  t.SkillPool1 = SkillPool1
+	  t.SkillPool2 = SkillPool2
+	  t.TimeCombo = TimeCombo
+	  t.ActionPriority = ActionPriority
+	  t.UsePrice = UsePrice
+	  t.TalentPool = TalentPool
+	  t.DeadModel = DeadModel
+	  t.ComboNum = ComboNum
 	}
 func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 	return &Cfg_Quanju_Quanju_Item{
@@ -86,7 +110,7 @@ func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 		Hp:t.Hp,
 		LevelUp:t.LevelUp,
 		Stepnumber:t.Stepnumber,
-		RecoverType:t.RecoverType,
+		RecoverTes:t.RecoverTes,
 		Recover:t.Recover,
 		ResStep:t.ResStep,
 		ConnectTime:t.ConnectTime,
@@ -102,6 +126,14 @@ func (t *Cfg_Quanju_Quanju_Item) Clone() *Cfg_Quanju_Quanju_Item {
 		TrailEffect:t.TrailEffect,
 		Consume:t.Consume,
 		Splash:t.Splash,
+		SkillPool1:t.SkillPool1,
+		SkillPool2:t.SkillPool2,
+		TimeCombo:t.TimeCombo,
+		ActionPriority:t.ActionPriority,
+		UsePrice:t.UsePrice,
+		TalentPool:t.TalentPool,
+		DeadModel:t.DeadModel,
+		ComboNum:t.ComboNum,
 	}
 }
 

@@ -15,7 +15,7 @@
 		"13":{"Id":"13","Detype":"1","DispelType":"4","Coordinate":"2,100,101,102,202","Priority":"13"},
 		"14":{"Id":"14","Detype":"1","DispelType":"4","Coordinate":"1,100,101,102,201","Priority":"14"},
 		"15":{"Id":"15","Detype":"1","DispelType":"5","Coordinate":"0,1,2,3,4","Priority":"15"},
-		"16":{"Id":"16","Detype":"1","DispelType":"5","Coordinate":"0,100,200,300,400","Priority":"16"},
+		"16":{"Id":"16","Detype":"1","DispelType":"5","Coordinate":"0,100,200,300,400","Priority":"16"}
 	},
 
 }

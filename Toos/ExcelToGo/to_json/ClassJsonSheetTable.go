@@ -4,9 +4,11 @@ import (
 	"ToosExcelToCsharp/TudouFramework/sys_base"
 	"fmt"
 	"strings"
+	"sync"
 )
 
 type ClassJsonSheetTable struct {
+	mutex               sync.Mutex
 	FileName            string //文件名字
 	SheetName           string //表名字
 	file_class_content  string //
@@ -147,8 +149,13 @@ func (t *ClassJsonSheetTable) DoClass() {
 }
 
 // 生成json结构体
-func (t *ClassJsonSheetTable) DoCfgData(rows [][]string) {
+func (t *ClassJsonSheetTable) DoCfgData(rows [][]string, isbool bool) {
+	t.mutex.Lock()
+	defer t.mutex.Unlock()
+
 	t.WLine("	\"%s\":{", t.SheetName)
+	l := len(rows)
+
 	for x, row := range rows {
 		if x < 5 {
 			continue
@@ -158,6 +165,7 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string) {
 		}
 		canshuzhi := ""
 		_t := ","
+
 		//添加参数
 		for index, cname := range t.ctypeNameList {
 			colCell := ""
@@ -232,11 +240,19 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string) {
 			canshuzhi += tv + _t
 
 		}
-
-		t.WLine("		\"%s\":{%s},", row[0], canshuzhi)
+		if x+1 == l {
+			t.WLine("		\"%s\":{%s}", row[0], canshuzhi)
+		} else {
+			t.WLine("		\"%s\":{%s},", row[0], canshuzhi)
+		}
 
 	}
-	t.WLine("	},")
+	if isbool {
+		t.WLine("	}")
+	} else {
+		t.WLine("	},")
+	}
+
 }
 func (t *ClassJsonSheetTable) WLine(format string, a ...any) {
 	aline := fmt.Sprintf(format, a...)

@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/signal"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -24,6 +25,7 @@ const (
 )
 
 type ExcelToJson struct {
+	mutex    sync.Mutex
 	F        *excelize.File
 	output   string //输出生成文件路径 ./Cx_output
 	FileName string //文件名字
@@ -37,11 +39,11 @@ type ExcelToJson struct {
 	file_class_content string
 	file_content       string
 	file2Content       string
-	SheetTableMap      map[string]*ClassJsonSheetTable
+	SheetTableMap      []*ClassJsonSheetTable
 }
 
 func (t *ExcelToJson) Init() {
-	t.SheetTableMap = make(map[string]*ClassJsonSheetTable)
+	//t.SheetTableMap = make(map[string]*ClassJsonSheetTable)
 }
 
 // 打开
@@ -88,7 +90,8 @@ func (t *ExcelToJson) DoClassTable(f *excelize.File, sheetlist []string) {
 			fmt.Printf("包含说明 %s 不处理\n", sheetName)
 		} else {
 			fmt.Printf("  ----开始生成:%s.%s  Path= %s\n", t.FileName, sheetName, f.Path)
-			t.DoSheetTable(f, sheetName)
+
+			t.DoSheetTable(f, sheetName, i+1 == n)
 
 		}
 	}
@@ -98,6 +101,9 @@ func (t *ExcelToJson) DoClassTable(f *excelize.File, sheetlist []string) {
 
 // 所有整合
 func (t *ExcelToJson) DoAllIntegrate() {
+	t.mutex.Lock()
+	defer t.mutex.Unlock()
+
 	t.WLine("{")
 	for _, table := range t.SheetTableMap {
 		t.WLine(table.GetContent())
@@ -106,7 +112,7 @@ func (t *ExcelToJson) DoAllIntegrate() {
 
 	//
 }
-func (t *ExcelToJson) DoSheetTable(f *excelize.File, sheetName string) {
+func (t *ExcelToJson) DoSheetTable(f *excelize.File, sheetName string, isbool bool) {
 	// 读取 Sheet1 中的数据
 	rows, err := f.GetRows(sheetName)
 	if err != nil {
@@ -119,8 +125,8 @@ func (t *ExcelToJson) DoSheetTable(f *excelize.File, sheetName string) {
 	q.Init(t.FileName, sheetName)
 	q.DoBaseInfo(rows)
 	//q.DoClass()
-	q.DoCfgData(rows)
-	t.SheetTableMap[sheetName] = q
+	q.DoCfgData(rows, isbool)
+	t.SheetTableMap = append(t.SheetTableMap, q)
 }
 func (t *ExcelToJson) SaveCsharpFile() {
 	//dirPath := "./Cx_output"

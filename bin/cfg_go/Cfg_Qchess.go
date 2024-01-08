@@ -33,8 +33,8 @@ type Cfg_Qchess_Qchess_Item struct {
 	Color int32 `json:"Color"`
    /** 特殊规则 */
 	SpecialPawn int32 `json:"SpecialPawn"`
-   /** 自身效果 */
-	Effect int32 `json:"Effect"`
+   /** 双色棋子 */
+	ColorChess string `json:"ColorChess"`
    /** 棋子预制体 */
 	Prefab string `json:"Prefab"`
    /** 棋子模型碰撞体积
@@ -47,6 +47,8 @@ type Cfg_Qchess_Qchess_Item struct {
 	DropSpeed int32 `json:"DropSpeed"`
    /** 棋子碰撞消失时间 */
 	EliminateTime int32 `json:"EliminateTime"`
+   /** 特殊棋子存在时间 */
+	TimeLast int32 `json:"TimeLast"`
    /** 棋子消除爆炸特效 */
 	Trigger int32 `json:"Trigger"`
    /** 棋子使用优先级
@@ -66,18 +68,19 @@ type Cfg_Qchess_Qchess_Item struct {
    /** 激活特效（棋子本身） */
 	ActiveEffect int32 `json:"ActiveEffect"`
 }
-func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,Effect int32,Prefab string,CheeseScale string,MoveSpeed int32,DropSpeed int32,EliminateTime int32,Trigger int32,Usepriority int32,Bornpriority int32,CompositeEffect int32,PromptEffect int32,ChoseEffect int32,TrailEffect int32,ActiveEffect int32) {
+func (t *Cfg_Qchess_Qchess_Item) Init(Id int32,Name string,Type int32,Color int32,SpecialPawn int32,ColorChess string,Prefab string,CheeseScale string,MoveSpeed int32,DropSpeed int32,EliminateTime int32,TimeLast int32,Trigger int32,Usepriority int32,Bornpriority int32,CompositeEffect int32,PromptEffect int32,ChoseEffect int32,TrailEffect int32,ActiveEffect int32) {
 	  t.Id = Id
 	  t.Name = Name
 	  t.Type = Type
 	  t.Color = Color
 	  t.SpecialPawn = SpecialPawn
-	  t.Effect = Effect
+	  t.ColorChess = ColorChess
 	  t.Prefab = Prefab
 	  t.CheeseScale = CheeseScale
 	  t.MoveSpeed = MoveSpeed
 	  t.DropSpeed = DropSpeed
 	  t.EliminateTime = EliminateTime
+	  t.TimeLast = TimeLast
 	  t.Trigger = Trigger
 	  t.Usepriority = Usepriority
 	  t.Bornpriority = Bornpriority
@@ -94,12 +97,13 @@ func (t *Cfg_Qchess_Qchess_Item) Clone() *Cfg_Qchess_Qchess_Item {
 		Type:t.Type,
 		Color:t.Color,
 		SpecialPawn:t.SpecialPawn,
-		Effect:t.Effect,
+		ColorChess:t.ColorChess,
 		Prefab:t.Prefab,
 		CheeseScale:t.CheeseScale,
 		MoveSpeed:t.MoveSpeed,
 		DropSpeed:t.DropSpeed,
 		EliminateTime:t.EliminateTime,
+		TimeLast:t.TimeLast,
 		Trigger:t.Trigger,
 		Usepriority:t.Usepriority,
 		Bornpriority:t.Bornpriority,
