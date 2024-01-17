@@ -30,11 +30,10 @@ type ExcelToCsharp struct {
 	// 中间内容
 	file_class_content string
 	file_content       string
-	SheetTableMap      map[string]*ClassCsharpSheetTable
+	SheetTableMap      []*ClassCsharpSheetTable
 }
 
 func (t *ExcelToCsharp) Init() {
-	t.SheetTableMap = make(map[string]*ClassCsharpSheetTable)
 }
 
 // 打开
@@ -130,10 +129,9 @@ func (t *ExcelToCsharp) DoSheetTable(f *excelize.File, sheetName string) {
 		return
 	}
 
-	//t.SheetTableMap = make(map[string]*ClassCsharpSheetTable)
 	q := &ClassCsharpSheetTable{}
 	q.Init(t.FileName, sheetName, rows)
-	t.SheetTableMap[sheetName] = q
+	t.SheetTableMap = append(t.SheetTableMap, q)
 }
 func (t *ExcelToCsharp) SaveCsharpFile() {
 	//dirPath := "./Cx_output"

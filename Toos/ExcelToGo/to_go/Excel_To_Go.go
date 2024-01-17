@@ -30,11 +30,11 @@ type ExcelToGo struct {
 	// 中间内容
 	file_class_content string
 	file_content       string
-	SheetTableMap      map[string]*ClassGoSheetTable
+	SheetTableMap      []*ClassGoSheetTable
 }
 
 func (t *ExcelToGo) Init() {
-	t.SheetTableMap = make(map[string]*ClassGoSheetTable)
+
 }
 
 // 打开
@@ -96,9 +96,9 @@ func (t *ExcelToGo) DoClassTable(f *excelize.File, sheetlist []string) {
 // 所有整合
 func (t *ExcelToGo) DoAllIntegrate() {
 	t.WLine("type %s struct{", t.FileName)
-	for s, table := range t.SheetTableMap {
+	for _, table := range t.SheetTableMap {
 		keyIdType := table.GetIdKeyType()
-		t.WLine("	%s map[%s]*%s", s, keyIdType, table.classBaseInfoName)
+		t.WLine("	%s map[%s]*%s", table.SheetName, keyIdType, table.classBaseInfoName)
 	}
 	t.WLine("}")
 
@@ -117,12 +117,11 @@ func (t *ExcelToGo) DoSheetTable(f *excelize.File, sheetName string) {
 		return
 	}
 
-	//t.SheetTableMap = make(map[string]*ClassGoSheetTable)
 	q := &ClassGoSheetTable{}
 	q.Init(t.FileName, sheetName)
 	q.DoBaseInfo(rows)
 	q.DoClass()
-	t.SheetTableMap[sheetName] = q
+	t.SheetTableMap = append(t.SheetTableMap, q)
 }
 func (t *ExcelToGo) SaveCsharpFile() {
 	//dirPath := "./Cx_output"
