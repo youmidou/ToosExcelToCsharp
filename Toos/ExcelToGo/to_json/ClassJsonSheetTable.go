@@ -278,7 +278,70 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string, isbool bool) {
 							colCell = row[index] + "f"
 						}*/
 				}
+			case t_floats:
+				var data []int32
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = "" //t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if !sys_base.StringIsNullOrEmpty(colCell) {
+						//解析二维数组
+						var dv1 []int32
+						dv1, _ = sys_string.SplitToInt32(colCell, ",")
+						data = dv1
+
+					}
+				}
+				str, _ := sys_json.MarshalToString(data)
+				colCell = str
+			case t_float2s:
+				var data [][]int32
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = "" //t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if !sys_base.StringIsNullOrEmpty(colCell) {
+						//解析二维数组
+						v1s := strings.Split(colCell, ";")
+						for _, v1 := range v1s {
+							if v1 == "" {
+								continue
+							}
+							var dv1 []int32
+							dv1, _ = sys_string.SplitToInt32(v1, ",")
+							data = append(data, dv1)
+						}
+
+					}
+				}
+				str, _ := sys_json.MarshalToString(data)
+				colCell = str
 			case t_strings:
+				var data [][]string
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = "" //t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if !sys_base.StringIsNullOrEmpty(colCell) {
+						//解析二维数组
+						v1s := strings.Split(colCell, ";")
+						for _, v1 := range v1s {
+							if v1 == "" {
+								continue
+							}
+							var dv1 []string
+							dv1 = strings.Split(v1, ",")
+							data = append(data, dv1)
+						}
+
+					}
+				}
+				str, _ := sys_json.MarshalToString(data)
+				colCell = str
+			case t_string2s:
 				var data [][]string
 				if index > len(row)-1 {
 					//没有值根据类型 给默认值
