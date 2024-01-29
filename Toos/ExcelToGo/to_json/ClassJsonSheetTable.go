@@ -2,6 +2,8 @@ package to_json
 
 import (
 	"ToosExcelToCsharp/TudouFramework/sys_base"
+	"ToosExcelToCsharp/TudouFramework/sys_json"
+	"ToosExcelToCsharp/TudouFramework/sys_string"
 	"fmt"
 	"strings"
 	"sync"
@@ -58,25 +60,35 @@ func (t *ClassJsonSheetTable) DoBaseInfo(rows [][]string) {
 // 默认值
 func (t *ClassJsonSheetTable) GetcTypeValue(index int) string {
 	//返回值
-	ctype := t.GetcTypeName(index)
+	//返回值
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
 	switch ctype {
-	case "int":
+	case t_int:
 		return "0"
-	case "float":
+	case t_ints:
+		return "0"
+	case t_int2s:
+		return "0"
+	case t_float:
 		return "0f"
-	case "string":
+	case t_floats:
+		return "0f"
+	case t_float2s:
+		return "0f"
+	case t_string:
 		return "\"\""
-
-	case "ints":
-		return "null"
-	case "floats":
-		return "null"
-	case "strings":
+	case t_strings:
+		return "\"\""
+	case t_string2s:
 		return "\"\""
 	default:
 		return "\"\""
+
 	}
-	//float
 	return ctype
 }
 
@@ -88,7 +100,15 @@ func (t *ClassJsonSheetTable) GetcTypeAnnotation(index int) string {
 	}
 	return zhushi
 }
-func (t *ClassJsonSheetTable) GetcTypeName(index int) string {
+func (t *ClassJsonSheetTable) GetCType(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
+	return ctype
+}
+func (t *ClassJsonSheetTable) GetCTypeName(index int) string {
 	//返回名字 默认int
 	ctype := ""
 	if index < len(t.CtypeList) {
@@ -128,7 +148,7 @@ func (t *ClassJsonSheetTable) DoClass() {
 		if cname == "" {
 			continue
 		}
-		ctype := t.GetcTypeName(index)
+		ctype := t.GetCTypeName(index)
 		//zhushi := t.GetcTypeAnnotation(index)
 		//t.WLine("   /** %s */", zhushi)
 		//t.WLine("	%s %s ", cname, ctype)
@@ -184,7 +204,7 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string, isbool bool) {
 			if cname == "" {
 				continue
 			}
-			ctype := t.GetcTypeName(index)
+			ctype := t.GetCType(index)
 
 			switch ctype {
 			case t_int:
@@ -197,6 +217,47 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string, isbool bool) {
 						colCell = t.GetcTypeValue(index)
 					}
 				}
+			case t_ints:
+				var data []int32
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = "" //t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if !sys_base.StringIsNullOrEmpty(colCell) {
+						//解析二维数组
+						var dv1 []int32
+						dv1, _ = sys_string.SplitToInt32(colCell, ",")
+						data = dv1
+
+					}
+				}
+				str, _ := sys_json.MarshalToString(data)
+				colCell = str
+			case t_int2s:
+				var data [][]int32
+				if index > len(row)-1 {
+					//没有值根据类型 给默认值
+					colCell = "" //t.GetcTypeValue(index)
+				} else {
+					colCell = row[index]
+					if !sys_base.StringIsNullOrEmpty(colCell) {
+						//解析二维数组
+						v1s := strings.Split(colCell, ";")
+						for _, v1 := range v1s {
+							if v1 == "" {
+								continue
+							}
+							var dv1 []int32
+							dv1, _ = sys_string.SplitToInt32(v1, ",")
+							data = append(data, dv1)
+						}
+
+					}
+				}
+				str, _ := sys_json.MarshalToString(data)
+				colCell = str
+
 			case t_string:
 				if index > len(row)-1 {
 					colCell = fmt.Sprintf("\"\"")
@@ -218,23 +279,28 @@ func (t *ClassJsonSheetTable) DoCfgData(rows [][]string, isbool bool) {
 						}*/
 				}
 			case t_strings:
+				var data [][]string
 				if index > len(row)-1 {
-					//colCell = fmt.Sprintf("\"\"")
-					colCell = fmt.Sprintf("null")
+					//没有值根据类型 给默认值
+					colCell = "" //t.GetcTypeValue(index)
 				} else {
-					//colCell = fmt.Sprintf("\"%s\"", row[index])
+					colCell = row[index]
+					if !sys_base.StringIsNullOrEmpty(colCell) {
+						//解析二维数组
+						v1s := strings.Split(colCell, ";")
+						for _, v1 := range v1s {
+							if v1 == "" {
+								continue
+							}
+							var dv1 []string
+							dv1 = strings.Split(v1, ",")
+							data = append(data, dv1)
+						}
 
-					strs := row[index]
-					parts := strings.Split(strs, ";")
-					var str2 string
-					// 遍历分割后的部分并打印出来
-					for _, part := range parts {
-						//fmt.Println(part)
-						str2 += fmt.Sprintf("\"%s\",", part)
 					}
-					colCell = fmt.Sprintf("new[] {%s}", str2)
-
 				}
+				str, _ := sys_json.MarshalToString(data)
+				colCell = str
 			default:
 				if index > len(row)-1 {
 					colCell = fmt.Sprintf("\"\"")
