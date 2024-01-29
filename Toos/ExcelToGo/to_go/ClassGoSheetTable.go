@@ -6,8 +6,8 @@ import (
 
 const (
 	t_int      = "int"
-	t_ints     = "[]int"
-	t_int2s    = "[][]int"
+	t_ints     = "int[]"
+	t_int2s    = "int[][]"
 	t_float    = "float"
 	t_floats   = "[]float"
 	t_float2s  = "[][]float"
@@ -110,25 +110,34 @@ func (t *ClassGoSheetTable) GetcTypeName(index int) string {
 // 默认值
 func (t *ClassGoSheetTable) GetcTypeValue(index int) string {
 	//返回值
-	ctype := t.GetcTypeName(index)
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
 	switch ctype {
-	case "int":
+	case t_int:
 		return "0"
-	case "float":
+	case t_ints:
+		return "0"
+	case t_int2s:
+		return "0"
+	case t_float:
 		return "0f"
-	case "string":
+	case t_floats:
+		return "0f"
+	case t_float2s:
+		return "0f"
+	case t_string:
 		return "\"\""
-
-	case "ints":
-		return "null"
-	case "floats":
-		return "null"
-	case "strings":
+	case t_strings:
+		return "\"\""
+	case t_string2s:
 		return "\"\""
 	default:
 		return "\"\""
+
 	}
-	//float
 	return ctype
 }
 

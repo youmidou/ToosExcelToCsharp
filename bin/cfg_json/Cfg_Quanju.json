@@ -1,6 +1,0 @@
-{
-	"Quanju":{
-		"1":{"Id":"1","Score":"1","Damage":"1","Hp":"1","LevelUp":"6","Stepnumber":"4","RecoverTes":"1","Recover":"15","ResStep":"1","ConnectTime":"3000","ConnectScore":"2","UpNumber":"3","BlessType":"1,10;2,10;3,10;4,10","SkillTime":"800","TalentFace":"1,3;2,5;3,3;4,5","FaceScale":"1,1;2,1.2;3,1.4;4,1.6;5,1.8;6,2","AchieveEffect":"1","ActEffect":"41","FreeTime":"3","TrailEffect":"1,42;2,43;3,42;4,42","Consume":"1","Splash":"30","SkillPool1":"1,10;2,10;3,10;4,10","SkillPool2":"5,10;6,10;7,10;11,10;12,10","TimeCombo":"3000","ActionPriority":"3,2,1","UsePrice":"1,2,3,4,10","TalentPool":"6001,10;6002,10;6004,10;6005,10;6006,10;6009,10;6010,10;6014,10;6016,10;6017,10;6018,10;6020,10","DeadModel":"6","ComboNum":"13"}
-	}
-
-}

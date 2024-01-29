@@ -18,10 +18,15 @@ import (
 )
 
 const (
-	t_int     = "int"
-	t_float   = "float"
-	t_string  = "string"
-	t_strings = "string[]"
+	t_int      = "int"
+	t_ints     = "int[]"
+	t_int2s    = "int[][]"
+	t_float    = "float"
+	t_floats   = "[]float"
+	t_float2s  = "[][]float"
+	t_string   = "string"
+	t_strings  = "[]string"
+	t_string2s = "[][]string"
 )
 
 type ExcelToJson struct {

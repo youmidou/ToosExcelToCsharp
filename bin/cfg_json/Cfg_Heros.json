@@ -1,9 +1,0 @@
-{
-	"Heros":{
-		"1":{"Id":"1","Prefab":"8","Show":"1","Level":"1","Name":"小恐龙","Head":"UI_Hero_HEAD02","Quality":"2","Hp":"300","MaxHp":"350","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","HeroType":"0","Detect":"0,5185,0","EliSkills":"101","HeroSkill":"1002,1003,1004,1005,1001","ElimeSkill":"1,1006;2,1007;3,1008;4,1009;5,1010","AtkExpress":"icon_anger","HitExpress":"icon_cry","FlickeHp":"50","BuyUseNum":"10","Activation":"0","UseNum":"10"},
-		"2":{"Id":"2","Prefab":"7","Show":"2","Level":"1","Name":"兔子射手","Head":"UI_Hero_HEAD01","Quality":"2","Hp":"300","MaxHp":"350","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","HeroType":"1","Detect":"0,7600,0","EliSkills":"201","HeroSkill":"2002,2003,2004,2005,2001","ElimeSkill":"1,2006;2,2007;3,2008;4,2009;5,2010","AtkExpress":"icon_anger","HitExpress":"icon_cry","FlickeHp":"50","BuyUseNum":"10","Activation":"50","UseNum":"2"},
-		"3":{"Id":"3","Prefab":"8","Show":"1","Level":"1","Name":"小恐龙","Head":"UI_Hero_HEAD02","Quality":"2","Hp":"300","MaxHp":"350","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","HeroType":"0","Detect":"0,5185,0","EliSkills":"101","HeroSkill":"1002,1003,1004,1005,1001","ElimeSkill":"1,1006;2,1007;3,1008;4,1009;5,1010","AtkExpress":"icon_anger","HitExpress":"icon_cry","FlickeHp":"50","BuyUseNum":"100","Activation":"100","UseNum":"1"},
-		"4":{"Id":"4","Prefab":"7","Show":"2","Level":"1","Name":"兔子射手","Head":"UI_Hero_HEAD01","Quality":"2","Hp":"300","MaxHp":"350","Atk":"1","Step":"5","RecoveryTime":"10","BuildEffect":"7","HeroType":"1","Detect":"0,7600,0","EliSkills":"201","HeroSkill":"2002,2003,2004,2005,2001","ElimeSkill":"1,2006;2,2007;3,2008;4,2009;5,2010","AtkExpress":"icon_anger","HitExpress":"icon_cry","FlickeHp":"50","BuyUseNum":"100","Activation":"200","UseNum":"1"}
-	}
-
-}
