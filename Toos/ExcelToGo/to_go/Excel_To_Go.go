@@ -29,7 +29,7 @@ type ExcelToGo struct {
 
 	classBaseName     string
 	classBaseInfoName string
-	baseInfo_data     string
+	baseInfoData      string
 	ExcelPath         string
 
 	// 中间内容
