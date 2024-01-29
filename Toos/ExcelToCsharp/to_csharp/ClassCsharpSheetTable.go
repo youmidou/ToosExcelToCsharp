@@ -3,7 +3,6 @@ package to_csharp
 import (
 	"ToosExcelToCsharp/TudouFramework/sys_base"
 	"fmt"
-	"strings"
 )
 
 const (
@@ -83,6 +82,15 @@ func (t *ClassCsharpSheetTable) GetIdKeyType() string {
 	return ctype
 }
 
+func (t *ClassCsharpSheetTable) GetCType(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
+	return ctype
+}
+
 func (t *ClassCsharpSheetTable) GetcTypeName(index int) string {
 	//返回名字 默认int
 	ctype := ""
@@ -92,22 +100,25 @@ func (t *ClassCsharpSheetTable) GetcTypeName(index int) string {
 	switch ctype {
 	case t_int:
 		ctype = "int"
-	case t_ints:
-		ctype = "[]int"
-	case t_int2s:
-		ctype = "[][]int"
 	case t_float:
 		ctype = "float"
-	case t_floats:
-		ctype = "[]float"
-	case t_float2s:
-		ctype = "[][]float"
 	case t_string:
 		ctype = "string"
-	case t_strings:
-		ctype = "[]string"
-	case t_string2s:
-		ctype = "[][]string"
+
+		/*
+			case t_ints:
+				ctype = "int[]"
+			case t_int2s:
+				ctype = "int[][]"
+			case t_floats:
+				ctype = "float[]"
+			case t_float2s:
+				ctype = "float[][]"
+			case t_strings:
+				ctype = "string[]"
+			case t_string2s:
+				ctype = "string[][]"
+		*/
 	default:
 		ctype = "string"
 
@@ -126,22 +137,24 @@ func (t *ClassCsharpSheetTable) GetcTypeValue(index int) string {
 	switch ctype {
 	case t_int:
 		return "0"
-	case t_ints:
-		return "[]int"
-	case t_int2s:
-		return "0"
-	case t_float:
-		return "0f"
-	case t_floats:
-		return "0f"
-	case t_float2s:
-		return "0f"
 	case t_string:
 		return "\"\""
-	case t_strings:
-		return "\"\""
-	case t_string2s:
-		return "\"\""
+	case t_float:
+		return "0f"
+		/*
+			case t_ints:
+				return "[]int"
+			case t_int2s:
+				return "0"
+			case t_floats:
+				return "0f"
+			case t_float2s:
+				return "0f"
+			case t_strings:
+				return "\"\""
+			case t_string2s:
+				return "\"\""
+		*/
 	default:
 		return "\"\""
 
@@ -255,8 +268,7 @@ func (t *ClassCsharpSheetTable) DoCfgData(rows [][]string) {
 			if cname == "" {
 				continue
 			}
-			ctype := t.GetcTypeName(index)
-
+			ctype := t.GetCType(index)
 			switch ctype {
 			case t_int:
 				if index > len(row)-1 {
@@ -268,15 +280,6 @@ func (t *ClassCsharpSheetTable) DoCfgData(rows [][]string) {
 					if sys_base.StringIsNullOrEmpty(colCell) {
 						colCell = t.GetcTypeValue(index)
 					}
-					if ctype == t_float {
-						colCell = row[index] + "f"
-					}
-				}
-			case t_string:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
 				}
 			case t_float:
 				if index > len(row)-1 {
@@ -291,36 +294,140 @@ func (t *ClassCsharpSheetTable) DoCfgData(rows [][]string) {
 						colCell = row[index] + "f"
 					}
 				}
-			case t_ints:
+			case t_string:
 				if index > len(row)-1 {
 					colCell = fmt.Sprintf("\"\"")
 				} else {
 					colCell = fmt.Sprintf("\"%s\"", row[index])
 				}
-			case t_strings:
-				if index > len(row)-1 {
-					//colCell = fmt.Sprintf("\"\"")
-					colCell = fmt.Sprintf("null")
-				} else {
-					//colCell = fmt.Sprintf("\"%s\"", row[index])
+				/*
+					case t_ints:
+						var data string
+						if index > len(row)-1 {
+							//没有值根据类型 给默认值
+							colCell = "null" //t.GetcTypeValue(index)
+						} else {
+							colCell = row[index]
+							if !sys_base.StringIsNullOrEmpty(colCell) {
+								//解析二维数组
+								//var dv1 []int32
+								result := strings.Split(colCell, ",")
+								data = t.GetSList(result)
 
-					strs := row[index]
-					parts := strings.Split(strs, ";")
-					var str2 string
-					// 遍历分割后的部分并打印出来
-					for _, part := range parts {
-						//fmt.Println(part)
-						str2 += fmt.Sprintf("\"%s\",", part)
+							}
+						}
+						colCell = data
+					case t_int2s:
+						var datav []string
+						var datav2 string
+						if index > len(row)-1 {
+							//没有值根据类型 给默认值
+							colCell = "null" //t.GetcTypeValue(index)
+						} else {
+							colCell = row[index]
+							if !sys_base.StringIsNullOrEmpty(colCell) {
+								//解析二维数组
+								v1s := strings.Split(colCell, ";")
+								for _, v1 := range v1s {
+									if v1 == "" {
+										continue
+									}
+									var dv1 string
+									result := strings.Split(v1, ",")
+									dv1 = t.GetSList(result)
+									datav = append(datav, dv1)
+								}
+								datav2 = t.GetSList(datav)
+
+							}
+						}
+						colCell = datav2
+					case t_strings:
+						var data string
+						if index > len(row)-1 {
+							//没有值根据类型 给默认值
+							colCell = "null" //t.GetcTypeValue(index)
+						} else {
+							colCell = row[index]
+							if !sys_base.StringIsNullOrEmpty(colCell) {
+								//解析二维数组
+								//var dv1 []int32
+								result := strings.Split(colCell, ",")
+								data = t.GetStringList(result)
+							}
+						}
+						colCell = data
+
+						case t_string2s:
+							var datav []string
+							var datav2 string
+							if index > len(row)-1 {
+								//没有值根据类型 给默认值
+								colCell = "null" //t.GetcTypeValue(index)
+							} else {
+								colCell = row[index]
+								if !sys_base.StringIsNullOrEmpty(colCell) {
+									//解析二维数组
+									v1s := strings.Split(colCell, ";")
+									for _, v1 := range v1s {
+										if v1 == "" {
+											continue
+										}
+										var dv1 string
+										result := strings.Split(v1, ",")
+										dv1 = t.GetStringList(result)
+										datav = append(datav, dv1)
+									}
+									datav2 = t.GetStringList2(datav)
+
+								}
+							}
+							colCell = datav2
+
+				*/
+			/*
+				case t_floats:
+					var data []int32
+					if index > len(row)-1 {
+						//没有值根据类型 给默认值
+						colCell = "" //t.GetcTypeValue(index)
+					} else {
+						colCell = row[index]
+						if !sys_base.StringIsNullOrEmpty(colCell) {
+							//解析二维数组
+							var dv1 []int32
+							dv1, _ = sys_string.SplitToInt32(colCell, ",")
+							data = dv1
+
+						}
 					}
-					colCell = fmt.Sprintf("new[] {%s}", str2)
+					str, _ := sys_json.MarshalToString(data)
+					colCell = str
 
-				}
-			case t_floats:
-				if index > len(row)-1 {
-					colCell = fmt.Sprintf("\"\"")
-				} else {
-					colCell = fmt.Sprintf("\"%s\"", row[index])
-				}
+				case t_float2s:
+					var data [][]int32
+					if index > len(row)-1 {
+						//没有值根据类型 给默认值
+						colCell = "" //t.GetcTypeValue(index)
+					} else {
+						colCell = row[index]
+						if !sys_base.StringIsNullOrEmpty(colCell) {
+							//解析二维数组
+							v1s := strings.Split(colCell, ";")
+							for _, v1 := range v1s {
+								if v1 == "" {
+									continue
+								}
+								var dv1 []int32
+								dv1, _ = sys_string.SplitToInt32(v1, ",")
+								data = append(data, dv1)
+							}
+
+						}
+					}
+					str, _ := sys_json.MarshalToString(data)
+					colCell = str
+			*/
 			default:
 				if index > len(row)-1 {
 					colCell = fmt.Sprintf("\"\"")
@@ -352,4 +459,55 @@ func (t *ClassCsharpSheetTable) DoCfgData(rows [][]string) {
 
 	}
 	t.WLine2("	};")
+}
+func (t *ClassCsharpSheetTable) GetSList(result []string) string {
+	cstr := "new int[]{"
+	l := len(result)
+	for i, s := range result {
+		if s == "" {
+			continue
+		}
+		if i != l-1 {
+			cstr += s + ","
+		} else {
+			cstr += s
+		}
+	}
+
+	cstr += "}"
+	return cstr
+}
+func (t *ClassCsharpSheetTable) GetStringList(result []string) string {
+	cstr := "new string[]{"
+	l := len(result)
+	for i, s := range result {
+		if s == "" {
+			continue
+		}
+		if i != l-1 {
+			cstr += fmt.Sprintf("\"%s\",", s)
+		} else {
+			cstr += fmt.Sprintf("\"%s\"", s)
+		}
+	}
+
+	cstr += "}"
+	return cstr
+}
+func (t *ClassCsharpSheetTable) GetStringList2(result []string) string {
+	cstr := "new string[]{"
+	l := len(result)
+	for i, s := range result {
+		if s == "" {
+			continue
+		}
+		if i != l-1 {
+			cstr += fmt.Sprintf("%s", s)
+		} else {
+			cstr += s
+		}
+	}
+
+	cstr += "}"
+	return cstr
 }
