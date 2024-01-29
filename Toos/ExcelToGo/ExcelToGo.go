@@ -64,12 +64,10 @@ func main() {
 	for _, fileName := range fileNames {
 		if filepath.Ext(fileName) == ".xlsx" {
 			filePath := filepath.Join(dirPath, fileName)
-			t := &to_go.ExcelToGo{}
-			t.Init()
+			t := to_go.NewExcelToGo()
 			t.OpenExcelFile(fileName, filePath, go_output)
 
-			js := &to_json.ExcelToJson{}
-			js.Init()
+			js := to_json.NewExcelToJson()
 			js.OpenExcelFile(fileName, filePath, json_output)
 		}
 	}

@@ -17,6 +17,11 @@ import (
 	"time"
 )
 
+func NewExcelToGo() *ExcelToGo {
+	t := &ExcelToGo{}
+	return t
+}
+
 type ExcelToGo struct {
 	F        *excelize.File
 	output   string //输出生成文件路径 ./Cx_output
@@ -31,10 +36,6 @@ type ExcelToGo struct {
 	file_class_content string
 	file_content       string
 	SheetTableMap      []*ClassGoSheetTable
-}
-
-func (t *ExcelToGo) Init() {
-
 }
 
 // 打开

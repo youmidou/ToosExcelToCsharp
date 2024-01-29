@@ -42,8 +42,9 @@ type ExcelToJson struct {
 	SheetTableMap      []*ClassJsonSheetTable
 }
 
-func (t *ExcelToJson) Init() {
-	//t.SheetTableMap = make(map[string]*ClassJsonSheetTable)
+func NewExcelToJson() *ExcelToJson {
+	t := &ExcelToJson{}
+	return t
 }
 
 // 打开
