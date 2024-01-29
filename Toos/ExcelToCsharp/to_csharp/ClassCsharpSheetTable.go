@@ -39,7 +39,7 @@ func (t *ClassCsharpSheetTable) Init(FileName string, SheetName string, rows [][
 
 	t.DoBaseInfo(rows)
 	t.DoClass()
-	t.DoDataInfo(rows)
+	t.DoCfgData(rows)
 }
 
 /*
@@ -118,25 +118,34 @@ func (t *ClassCsharpSheetTable) GetcTypeName(index int) string {
 // 默认值
 func (t *ClassCsharpSheetTable) GetcTypeValue(index int) string {
 	//返回值
-	ctype := t.GetcTypeName(index)
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
 	switch ctype {
-	case "int":
+	case t_int:
 		return "0"
-	case "float":
+	case t_ints:
+		return "[]int"
+	case t_int2s:
+		return "0"
+	case t_float:
 		return "0f"
-	case "string":
+	case t_floats:
+		return "0f"
+	case t_float2s:
+		return "0f"
+	case t_string:
 		return "\"\""
-
-	case "ints":
-		return "null"
-	case "floats":
-		return "null"
-	case "strings":
+	case t_strings:
+		return "\"\""
+	case t_string2s:
 		return "\"\""
 	default:
 		return "\"\""
+
 	}
-	//float
 	return ctype
 }
 
@@ -222,7 +231,7 @@ func (t *ClassCsharpSheetTable) WLine2(format string, a ...any) {
 func (t *ClassCsharpSheetTable) GetDataContent() string {
 	return t.file_content2
 }
-func (t *ClassCsharpSheetTable) DoDataInfo(rows [][]string) {
+func (t *ClassCsharpSheetTable) DoCfgData(rows [][]string) {
 
 	t.classBaseInfoName = fmt.Sprintf("%s_%s_Item", t.FileName, t.SheetName)
 	keyIdType := t.GetIdKeyType()

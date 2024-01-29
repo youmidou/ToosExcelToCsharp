@@ -100,7 +100,6 @@ func (t *ClassJsonSheetTable) GetCTypeName(index int) string {
 // 默认值
 func (t *ClassJsonSheetTable) GetcTypeValue(index int) string {
 	//返回值
-	//返回值
 	//返回名字 默认int
 	ctype := ""
 	if index < len(t.CtypeList) {
