@@ -57,6 +57,46 @@ func (t *ClassJsonSheetTable) DoBaseInfo(rows [][]string) {
 	}
 }
 
+func (t *ClassJsonSheetTable) GetCType(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
+	return ctype
+}
+func (t *ClassJsonSheetTable) GetCTypeName(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
+	switch ctype {
+	case t_int:
+		ctype = "int32"
+	case t_ints:
+		ctype = "[]int32"
+	case t_int2s:
+		ctype = "[][]int32"
+	case t_float:
+		ctype = "float64"
+	case t_floats:
+		ctype = "[]float64"
+	case t_float2s:
+		ctype = "[][]float64"
+	case t_string:
+		ctype = "string"
+	case t_strings:
+		ctype = "[]string"
+	case t_string2s:
+		ctype = "[][]string"
+	default:
+		ctype = "string"
+
+	}
+	return ctype
+}
+
 // 默认值
 func (t *ClassJsonSheetTable) GetcTypeValue(index int) string {
 	//返回值
@@ -99,45 +139,6 @@ func (t *ClassJsonSheetTable) GetcTypeAnnotation(index int) string {
 		zhushi = t.CtypeAnnotationList[index]
 	}
 	return zhushi
-}
-func (t *ClassJsonSheetTable) GetCType(index int) string {
-	//返回名字 默认int
-	ctype := ""
-	if index < len(t.CtypeList) {
-		ctype = t.CtypeList[index]
-	}
-	return ctype
-}
-func (t *ClassJsonSheetTable) GetCTypeName(index int) string {
-	//返回名字 默认int
-	ctype := ""
-	if index < len(t.CtypeList) {
-		ctype = t.CtypeList[index]
-	}
-	switch ctype {
-	case t_int:
-		ctype = "int32"
-	case t_ints:
-		ctype = "[]int32"
-	case t_int2s:
-		ctype = "[][]int32"
-	case t_float:
-		ctype = "float64"
-	case t_floats:
-		ctype = "[]float64"
-	case t_float2s:
-		ctype = "[][]float64"
-	case t_string:
-		ctype = "string"
-	case t_strings:
-		ctype = "[]string"
-	case t_string2s:
-		ctype = "[][]string"
-	default:
-		ctype = "string"
-
-	}
-	return ctype
 }
 func (t *ClassJsonSheetTable) DoClass() {
 	baseInfo_data := ""

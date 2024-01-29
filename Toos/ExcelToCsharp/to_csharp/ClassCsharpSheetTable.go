@@ -7,12 +7,15 @@ import (
 )
 
 const (
-	t_int     = "int"
-	t_float   = "float"
-	t_string  = "string"
-	t_ints    = "int[]"
-	t_floats  = "float[]"
-	t_strings = "string[]"
+	t_int      = "int"
+	t_ints     = "int[]"
+	t_int2s    = "int[][]"
+	t_float    = "float"
+	t_floats   = "float[]"
+	t_float2s  = "float[][]"
+	t_string   = "string"
+	t_strings  = "string[]"
+	t_string2s = "string[][]"
 )
 
 type ClassCsharpSheetTable struct {
@@ -80,6 +83,38 @@ func (t *ClassCsharpSheetTable) GetIdKeyType() string {
 	return ctype
 }
 
+func (t *ClassCsharpSheetTable) GetcTypeName(index int) string {
+	//返回名字 默认int
+	ctype := ""
+	if index < len(t.CtypeList) {
+		ctype = t.CtypeList[index]
+	}
+	switch ctype {
+	case t_int:
+		ctype = "int"
+	case t_ints:
+		ctype = "[]int"
+	case t_int2s:
+		ctype = "[][]int"
+	case t_float:
+		ctype = "float"
+	case t_floats:
+		ctype = "[]float"
+	case t_float2s:
+		ctype = "[][]float"
+	case t_string:
+		ctype = "string"
+	case t_strings:
+		ctype = "[]string"
+	case t_string2s:
+		ctype = "[][]string"
+	default:
+		ctype = "string"
+
+	}
+	return ctype
+}
+
 // 默认值
 func (t *ClassCsharpSheetTable) GetcTypeValue(index int) string {
 	//返回值
@@ -112,25 +147,6 @@ func (t *ClassCsharpSheetTable) GetcTypeAnnotation(index int) string {
 		zhushi = t.CtypeAnnotationList[index]
 	}
 	return zhushi
-}
-func (t *ClassCsharpSheetTable) GetcTypeName(index int) string {
-	//返回名字 默认int
-	ctype := ""
-	if index < len(t.CtypeList) {
-		ctype = t.CtypeList[index]
-	}
-	switch ctype {
-	case t_int:
-		ctype = "int"
-	case t_string:
-	case t_float:
-		ctype = "float"
-	case t_strings:
-	default:
-		ctype = t_string
-
-	}
-	return ctype
 }
 func (t *ClassCsharpSheetTable) DoClass() {
 	baseInfo_data := ""
