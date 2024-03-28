@@ -37,6 +37,7 @@ type ExcelToGo struct {
 	file_class_content string
 	file_content       string
 	SheetTableMap      []*ClassGoSheetTable
+	excel_fileName     string
 }
 
 // 打开
@@ -56,24 +57,25 @@ func (t *ExcelToGo) OpenExcelFile(fileName string, filePath string, output strin
 	}()
 
 	sheetlist := f.GetSheetList() //GetSheetMap
-
-	t.FileName = sys_base.GetFileName(fileName) //strings.Replace(fileName, ".xlsx", "", -1)
+	t.excel_fileName = fileName
+	fileName, explain := sys_base.GetFileName(fileName) //strings.Replace(fileName, ".xlsx", "", -1)
+	t.FileName = fileName
 	t.F = f
 	t.ExcelPath = filePath
 	t.file_content = ""
-	t.DoClassTable(f, sheetlist)
+	t.DoClassTable(f, sheetlist, explain)
 	t.SaveCsharpFile()
 }
 
 // DoGoTableClass
-func (t *ExcelToGo) DoClassTable(f *excelize.File, sheetlist []string) {
+func (t *ExcelToGo) DoClassTable(f *excelize.File, sheetlist []string, explain string) {
 	t.WLine("package cfg_go")
 	t.WLine("/**")
 	// 获取当前时间
 	//currentTime := time.Now()
 	// 格式化为 "年:月:日 00:00" 的格式
 	//formattedTime := currentTime.Format("2006.01.02 15:04")
-	t.WLine("由 %s.xlsx excel文件生成 ...", t.FileName)
+	t.WLine("由 %s.xlsx %s excel文件生成 ...", t.FileName, explain)
 	t.WLine("author:yh ")
 	t.WLine("*/")
 

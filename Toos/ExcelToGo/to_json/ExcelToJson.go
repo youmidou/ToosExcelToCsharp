@@ -69,17 +69,19 @@ func (t *ExcelToJson) OpenExcelFile(fileName string, filePath string, output str
 		}
 	}()
 
-	sheetlist := f.GetSheetList()               //GetSheetMap
-	t.FileName = sys_base.GetFileName(fileName) //strings.Replace(fileName, ".xlsx", "", -1)
+	sheetlist := f.GetSheetList() //GetSheetMap
+
+	fileName, explain := sys_base.GetFileName(fileName) //strings.Replace(fileName, ".xlsx", "", -1)
+	t.FileName = fileName
 	t.F = f
 	t.ExcelPath = filePath
 	t.file_content = ""
-	t.DoClassTable(f, sheetlist)
+	t.DoClassTable(f, sheetlist, explain)
 	t.SaveCsharpFile()
 }
 
 // DoGoTableClass
-func (t *ExcelToJson) DoClassTable(f *excelize.File, sheetlist []string) {
+func (t *ExcelToJson) DoClassTable(f *excelize.File, sheetlist []string, explain string) {
 	//t.WLine("package cfg")
 	//t.WLine("/**")
 	//t.WLine("由 %s.xlsx excel文件生成 ...", t.FileName)
