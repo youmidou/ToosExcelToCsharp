@@ -6,6 +6,7 @@ added by yh @ 2023/6/25 17:35
 package to_json
 
 import (
+	"ToosExcelToCsharp/Toos/sys_base"
 	"fmt"
 	"github.com/xuri/excelize/v2"
 	_ "github.com/xuri/excelize/v2"
@@ -68,8 +69,8 @@ func (t *ExcelToJson) OpenExcelFile(fileName string, filePath string, output str
 		}
 	}()
 
-	sheetlist := f.GetSheetList() //GetSheetMap
-	t.FileName = strings.Replace(fileName, ".xlsx", "", -1)
+	sheetlist := f.GetSheetList()               //GetSheetMap
+	t.FileName = sys_base.GetFileName(fileName) //strings.Replace(fileName, ".xlsx", "", -1)
 	t.F = f
 	t.ExcelPath = filePath
 	t.file_content = ""
