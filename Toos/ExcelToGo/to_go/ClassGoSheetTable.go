@@ -101,7 +101,7 @@ func (t *ClassGoSheetTable) GetcTypeName(index int) string {
 	case t_string2s:
 		ctype = "[][]string"
 	default:
-		ctype = "string"
+		ctype = "int32" //"string"
 
 	}
 	return ctype
